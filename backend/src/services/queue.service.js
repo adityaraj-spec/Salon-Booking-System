@@ -353,6 +353,8 @@ export const getSalonQueue = async (salonId) => {
       inProgressCount: inProgress.length,
       totalActive: activeBookings.length,
       maxCapacity: queueSettings.maxCapacity,
+
+      totalSeats: Math.max(0, Number(salon.totalSeats || salon.maxConcurrentStaff) || 0),
       isAccepting: queueSettings.isAccepting && !queueSettings.isPaused,
       isPaused: queueSettings.isPaused,
       estimatedWaitRangeForNewCustomer,

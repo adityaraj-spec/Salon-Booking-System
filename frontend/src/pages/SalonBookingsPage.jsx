@@ -412,9 +412,9 @@ export function SalonBookingsPage() {
                             <div className="text-left">
                                 <p className="text-[11px] font-semibold text-gray-500 leading-none">People in Line / Max Spots</p>
                                 <p className="text-sm font-bold text-gray-900 mt-0.5">
-                                    {queueSummary?.waitingCount || activeQueueList.length} / {queueSummary?.maxCapacity || 10}
+                                    {queueSummary?.totalActive ?? activeQueueList.length} / {queueSummary?.totalSeats || seatAvailability?.totalSeats || queueSummary?.maxCapacity || 0}
                                 </p>
-                                {seatAvailability && <p className="mt-1 text-xs font-semibold text-emerald-700">{seatAvailability.availableSeats}/{seatAvailability.totalSeats} seats free</p>}
+                                {(seatAvailability || queueSummary?.totalSeats) && <p className="mt-1 text-xs font-semibold text-emerald-700">{(seatAvailability?.availableSeats ?? Math.max(0, (queueSummary?.totalSeats || 0) - (queueSummary?.totalActive || 0)))}/{seatAvailability?.totalSeats || queueSummary?.totalSeats} seats free</p>}
                             </div>
                         </div>
 
@@ -886,11 +886,10 @@ export function SalonBookingsPage() {
 
                         <div className="space-y-2 mb-6">
                             <label className="text-xs font-bold text-gray-700">Payment Method</label>
-                            <div className="grid grid-cols-3 gap-2">
+                            <div className="grid grid-cols-2 gap-2">
                                 {[
-                                    { id: "upi", label: "UPI (Razorpay)", icon: Smartphone },
+                                    { id: "upi", label: "UPI", icon: Smartphone },
                                     { id: "cash", label: "Cash", icon: Banknote },
-                                    { id: "card", label: "Card", icon: CreditCard },
                                 ].map((m) => (
                                     <button
                                         key={m.id}
@@ -908,7 +907,7 @@ export function SalonBookingsPage() {
                                 ))}
                             </div>
                             {paymentMethod === "upi" && (
-                                <p className="text-[11px] text-amber-800 bg-amber-50/80 p-2.5 rounded-xl border border-amber-200 mt-2">
+                                <p className="text-[11px] text-emerald-800 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 mt-2">
                                     Clicking Confirm will launch the <strong>Razorpay UPI interface</strong> for dynamic QR code scan or UPI apps.
                                 </p>
                             )}
@@ -930,20 +929,9 @@ export function SalonBookingsPage() {
                                     className="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md"
                                 >
                                     {paymentLoading ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle size={16} />}
-                                    <span>{paymentMethod === "upi" ? "Open Razorpay UPI" : "Confirm Payment"}</span>
+                                    <span>Confirm Payment</span>
                                 </button>
                             </div>
-
-                            {paymentMethod === "upi" && (
-                                <button
-                                    type="button"
-                                    disabled={paymentLoading}
-                                    onClick={handleDirectComplete}
-                                    className="w-full text-center text-[11px] text-gray-500 hover:text-black font-medium underline py-1"
-                                >
-                                    Or mark as paid directly (Scanned physical counter QR standee)
-                                </button>
-                            )}
                         </div>
                     </div>
                 </div>

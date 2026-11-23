@@ -1151,6 +1151,9 @@ export function Shop() {
 
                     
 
+                    {/* TRANSFORMATION GALLERY (BEFORE & AFTER) — Placed directly below services */}
+                    <TransformationGallerySection photos={salon?.beforeAfterPhotos} transformationGallery={salon?.transformationGallery} />
+
                     {/* OUR SERVICES SECTION */}
                     {services.length > 0 && (
                         <div className="py-6 border-b border-gray-100">
@@ -1216,9 +1219,6 @@ export function Shop() {
                             </div>
                         </div>
                     )}
-
-                    {/* TRANSFORMATION GALLERY (BEFORE & AFTER) — Placed directly below services */}
-                    <TransformationGallerySection photos={salon?.beforeAfterPhotos} transformationGallery={salon?.transformationGallery} />
 
                     {/* MEET OUR TEAM SECTION — Sprint 2.3 */}
                     {staff.length > 0 && (
