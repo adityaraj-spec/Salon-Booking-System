@@ -60,7 +60,7 @@ export default function DataTable({
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto scrollbar-hide">
+      <div className="hidden overflow-x-auto scrollbar-hide sm:block">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-100/60 border-b border-gray-200">
@@ -99,9 +99,29 @@ export default function DataTable({
         </table>
       </div>
 
+      <div className="space-y-3 p-3 sm:hidden">
+        {loading ? [...Array(Math.min(limit, 4))].map((_, i) => <div key={i} className="h-28 animate-pulse rounded-2xl bg-gray-100" />)
+          : data.length === 0 ? <div className="rounded-2xl bg-gray-50 px-4 py-10 text-center text-sm text-gray-500">No records found</div>
+          : data.map((row, idx) => (
+            <article key={row._id || idx} className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <div className="space-y-3">
+                {columns.map((col, colIndex) => (
+                  <div key={col.key} className={`min-w-0 ${colIndex === 0 ? 'border-b border-gray-100 pb-3' : ''}`}>
+                    <p className={`mb-1 text-[10px] font-bold uppercase tracking-wider ${colIndex === 0 ? 'text-gray-400' : 'text-gray-400'}`}>{col.label}</p>
+                    <div className={`break-words text-sm ${colIndex === 0 ? 'font-semibold text-gray-900' : 'text-gray-700'}`}>
+                      {col.render ? col.render(row[col.key], row) : (row[col.key] ?? '—')}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {actions && <div className="mt-4 flex flex-wrap justify-end gap-2 border-t border-gray-100 pt-3">{actions(row)}</div>}
+            </article>
+          ))}
+      </div>
+
       {/* Pagination */}
-      <div className="flex items-center justify-between px-6 py-4 border-t border-gray-100 text-xs font-semibold text-gray-500">
-        <span>Showing {from}–{to} of {total}</span>
+      <div className="flex items-center justify-between gap-2 border-t border-gray-100 px-4 py-4 text-xs font-semibold text-gray-500 sm:px-6">
+        <span className="whitespace-nowrap">{from}–{to} of {total}</span>
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => onPageChange?.(page - 1)}

@@ -813,7 +813,7 @@ export function Shop() {
     }
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-6 md:pt-24">
+        <div className="shop-detail-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-6 md:pt-24">
             <div className="flex items-center justify-between mb-6">
                 <NavLink to="/discover" className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 transition-colors shadow-sm">
                     <ArrowLeft size={16} /> Back to Discover
@@ -1700,7 +1700,7 @@ export function Shop() {
                     )}
 
                     {/* Sticky Bottom Summary Bar */}
-                    <div className="fixed bottom-4 left-4 right-4 max-w-3xl mx-auto z-40 bg-[#1a1a1a]/95 backdrop-blur-md text-white rounded-xl shadow-2xl border border-white/10 px-5 py-3.5 flex items-center justify-between gap-3 animate-fade-in">
+                    <div className="booking-summary-bar fixed bottom-4 left-4 right-4 max-w-3xl mx-auto z-40 bg-[#1a1a1a]/95 backdrop-blur-md text-white rounded-xl shadow-2xl border border-white/10 px-5 py-3.5 flex items-center justify-between gap-3 animate-fade-in">
                         <button
                             type="button"
                             onClick={() => setIsDrawerOpen((prev) => !prev)}

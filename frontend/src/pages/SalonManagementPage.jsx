@@ -397,7 +397,7 @@ export function SalonManagementPage() {
     }
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 md:pt-24 pb-8 font-sans">
+        <div className="salon-management-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 md:pt-24 pb-8 font-sans">
             <div>
                 <header className="mb-6">
                     <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">Manage your salon</h1>

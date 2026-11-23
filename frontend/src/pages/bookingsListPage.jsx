@@ -218,7 +218,7 @@ export function MyBookingsPage() {
     }
 
     return (
-        <div className="min-h-screen bg-[#fafafa] pt-20 md:pt-24 pb-12">
+        <div className="bookings-list-page min-h-screen bg-[#fafafa] pt-20 md:pt-24 pb-12">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="mb-6">
                     <NavLink to="/discover" className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 transition-colors shadow-sm">
@@ -257,7 +257,7 @@ export function MyBookingsPage() {
                             const badge = getStatusBadge(booking.status, booking.queuePosition);
 
                             return (
-                                <div key={booking._id} className="relative bg-white rounded-xl p-6 lg:p-8 shadow-sm border border-stone-200/50 flex flex-col lg:flex-row gap-6 lg:gap-8 hover:shadow-md transition-all duration-300">
+                                <div key={booking._id} className="appointment-card relative bg-white rounded-xl p-6 lg:p-8 shadow-sm border border-stone-200/50 flex flex-col lg:flex-row gap-6 lg:gap-8 hover:shadow-md transition-all duration-300">
 
                                     {/* Status Badge - Top Right */}
                                     <div className="absolute top-6 right-6 md:top-8 md:right-8 z-10">
@@ -268,7 +268,7 @@ export function MyBookingsPage() {
                                     </div>
 
                                     {/* PART 1: IMAGE (Left) */}
-                                    <div className="w-full lg:w-52 h-48 lg:h-auto rounded-xl overflow-hidden shrink-0 shadow-sm border border-stone-200/50 relative group">
+                                    <div className="appointment-photo w-full lg:w-52 h-48 lg:h-auto rounded-xl overflow-hidden shrink-0 shadow-sm border border-stone-200/50 relative group">
                                         <img
                                             src={booking.salon?.images?.[0] || salonPlaceholder}
                                             alt={booking.salon?.name}

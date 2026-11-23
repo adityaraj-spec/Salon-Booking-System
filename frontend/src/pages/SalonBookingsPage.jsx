@@ -381,11 +381,11 @@ export function SalonBookingsPage() {
     }
 
     return (
-        <div className="min-h-screen bg-[#fafafa] py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="owner-queue-page min-h-screen bg-[#fafafa] py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <div className="space-y-6">
 
                 {/* HEADER & QUEUE STATUS BAR */}
-                <div className="bg-white rounded-xl p-6 md:p-8 border border-stone-200/50 shadow-soft-md flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="owner-queue-header bg-white rounded-xl p-6 md:p-8 border border-stone-200/50 shadow-soft-md flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div>
                         <div className="flex items-center gap-3">
                             <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
@@ -434,7 +434,7 @@ export function SalonBookingsPage() {
                 </div>
 
                 {/* TABS NAVIGATION */}
-                <div className="flex items-center gap-3 border-b border-stone-200/50 pb-2.5">
+                <div className="owner-queue-tabs flex items-center gap-3 border-b border-stone-200/50 pb-2.5">
                     <button
                         onClick={() => setActiveTab("queue")}
                         className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ease-out hover:scale-[1.01] active:scale-[0.98] flex items-center gap-2 ${

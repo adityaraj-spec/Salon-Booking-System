@@ -272,7 +272,7 @@ export function Shops() {
     };
 
     return (
-        <div className="w-full min-h-screen bg-[#FBFBFA]">
+        <div className="shops-page w-full min-h-screen bg-[#FBFBFA]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center pt-20 pb-4 md:pt-24 md:pb-6">
                     <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight mb-2 leading-tight">
@@ -795,7 +795,7 @@ export function Shops() {
                                     const operatingHours = (salon.openingHours && salon.closingHours) ? `${salon.openingHours} - ${salon.closingHours}` : "9:00 AM - 8:00 PM";
 
                                     return (
-                                        <div key={salon._id} className="w-full bg-white border border-stone-200/60 rounded-xl overflow-hidden flex flex-col shadow-soft-sm hover:shadow-soft-lg hover:-translate-y-1 transition-all duration-200 group">
+                                        <div key={salon._id} className="salon-card w-full bg-white border border-stone-200/60 rounded-xl overflow-hidden flex flex-col shadow-soft-sm hover:shadow-soft-lg hover:-translate-y-1 transition-all duration-200 group">
                                             <div className="relative h-48 md:h-52 w-full overflow-hidden flex-shrink-0 cursor-pointer" onClick={() => navigate(`/shop/${salon._id}`)}>
                                                 <img
                                                     src={salon.images && salon.images.length > 0 ? salon.images[0] : salonPlaceholder}

@@ -674,7 +674,7 @@ export function BookingPage() {
     const canJoinQueue = isSalonOpen && isAccepting && !isPaused && !isQueueFull;
 
     return (
-        <div className="flex flex-col bg-[#fafafa] font-sans min-h-screen">
+        <div className="booking-flow flex flex-col bg-[#fafafa] font-sans min-h-screen">
             <main className="flex-1 pt-16 md:pt-20 pb-20 lg:pb-16">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 

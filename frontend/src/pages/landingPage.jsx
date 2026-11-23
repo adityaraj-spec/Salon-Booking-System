@@ -137,10 +137,10 @@ export function LandingPage() {
     const staggerContainer = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.2 } } };
 
     return (
-        <div className="min-h-screen bg-[#fafafa] font-sans">
+        <div className="landing-page min-h-screen bg-[#fafafa] font-sans">
 
             {/* ── HERO SECTION ── */}
-            <section className="relative h-screen flex flex-col items-center justify-center text-center overflow-hidden">
+            <section className="landing-hero relative min-h-[88svh] md:h-screen flex flex-col items-center justify-center text-center overflow-hidden">
                 <AnimatePresence mode="popLayout" initial={false}>
                     <motion.div
                         key={currentHero.url}

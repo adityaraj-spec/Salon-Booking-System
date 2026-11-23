@@ -193,7 +193,7 @@ export function NavBar() {
                     : 'backdrop-blur-md bg-[#FBFBFA]/85 border-b border-[#E7E5E4]/50 shadow-soft-xs'
                 }`}>
                 <UpcomingAppointmentBanner />
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-4 flex items-center justify-between">
                     <NavLink to="/" aria-label="SalonNow home" className="flex items-center gap-2.5 group cursor-pointer">
                         <img src={salonLogo} alt="SalonNow" className="w-9 h-9 rounded-full object-cover shadow-sm border border-[#D4AF37]/30 group-hover:scale-105 transition-transform" />
                         <span className={`text-xl md:text-2xl font-sans font-bold tracking-tight transition-colors duration-300 ${isTransparent ? (isDark ? 'text-white' : 'text-gray-900') : 'text-[#1a1a1a]'}`}>
@@ -501,6 +501,22 @@ export function NavBar() {
                     </div>
                 </div>
             </nav>
+
+            {user?.role === 'customer' && !location.pathname.startsWith('/booking/') && (
+                <nav aria-label="Primary" className="mobile-bottom-nav md:hidden fixed bottom-0 inset-x-0 z-[90] grid-cols-4 border-t border-stone-200/80 bg-white/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(28,25,23,0.08)] backdrop-blur-xl">
+                    {[
+                        { to: '/home', label: 'Explore', icon: Search },
+                        { to: '/bookings', label: 'Bookings', icon: Calendar },
+                        { to: '/favorites', label: 'Saved', icon: Heart },
+                        { to: '/profile', label: 'Profile', icon: User },
+                    ].map(({ to, label, icon: Icon }) => (
+                        <NavLink key={to} to={to} className={({ isActive }) => `flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-semibold transition-colors ${isActive ? 'text-[#8a6500]' : 'text-stone-500'}`}>
+                            <Icon size={19} strokeWidth={2.2} />
+                            <span>{label}</span>
+                        </NavLink>
+                    ))}
+                </nav>
+            )}
 
             {/* Mobile Menu Sidebar & Backdrop - OUTSIDE the <nav> element to fix stacking context issues */}
             <div
