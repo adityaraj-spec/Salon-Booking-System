@@ -140,7 +140,7 @@ export function LandingPage() {
         <div className="landing-page min-h-screen bg-[#fafafa] font-sans">
 
             {/* ── HERO SECTION ── */}
-            <section className="landing-hero relative min-h-[88svh] md:h-screen flex flex-col items-center justify-center text-center overflow-hidden">
+            <section className="relative h-screen flex flex-col items-center justify-center text-center overflow-hidden">
                 <AnimatePresence mode="popLayout" initial={false}>
                     <motion.div
                         key={currentHero.url}
@@ -186,29 +186,29 @@ export function LandingPage() {
                     </motion.h1>
 
                     {/* CTAs: Primary & Secondary (Use my location) */}
-                    <motion.div variants={fadeUpVariants} className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-3 sm:gap-4 w-full">
+                    <motion.div variants={fadeUpVariants} className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 w-full max-w-sm sm:max-w-none px-4 sm:px-0">
                         <NavLink 
                             to={`/home?city=${encodeURIComponent(resolvedCity)}`} 
-                            className="w-full max-w-[260px] sm:w-auto px-5 py-2.5 sm:px-6 sm:py-3.5 text-sm sm:text-base font-semibold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-0.5 hover:scale-[1.02] bg-[#ffd166] text-[#1a1a1a] hover:bg-[#ffc633]"
+                            className="w-full sm:w-auto h-11 min-h-[44px] px-5 sm:px-6 text-sm font-semibold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95 bg-[#ffd166] text-[#1a1a1a] hover:bg-[#ffc633] cursor-pointer"
                         >
-                            <span>Find Salons in {resolvedCity}</span>
-                            <ArrowRight size={18} />
+                            <span>Salons in {resolvedCity}</span>
+                            <ArrowRight size={16} />
                         </NavLink>
 
                         <button 
                             type="button"
                             onClick={handleUseLocation}
                             disabled={detectingLocation}
-                            className="w-full max-w-[260px] sm:w-auto px-5 py-2.5 sm:px-6 sm:py-3.5 text-sm sm:text-base font-semibold rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 hover:scale-[1.02] border border-white/80 text-white hover:bg-white/15 backdrop-blur-sm flex items-center justify-center gap-2 disabled:opacity-75"
+                            className="w-full sm:w-auto h-11 min-h-[44px] px-5 sm:px-6 text-sm font-semibold rounded-xl transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95 border border-white/80 text-white hover:bg-white/15 backdrop-blur-sm flex items-center justify-center gap-2 disabled:opacity-75 cursor-pointer"
                         >
                             {detectingLocation ? (
                                 <>
-                                    <Loader2 size={18} className="animate-spin text-[#ffd166]" />
+                                    <Loader2 size={16} className="animate-spin text-[#ffd166]" />
                                     <span>Locating...</span>
                                 </>
                             ) : (
                                 <>
-                                    <Navigation size={18} className="text-[#ffd166]" />
+                                    <Navigation size={16} className="text-[#ffd166]" />
                                     <span>Use my location</span>
                                 </>
                             )}
@@ -217,7 +217,7 @@ export function LandingPage() {
                         {!user && (
                             <NavLink 
                                 to="/signup" 
-                                className="w-full max-w-[260px] sm:w-auto px-5 py-2.5 sm:px-6 sm:py-3.5 text-sm sm:text-base font-semibold rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 hover:scale-[1.02] border border-white/50 hover:border-white bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm flex items-center justify-center"
+                                className="w-full sm:w-auto h-11 min-h-[44px] px-5 sm:px-6 text-sm font-semibold rounded-xl transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95 border border-white/50 hover:border-white bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm flex items-center justify-center cursor-pointer"
                             >
                                 Sign up
                             </NavLink>
@@ -367,13 +367,37 @@ export function LandingPage() {
             <section className="py-10 px-4 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-7xl mx-auto">
                     <div className="my-12">
-                        <h2 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight mb-4">Popular Cities</h2>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <div className="flex items-center justify-between mb-4">
+                            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">Popular Cities</h2>
+                            <div className="hidden sm:flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    aria-label="Scroll cities left"
+                                    onClick={() => scroll(destSliderRef, -1)}
+                                    className="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-100 transition shadow-xs"
+                                >
+                                    <ChevronLeft size={16} />
+                                </button>
+                                <button
+                                    type="button"
+                                    aria-label="Scroll cities right"
+                                    onClick={() => scroll(destSliderRef, 1)}
+                                    className="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-100 transition shadow-xs"
+                                >
+                                    <ChevronRight size={16} />
+                                </button>
+                            </div>
+                        </div>
+                        <div 
+                            ref={destSliderRef}
+                            className="flex gap-3 sm:gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-3 px-1"
+                            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+                        >
                             {dynamicCities.map((city) => (
                                 <div 
                                     key={city.name}
                                     onClick={() => navigate(`/discover?city=${encodeURIComponent(city.name)}`)}
-                                    className="group relative h-48 rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all duration-300"
+                                    className="group relative h-48 w-44 sm:w-48 min-w-[176px] sm:min-w-[192px] flex-shrink-0 rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all duration-300 snap-start"
                                 >
                                     <img src={city.image} alt={city.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4">

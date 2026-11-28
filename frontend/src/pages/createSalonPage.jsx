@@ -1,3 +1,42 @@
+const INDIAN_STATES_AND_UTS = [
+    "Andaman and Nicobar Islands",
+    "Andhra Pradesh",
+    "Arunachal Pradesh",
+    "Assam",
+    "Bihar",
+    "Chandigarh",
+    "Chhattisgarh",
+    "Dadra and Nagar Haveli and Daman and Diu",
+    "Delhi",
+    "Goa",
+    "Gujarat",
+    "Haryana",
+    "Himachal Pradesh",
+    "Jammu and Kashmir",
+    "Jharkhand",
+    "Karnataka",
+    "Kerala",
+    "Ladakh",
+    "Lakshadweep",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Manipur",
+    "Meghalaya",
+    "Mizoram",
+    "Nagaland",
+    "Odisha",
+    "Puducherry",
+    "Punjab",
+    "Rajasthan",
+    "Sikkim",
+    "Tamil Nadu",
+    "Telangana",
+    "Tripura",
+    "Uttar Pradesh",
+    "Uttarakhand",
+    "West Bengal"
+];
+
 import { useEffect, useRef, useState } from "react";
 import { MapPin, Clock, Camera, Plus, Trash2, Store, X, Phone } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -7,6 +46,10 @@ export function CreateSalonPage() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [fieldErrors, setFieldErrors] = useState({});
+    const [openingTimeVal, setOpeningTimeVal] = useState("9:00");
+    const [openingPeriod, setOpeningPeriod] = useState("AM");
+    const [closingTimeVal, setClosingTimeVal] = useState("8:00");
+    const [closingPeriod, setClosingPeriod] = useState("PM");
     const [imageFiles, setImageFiles] = useState([]);
     const [previews, setPreviews] = useState([]);
     const [transformationFiles, setTransformationFiles] = useState([]);
@@ -291,34 +334,9 @@ export function CreateSalonPage() {
                                     }}
                                 >
                                     <option value="">Select State</option>
-                                    <option value="Andhra Pradesh">Andhra Pradesh</option>
-                                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
-                                    <option value="Assam">Assam</option>
-                                    <option value="Bihar">Bihar</option>
-                                    <option value="Chhattisgarh">Chhattisgarh</option>
-                                    <option value="Goa">Goa</option>
-                                    <option value="Gujarat">Gujarat</option>
-                                    <option value="Haryana">Haryana</option>
-                                    <option value="Himachal Pradesh">Himachal Pradesh</option>
-                                    <option value="Jharkhand">Jharkhand</option>
-                                    <option value="Karnataka">Karnataka</option>
-                                    <option value="Kerala">Kerala</option>
-                                    <option value="Madhya Pradesh">Madhya Pradesh</option>
-                                    <option value="Maharashtra">Maharashtra</option>
-                                    <option value="Manipur">Manipur</option>
-                                    <option value="Meghalaya">Meghalaya</option>
-                                    <option value="Mizoram">Mizoram</option>
-                                    <option value="Nagaland">Nagaland</option>
-                                    <option value="Odisha">Odisha</option>
-                                    <option value="Punjab">Punjab</option>
-                                    <option value="Rajasthan">Rajasthan</option>
-                                    <option value="Sikkim">Sikkim</option>
-                                    <option value="Tamil Nadu">Tamil Nadu</option>
-                                    <option value="Telangana">Telangana</option>
-                                    <option value="Tripura">Tripura</option>
-                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
-                                    <option value="Uttarakhand">Uttarakhand</option>
-                                    <option value="West Bengal">West Bengal</option>
+                                    {INDIAN_STATES_AND_UTS.map((st) => (
+                                        <option key={st} value={st}>{st}</option>
+                                    ))}
                                 </select>
                                 {fieldErrors.state && (
                                     <p className="text-xs text-red-600 mt-1.5 font-medium">{fieldErrors.state}</p>
@@ -386,37 +404,97 @@ export function CreateSalonPage() {
                             Operating Hours
                         </h3>
 
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-2 gap-2 sm:gap-4">
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-2">Opening Time</label>
-                                <input
-                                    name="openingHours"
-                                    type="text"
-                                    placeholder="9:00 AM"
-                                    onChange={() => clearFieldError("openingHours")}
-                                    className={`w-full border rounded-lg p-3.5 text-gray-800 focus:outline-none focus:ring-2 transition-all ${
-                                        fieldErrors.openingHours
-                                            ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-                                            : "border-gray-200 focus:border-[#D4AF37] focus:ring-[#D4AF37]/20"
-                                    }`}
-                                />
+                                <div className={`flex rounded-lg border overflow-hidden focus-within:ring-2 transition-all bg-white ${
+                                    fieldErrors.openingHours
+                                        ? "border-red-500 focus-within:border-red-500 focus-within:ring-red-500/20"
+                                        : "border-gray-200 focus-within:border-[#D4AF37] focus-within:ring-[#D4AF37]/20"
+                                }`}>
+                                    <input
+                                        type="text"
+                                        placeholder="9:00"
+                                        value={openingTimeVal}
+                                        onChange={(e) => {
+                                            setOpeningTimeVal(e.target.value.replace(/\s*(AM|PM)/i, ''));
+                                            clearFieldError("openingHours");
+                                        }}
+                                        className="w-full px-2.5 sm:px-3.5 py-2 sm:py-3.5 text-gray-800 bg-transparent focus:outline-none text-xs sm:text-sm min-w-0"
+                                    />
+                                    <input type="hidden" name="openingHours" value={openingTimeVal.trim() ? `${openingTimeVal.trim()} ${openingPeriod}` : ""} />
+                                    <div className="flex border-l border-gray-200 p-1 bg-gray-50 items-center gap-1 shrink-0">
+                                        <button
+                                            type="button"
+                                            onClick={() => setOpeningPeriod("AM")}
+                                            className={`px-1.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold rounded transition-colors ${
+                                                openingPeriod === "AM" 
+                                                    ? "bg-[#D4AF37] text-white shadow-xs" 
+                                                    : "text-gray-600 hover:bg-gray-200"
+                                            }`}
+                                        >
+                                            AM
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setOpeningPeriod("PM")}
+                                            className={`px-1.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold rounded transition-colors ${
+                                                openingPeriod === "PM" 
+                                                    ? "bg-[#D4AF37] text-white shadow-xs" 
+                                                    : "text-gray-600 hover:bg-gray-200"
+                                            }`}
+                                        >
+                                            PM
+                                        </button>
+                                    </div>
+                                </div>
                                 {fieldErrors.openingHours && (
                                     <p className="text-xs text-red-600 mt-1.5 font-medium">{fieldErrors.openingHours}</p>
                                 )}
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-2">Closing Time</label>
-                                <input
-                                    name="closingHours"
-                                    type="text"
-                                    placeholder="8:00 PM"
-                                    onChange={() => clearFieldError("closingHours")}
-                                    className={`w-full border rounded-lg p-3.5 text-gray-800 focus:outline-none focus:ring-2 transition-all ${
-                                        fieldErrors.closingHours
-                                            ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-                                            : "border-gray-200 focus:border-[#D4AF37] focus:ring-[#D4AF37]/20"
-                                    }`}
-                                />
+                                <div className={`flex rounded-lg border overflow-hidden focus-within:ring-2 transition-all bg-white ${
+                                    fieldErrors.closingHours
+                                        ? "border-red-500 focus-within:border-red-500 focus-within:ring-red-500/20"
+                                        : "border-gray-200 focus-within:border-[#D4AF37] focus-within:ring-[#D4AF37]/20"
+                                }`}>
+                                    <input
+                                        type="text"
+                                        placeholder="8:00"
+                                        value={closingTimeVal}
+                                        onChange={(e) => {
+                                            setClosingTimeVal(e.target.value.replace(/\s*(AM|PM)/i, ''));
+                                            clearFieldError("closingHours");
+                                        }}
+                                        className="w-full px-2.5 sm:px-3.5 py-2 sm:py-3.5 text-gray-800 bg-transparent focus:outline-none text-xs sm:text-sm min-w-0"
+                                    />
+                                    <input type="hidden" name="closingHours" value={closingTimeVal.trim() ? `${closingTimeVal.trim()} ${closingPeriod}` : ""} />
+                                    <div className="flex border-l border-gray-200 p-1 bg-gray-50 items-center gap-1 shrink-0">
+                                        <button
+                                            type="button"
+                                            onClick={() => setClosingPeriod("AM")}
+                                            className={`px-1.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold rounded transition-colors ${
+                                                closingPeriod === "AM" 
+                                                    ? "bg-[#D4AF37] text-white shadow-xs" 
+                                                    : "text-gray-600 hover:bg-gray-200"
+                                            }`}
+                                        >
+                                            AM
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setClosingPeriod("PM")}
+                                            className={`px-1.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold rounded transition-colors ${
+                                                closingPeriod === "PM" 
+                                                    ? "bg-[#D4AF37] text-white shadow-xs" 
+                                                    : "text-gray-600 hover:bg-gray-200"
+                                            }`}
+                                        >
+                                            PM
+                                        </button>
+                                    </div>
+                                </div>
                                 {fieldErrors.closingHours && (
                                     <p className="text-xs text-red-600 mt-1.5 font-medium">{fieldErrors.closingHours}</p>
                                 )}
@@ -482,7 +560,7 @@ export function CreateSalonPage() {
                     <div className="bg-white p-3.5 sm:p-5 md:p-6 rounded-xl shadow-sm border border-gray-100 space-y-4">
                         <div>
                             <h3 className="text-base sm:text-lg font-medium sm:font-semibold text-gray-800">Transformation Gallery</h3>
-                            <p className="mt-1 text-xs sm:text-sm text-gray-600">Upload work transformations and style showcases. Photos appear in your public salon gallery.</p>
+                            <p className="mt-1 text-xs sm:text-sm text-gray-600">Add before-and-after photos and hairstyle pictures. They will be shown in the Our Work section of your salon page.</p>
                         </div>
                         <div className="flex items-center justify-between gap-3">
                             <span className="text-xs font-medium text-gray-700">{transformationFiles.length}/10 photos</span>

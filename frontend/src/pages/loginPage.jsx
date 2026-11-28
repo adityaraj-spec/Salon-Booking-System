@@ -129,7 +129,7 @@ export function LoginPage() {
         <div className="min-h-screen grid md:grid-cols-2 bg-white font-sans">
             {/* LEFT SIDE: FORM */}
             <div className="flex flex-col justify-center items-center px-6 py-8 overflow-y-auto">
-                <div className="w-full max-w-sm">
+                <div className="w-full max-w-md bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm">
                     {/* Clickable Header Logo -> Home */}
                     <div className="flex justify-center mb-6">
                         <Link to="/" className="flex items-center justify-center gap-2.5 group transition-transform active:scale-95" title="Return to SalonNow Home">
@@ -164,7 +164,7 @@ export function LoginPage() {
                                 className={`w-full border rounded-xl p-3.5 text-gray-800 placeholder-gray-400 focus:outline-none transition-all text-sm ${
                                     fieldErrors.email
                                         ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
-                                        : "border-gray-200 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20"
+                                        : "border-gray-300 bg-white focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 shadow-2xs"
                                 }`}
                             />
                             {fieldErrors.email && (
@@ -184,7 +184,7 @@ export function LoginPage() {
                                     className={`w-full border rounded-xl p-3.5 text-gray-800 placeholder-gray-400 focus:outline-none transition-all text-sm pr-11 ${
                                         fieldErrors.password
                                             ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
-                                            : "border-gray-200 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20"
+                                            : "border-gray-300 bg-white focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 shadow-2xs"
                                     }`}
                                 />
                                 <button
@@ -331,7 +331,7 @@ export function LoginPage() {
                                             className={`w-full border rounded-xl p-3 text-sm focus:outline-none transition-all ${
                                                 forgotError
                                                     ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
-                                                    : "border-gray-200 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20"
+                                                    : "border-gray-300 bg-white focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 shadow-2xs"
                                             }`}
                                         />
                                         {forgotError && (

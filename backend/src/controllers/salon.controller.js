@@ -62,8 +62,8 @@ const registerSalon = asyncHandler(async (req, res) => {
         description,
         address,
         contactNumber: contactNumber || req.user.phonenumber,
-        openingHours,
-        closingHours,
+        openingHours: openingHours ? normalizeTimeString(openingHours) : "9:00 AM",
+        closingHours: closingHours ? normalizeTimeString(closingHours) : "8:00 PM",
         totalSeats: totalSeats || 6,
         images: imageUrls,
         beforeAfterPhotos,
@@ -189,6 +189,23 @@ const getOwnerSalon = asyncHandler(async (req, res) => {
     );
 });
 
+const normalizeTimeString = (val) => {
+    if (!val || typeof val !== "string") return val;
+    const trimmed = val.trim();
+    if (!trimmed) return "";
+    const match = trimmed.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?$/i);
+    if (!match) return trimmed;
+    let hours = parseInt(match[1], 10);
+    const minutes = match[2] || "00";
+    let period = match[3]?.toUpperCase();
+    if (!period) {
+        period = hours >= 12 ? "PM" : "AM";
+        if (hours > 12) hours -= 12;
+        if (hours === 0) hours = 12;
+    }
+    return `${hours}:${minutes} ${period}`;
+};
+
 const updateSalonDetails = asyncHandler(async (req, res) => {
     const { id } = req.params;
     const { name, city, state, pincode, address, description, openingHours, closingHours, isOpen } = req.body;
@@ -252,8 +269,8 @@ const updateSalonDetails = asyncHandler(async (req, res) => {
                 pincode,
                 address,
                 description,
-                openingHours,
-                closingHours,
+                openingHours: openingHours !== undefined ? normalizeTimeString(openingHours) : salon.openingHours,
+                closingHours: closingHours !== undefined ? normalizeTimeString(closingHours) : salon.closingHours,
                 isOpen,
                 images: [...(salon.images || []), ...newImages],
                 beforeAfterPhotos: [...retainedTransformations, ...appendedTransformations],

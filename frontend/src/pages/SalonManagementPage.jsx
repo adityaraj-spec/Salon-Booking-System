@@ -1,3 +1,42 @@
+const INDIAN_STATES_AND_UTS = [
+    "Andaman and Nicobar Islands",
+    "Andhra Pradesh",
+    "Arunachal Pradesh",
+    "Assam",
+    "Bihar",
+    "Chandigarh",
+    "Chhattisgarh",
+    "Dadra and Nagar Haveli and Daman and Diu",
+    "Delhi",
+    "Goa",
+    "Gujarat",
+    "Haryana",
+    "Himachal Pradesh",
+    "Jammu and Kashmir",
+    "Jharkhand",
+    "Karnataka",
+    "Kerala",
+    "Ladakh",
+    "Lakshadweep",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Manipur",
+    "Meghalaya",
+    "Mizoram",
+    "Nagaland",
+    "Odisha",
+    "Puducherry",
+    "Punjab",
+    "Rajasthan",
+    "Sikkim",
+    "Tamil Nadu",
+    "Telangana",
+    "Tripura",
+    "Uttar Pradesh",
+    "Uttarakhand",
+    "West Bengal"
+];
+
 import { useState, useEffect } from "react";
 import { useNavigate, NavLink } from "react-router-dom";
 import axiosInstance from "../api/axiosConfig";
@@ -34,6 +73,13 @@ import { SalonManagementSkeleton } from "../components/skeletons/index.jsx";
 const formatLabel = (value, fallback = "") => {
     if (!value) return fallback;
     return value.toString().replace(/\b\w/g, (character) => character.toUpperCase());
+};
+
+const parseTimeParts = (timeStr, defaultPeriod = "AM") => {
+    if (!timeStr) return { time: "", period: defaultPeriod };
+    const match = timeStr.trim().match(/^(\d{1,2}(?::\d{2})?)\s*(AM|PM)?$/i);
+    if (!match) return { time: timeStr, period: defaultPeriod };
+    return { time: match[1] || "", period: (match[2] || defaultPeriod).toUpperCase() };
 };
 
 export function SalonManagementPage() {
@@ -479,22 +525,32 @@ export function SalonManagementPage() {
                             </div>
 
                             <div className="flex flex-wrap items-center gap-3">
-                                <div className="bg-white px-3.5 py-2 rounded-xl flex items-center gap-2.5 border border-gray-200">
-                                    <span className={`text-sm font-medium ${activeSalon?.isOpen ? 'text-emerald-700' : 'text-gray-500'}`}>
+                                <button 
+                                    type="button"
+                                    onClick={handleUpdateSalonStatus}
+                                    aria-label={activeSalon?.isOpen ? 'Pause salon' : 'Set salon live'}
+                                    aria-pressed={Boolean(activeSalon?.isOpen)}
+                                    className="inline-flex h-10 min-h-10 items-center gap-2.5 rounded-lg border border-gray-200 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-gray-300 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 cursor-pointer"
+                                >
+                                    <span className={activeSalon?.isOpen ? 'text-emerald-700 font-medium' : 'text-gray-500 font-medium'}>
                                         {activeSalon?.isOpen ? 'Open' : 'Closed'}
                                     </span>
-                                    <button 
-                                        onClick={handleUpdateSalonStatus}
-                                        aria-label={activeSalon?.isOpen ? 'Pause salon' : 'Set salon live'}
-                                        aria-pressed={Boolean(activeSalon?.isOpen)}
-                                        className={`w-10 h-[22px] rounded-full relative transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${activeSalon?.isOpen ? 'bg-emerald-500' : 'bg-gray-300'}`}
+                                    <span 
+                                        aria-hidden="true"
+                                        className={`w-9 h-5 rounded-full relative transition-colors duration-200 block shrink-0 ${
+                                            activeSalon?.isOpen ? 'bg-emerald-500' : 'bg-gray-300'
+                                        }`}
                                     >
-                                        <div className={`absolute top-[3px] size-4 bg-white rounded-full shadow-sm transition-all duration-200 ${activeSalon?.isOpen ? 'left-[21px]' : 'left-[3px]'}`}></div>
-                                    </button>
-                                </div>
+                                        <span 
+                                            className={`absolute top-0.5 size-4 bg-white rounded-full shadow-xs transition-transform duration-200 block ${
+                                                activeSalon?.isOpen ? 'translate-x-4' : 'translate-x-0.5'
+                                            }`} 
+                                        />
+                                    </span>
+                                </button>
                                 <button 
                                     onClick={() => setTab("settings")}
-                                    className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-gray-300 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/40"
+                                    className="inline-flex h-10 min-h-10 items-center gap-2 rounded-lg border border-gray-200 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-gray-300 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/40 cursor-pointer"
                                 >
                                     <Settings size={15} strokeWidth={1.8} className="text-gray-500" />
                                     Edit Details
@@ -595,7 +651,7 @@ export function SalonManagementPage() {
                                 <div className="space-y-1.5 md:col-span-2">
                                     <label className="ui-label">Salon Name</label>
                                     <input 
-                                        className="w-full bg-gray-50 border-none rounded-lg px-4 py-3 font-bold text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all"
+                                        className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all shadow-2xs"
                                         value={salonSettings.name}
                                         onChange={e => setSalonSettings({...salonSettings, name: e.target.value})}
                                         placeholder="Salon Name"
@@ -605,7 +661,7 @@ export function SalonManagementPage() {
                                 <div className="space-y-1.5 md:col-span-2">
                                     <label className="ui-label">Description</label>
                                     <textarea 
-                                        className="w-full bg-gray-50 border-none rounded-lg px-4 py-3 font-bold text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all resize-none h-32"
+                                        className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all resize-none h-32 shadow-2xs"
                                         value={salonSettings.description}
                                         onChange={e => setSalonSettings({...salonSettings, description: e.target.value})}
                                         placeholder="Tell customers about your salon..."
@@ -614,7 +670,7 @@ export function SalonManagementPage() {
                                 <div className="space-y-1.5 md:col-span-2">
                                     <label className="ui-label">Street Address</label>
                                     <input 
-                                        className="w-full bg-gray-50 border-none rounded-lg px-4 py-3 font-bold text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all"
+                                        className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all shadow-2xs"
                                         value={salonSettings.address}
                                         onChange={e => setSalonSettings({...salonSettings, address: e.target.value})}
                                         placeholder="123 Main St"
@@ -626,7 +682,7 @@ export function SalonManagementPage() {
                                         <label className="ui-label">State</label>
                                         <select 
                                             required
-                                            className="w-full bg-gray-50 border-none rounded-lg px-4 py-3 font-bold text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all appearance-none cursor-pointer"
+                                            className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all appearance-none cursor-pointer shadow-2xs"
                                             value={salonSettings.state}
                                             onChange={e => setSalonSettings({...salonSettings, state: e.target.value})}
                                             style={{
@@ -638,40 +694,15 @@ export function SalonManagementPage() {
                                             }}
                                         >
                                             <option value="">Select State</option>
-                                            <option value="Andhra Pradesh">Andhra Pradesh</option>
-                                            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
-                                            <option value="Assam">Assam</option>
-                                            <option value="Bihar">Bihar</option>
-                                            <option value="Chhattisgarh">Chhattisgarh</option>
-                                            <option value="Goa">Goa</option>
-                                            <option value="Gujarat">Gujarat</option>
-                                            <option value="Haryana">Haryana</option>
-                                            <option value="Himachal Pradesh">Himachal Pradesh</option>
-                                            <option value="Jharkhand">Jharkhand</option>
-                                            <option value="Karnataka">Karnataka</option>
-                                            <option value="Kerala">Kerala</option>
-                                            <option value="Madhya Pradesh">Madhya Pradesh</option>
-                                            <option value="Maharashtra">Maharashtra</option>
-                                            <option value="Manipur">Manipur</option>
-                                            <option value="Meghalaya">Meghalaya</option>
-                                            <option value="Mizoram">Mizoram</option>
-                                            <option value="Nagaland">Nagaland</option>
-                                            <option value="Odisha">Odisha</option>
-                                            <option value="Punjab">Punjab</option>
-                                            <option value="Rajasthan">Rajasthan</option>
-                                            <option value="Sikkim">Sikkim</option>
-                                            <option value="Tamil Nadu">Tamil Nadu</option>
-                                            <option value="Telangana">Telangana</option>
-                                            <option value="Tripura">Tripura</option>
-                                            <option value="Uttar Pradesh">Uttar Pradesh</option>
-                                            <option value="Uttarakhand">Uttarakhand</option>
-                                            <option value="West Bengal">West Bengal</option>
+                                            {INDIAN_STATES_AND_UTS.map((st) => (
+                                                <option key={st} value={st}>{st}</option>
+                                            ))}
                                         </select>
                                     </div>
                                     <div className="space-y-1.5">
                                         <label className="ui-label">City</label>
                                         <input 
-                                            className="w-full bg-gray-50 border-none rounded-lg px-4 py-3 font-bold text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all"
+                                            className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all shadow-2xs"
                                             value={salonSettings.city}
                                             onChange={e => setSalonSettings({...salonSettings, city: e.target.value})}
                                             placeholder="Mumbai"
@@ -681,7 +712,7 @@ export function SalonManagementPage() {
                                     <div className="space-y-1.5 md:col-span-2">
                                         <label className="ui-label">Pincode / Zip Code</label>
                                         <input 
-                                            className="w-full bg-gray-50 border-none rounded-lg px-4 py-3 font-bold text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all"
+                                            className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all shadow-2xs"
                                             value={salonSettings.pincode}
                                             onChange={e => setSalonSettings({...salonSettings, pincode: e.target.value})}
                                             placeholder="400053"
@@ -690,24 +721,76 @@ export function SalonManagementPage() {
                                     </div>
                                 </div>
                                 
-                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                                <div className="grid grid-cols-2 gap-2 sm:gap-4">
                                     <div className="space-y-1.5">
                                         <label className="ui-label">Opens At</label>
-                                        <input 
-                                            className="w-full bg-gray-50 border-none rounded-lg px-4 py-3 font-bold text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all"
-                                            value={salonSettings.openingHours}
-                                            onChange={e => setSalonSettings({...salonSettings, openingHours: e.target.value})}
-                                            placeholder="9:00 AM"
-                                        />
+                                        <div className="flex rounded-lg border border-gray-300 overflow-hidden focus-within:border-[#D4AF37] focus-within:ring-2 focus-within:ring-[#D4AF37]/20 transition-all bg-white shadow-2xs">
+                                            <input 
+                                                className="w-full bg-white px-2.5 sm:px-3.5 py-2 sm:py-2.5 font-medium text-xs sm:text-sm text-gray-900 placeholder-gray-400 outline-none min-w-0"
+                                                value={salonSettings.openingHours ? salonSettings.openingHours.replace(/\s*(AM|PM)/i, '').trim() : ''}
+                                                onChange={e => {
+                                                    const currentPeriod = (salonSettings.openingHours && salonSettings.openingHours.toUpperCase().includes('PM')) ? 'PM' : 'AM';
+                                                    const newTime = e.target.value.replace(/\s*(AM|PM)/i, '').trim();
+                                                    setSalonSettings({...salonSettings, openingHours: newTime ? `${newTime} ${currentPeriod}` : ''});
+                                                }}
+                                                placeholder="9:00"
+                                            />
+                                            <div className="flex border-l border-gray-200 p-0.5 sm:p-1 bg-gray-50 items-center gap-0.5 sm:gap-1 shrink-0">
+                                                {['AM', 'PM'].map((p) => {
+                                                    const isSelected = (salonSettings.openingHours && salonSettings.openingHours.toUpperCase().includes('PM')) ? p === 'PM' : p === 'AM';
+                                                    return (
+                                                        <button
+                                                            key={p}
+                                                            type="button"
+                                                            onClick={() => {
+                                                                const raw = salonSettings.openingHours ? salonSettings.openingHours.replace(/\s*(AM|PM)/i, '').trim() : '9:00';
+                                                                setSalonSettings({...salonSettings, openingHours: `${raw} ${p}`});
+                                                            }}
+                                                            className={`px-1.5 sm:px-2.5 py-1 text-[11px] sm:text-xs font-bold rounded transition-colors ${
+                                                                isSelected ? 'bg-[#D4AF37] text-white shadow-xs' : 'text-gray-600 hover:bg-gray-200'
+                                                            }`}
+                                                        >
+                                                            {p}
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
                                     </div>
                                     <div className="space-y-1.5">
                                         <label className="ui-label">Closes At</label>
-                                        <input 
-                                            className="w-full bg-gray-50 border-none rounded-lg px-4 py-3 font-bold text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all"
-                                            value={salonSettings.closingHours}
-                                            onChange={e => setSalonSettings({...salonSettings, closingHours: e.target.value})}
-                                            placeholder="8:00 PM"
-                                        />
+                                        <div className="flex rounded-lg border border-gray-300 overflow-hidden focus-within:border-[#D4AF37] focus-within:ring-2 focus-within:ring-[#D4AF37]/20 transition-all bg-white shadow-2xs">
+                                            <input 
+                                                className="w-full bg-white px-2.5 sm:px-3.5 py-2 sm:py-2.5 font-medium text-xs sm:text-sm text-gray-900 placeholder-gray-400 outline-none min-w-0"
+                                                value={salonSettings.closingHours ? salonSettings.closingHours.replace(/\s*(AM|PM)/i, '').trim() : ''}
+                                                onChange={e => {
+                                                    const currentPeriod = (salonSettings.closingHours && salonSettings.closingHours.toUpperCase().includes('AM')) ? 'AM' : 'PM';
+                                                    const newTime = e.target.value.replace(/\s*(AM|PM)/i, '').trim();
+                                                    setSalonSettings({...salonSettings, closingHours: newTime ? `${newTime} ${currentPeriod}` : ''});
+                                                }}
+                                                placeholder="8:00"
+                                            />
+                                            <div className="flex border-l border-gray-200 p-0.5 sm:p-1 bg-gray-50 items-center gap-0.5 sm:gap-1 shrink-0">
+                                                {['AM', 'PM'].map((p) => {
+                                                    const isSelected = (salonSettings.closingHours && salonSettings.closingHours.toUpperCase().includes('AM')) ? p === 'AM' : p === 'PM';
+                                                    return (
+                                                        <button
+                                                            key={p}
+                                                            type="button"
+                                                            onClick={() => {
+                                                                const raw = salonSettings.closingHours ? salonSettings.closingHours.replace(/\s*(AM|PM)/i, '').trim() : '8:00';
+                                                                setSalonSettings({...salonSettings, closingHours: `${raw} ${p}`});
+                                                            }}
+                                                            className={`px-1.5 sm:px-2.5 py-1 text-[11px] sm:text-xs font-bold rounded transition-colors ${
+                                                                isSelected ? 'bg-[#D4AF37] text-white shadow-xs' : 'text-gray-600 hover:bg-gray-200'
+                                                            }`}
+                                                        >
+                                                            {p}
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -715,9 +798,9 @@ export function SalonManagementPage() {
                                 <button 
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="salon-action-button salon-action-button--primary px-8 py-4 rounded-xl shadow-xl shadow-[#D4AF37]/20"
+                                    className="inline-flex h-11 min-h-[44px] items-center justify-center gap-2 px-8 rounded-xl bg-[#D4AF37] text-white font-semibold text-sm hover:bg-[#b8962e] active:scale-[0.99] transition-all shadow-md shadow-[#D4AF37]/25 hover:shadow-lg disabled:opacity-60 cursor-pointer"
                                 >
-                                    {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : "Save Changes"}
+                                    {isSubmitting ? <Loader2 size={16} className="animate-spin text-white" /> : "Save Changes"}
                                 </button>
                             </div>
                         </form>
@@ -754,9 +837,9 @@ export function SalonManagementPage() {
                                     type="submit"
                                     disabled={isSubmitting}
                                     onClick={(e) => e.stopPropagation()}
-                                    className="salon-action-button salon-action-button--dark px-8 rounded-xl"
+                                    className="inline-flex h-11 min-h-[44px] items-center justify-center gap-2 px-8 rounded-xl bg-[#1a1a1a] text-white font-semibold text-sm hover:bg-black active:scale-[0.99] transition-all shadow-md disabled:opacity-60 cursor-pointer"
                                 >
-                                    {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : "Upload Images"}
+                                    {isSubmitting ? <Loader2 size={16} className="animate-spin text-white" /> : "Upload Images"}
                                 </button>
                             )}
                         </form>
@@ -797,7 +880,7 @@ export function SalonManagementPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                     {/* Form Section */}
                     <div className="lg:col-span-4">
-                        <div className="bg-white rounded-xl p-6 border border-gray-100 shadow-sm sticky top-32">
+                        <div className="bg-white rounded-2xl p-6 border border-gray-200/90 shadow-sm sticky top-32">
                             <h2 className="text-xl font-sans font-semibold text-gray-900 mb-4 flex items-center gap-2">
                                 <Plus size={20} className="text-[#D4AF37]" />
                                 {tab === "services" ? "Add New Service" : "Add Team Member"}
@@ -811,7 +894,7 @@ export function SalonManagementPage() {
                                             required
                                             value={serviceForm.name}
                                             onChange={e => setServiceForm({...serviceForm, name: e.target.value})}
-                                            className="w-full bg-gray-50 border-none rounded-xl px-4 py-3 placeholder-gray-400 text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none"
+                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 placeholder-gray-400 text-sm font-medium text-gray-900 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none shadow-2xs"
                                             placeholder="e.g. Signature Haircut"
                                         />
                                     </div>
@@ -823,7 +906,7 @@ export function SalonManagementPage() {
                                                 type="number"
                                                 value={serviceForm.price}
                                                 onChange={e => setServiceForm({...serviceForm, price: e.target.value})}
-                                                className="w-full bg-gray-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none"
+                                                className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none shadow-2xs"
                                                 placeholder="499"
                                             />
                                         </div>
@@ -834,15 +917,16 @@ export function SalonManagementPage() {
                                             rows="3"
                                             value={serviceForm.description}
                                             onChange={e => setServiceForm({...serviceForm, description: e.target.value})}
-                                            className="w-full bg-gray-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none resize-none"
+                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none resize-none shadow-2xs"
                                             placeholder="Tell customers what to expect..."
                                         ></textarea>
                                     </div>
                                     <button 
+                                        type="submit"
                                         disabled={isSubmitting}
-                                        className="salon-action-button salon-action-button--dark w-full py-4 rounded-xl mt-4"
+                                        className="w-full h-11 min-h-[44px] mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#1a1a1a] text-white font-semibold text-sm hover:bg-black active:scale-[0.99] transition-all shadow-md disabled:opacity-60 cursor-pointer"
                                     >
-                                        {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : "Save Service"}
+                                        {isSubmitting ? <Loader2 size={16} className="animate-spin text-white" /> : "Save Service"}
                                     </button>
                                 </form>
                             ) : (
@@ -853,7 +937,7 @@ export function SalonManagementPage() {
                                             required
                                             value={staffForm.name}
                                             onChange={e => setStaffForm({...staffForm, name: e.target.value})}
-                                            className="w-full bg-gray-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none"
+                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none shadow-2xs"
                                             placeholder="Full Name"
                                         />
                                     </div>
@@ -863,7 +947,7 @@ export function SalonManagementPage() {
                                             required
                                             value={staffForm.role}
                                             onChange={e => setStaffForm({...staffForm, role: e.target.value})}
-                                            className="w-full bg-gray-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none"
+                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none shadow-2xs"
                                             placeholder="e.g. Master Stylist"
                                         />
                                     </div>
@@ -873,7 +957,7 @@ export function SalonManagementPage() {
                                             type="number"
                                             value={staffForm.experience}
                                             onChange={e => setStaffForm({...staffForm, experience: e.target.value})}
-                                            className="w-full bg-gray-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none"
+                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none shadow-2xs"
                                             placeholder="5"
                                         />
                                     </div>
@@ -882,15 +966,16 @@ export function SalonManagementPage() {
                                         <input 
                                             value={staffForm.skills}
                                             onChange={e => setStaffForm({...staffForm, skills: e.target.value})}
-                                            className="w-full bg-gray-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none"
+                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none shadow-2xs"
                                             placeholder="Fading, Coloring, Grooming"
                                         />
                                     </div>
                                     <button 
+                                        type="submit"
                                         disabled={isSubmitting}
-                                        className="salon-action-button salon-action-button--dark w-full py-4 rounded-xl mt-4"
+                                        className="w-full h-11 min-h-[44px] mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#1a1a1a] text-white font-semibold text-sm hover:bg-black active:scale-[0.99] transition-all shadow-md disabled:opacity-60 cursor-pointer"
                                     >
-                                        {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : "Add to Team"}
+                                        {isSubmitting ? <Loader2 size={16} className="animate-spin text-white" /> : "Add to Team"}
                                     </button>
                                 </form>
                             )}
@@ -982,57 +1067,57 @@ export function SalonManagementPage() {
                                  )
                              ) : (
                                  staff.length > 0 ? (
-                                     <div className="flex flex-wrap justify-start gap-4">
-                                         {staff.map(m => (
-                                             <div key={m._id} className="relative w-[200px] h-[256px] max-w-full min-w-0 bg-white p-5 rounded-xl border border-gray-100 shadow-sm group hover:border-[#D4AF37]/30 hover:shadow-md transition-all flex flex-col items-center text-center">
-                                                 {editingStaffId === m._id ? (
-                                                     <div className="w-full h-full flex flex-col justify-center gap-2">
-                                                         <input 
-                                                             aria-label="Staff member name"
-                                                             className="w-full bg-gray-50 border border-gray-100 rounded-lg px-3 py-2 font-medium text-sm"
-                                                             value={editStaffForm.name}
-                                                             onChange={e => setEditStaffForm({...editStaffForm, name: e.target.value})}
-                                                         />
-                                                         <input 
-                                                             aria-label="Staff member role"
-                                                             className="w-full bg-gray-50 border border-gray-100 rounded-lg px-3 py-2 text-sm"
-                                                             value={editStaffForm.role}
-                                                             onChange={e => setEditStaffForm({...editStaffForm, role: e.target.value})}
-                                                         />
-                                                         <input
-                                                             aria-label="Experience in years"
-                                                             type="number"
-                                                             min="0"
-                                                             className="w-full bg-gray-50 border border-gray-100 rounded-lg px-3 py-2 text-sm"
-                                                             value={editStaffForm.experience}
-                                                             onChange={e => setEditStaffForm({...editStaffForm, experience: e.target.value})}
-                                                             placeholder="Experience (years)"
-                                                         />
-                                                         <div className="flex gap-2">
-                                                             <button onClick={() => handleUpdateStaff(m._id)} className="flex-1 bg-[#1a1a1a] text-white py-2 rounded-xl text-xs font-bold hover:bg-black transition-all flex items-center justify-center gap-2">
-                                                                 <Save size={14} /> Save
-                                                             </button>
-                                                             <button onClick={() => setEditingStaffId(null)} className="px-4 bg-gray-100 rounded-xl text-gray-500 hover:bg-gray-200 transition-all font-bold text-xs"><X size={14} /></button>
-                                                         </div>
-                                                     </div>
-                                                 ) : (
-                                                     <>
-                                                         <div className="absolute right-3 top-3 flex gap-1">
-                                                             <button type="button" aria-label={`Delete ${m.name}`} onClick={() => handleDeleteStaff(m._id)} className="rounded-md p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-600"><Trash2 size={14} /></button>
-                                                         </div>
-                                                         <div className="relative mb-4 mt-1">
-                                                             {m.profilePic ? <img src={m.profilePic} alt={m.name} className="size-20 rounded-full border-2 border-amber-100 object-cover" /> : <div className="size-20 rounded-full bg-gradient-to-br from-[#1a1a1a] to-gray-700 flex items-center justify-center text-white text-2xl font-semibold border-2 border-[#D4AF37]/40">{(m.name || "?").split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase()}</div>}
-                                                         </div>
-                                                         <h3 className="w-full truncate text-sm font-semibold leading-5 text-gray-900">{m.name}</h3>
-                                                         <p className="mt-0.5 w-full truncate text-xs font-medium text-[#B88A16]">{formatLabel(m.role, "Stylist")}</p>
-                                                         {Number(m.experience) > 0 ? <span className="mt-2 inline-flex items-center gap-1 rounded-full border border-gray-100 bg-gray-50 px-2.5 py-1 text-[11px] font-medium text-gray-600"><Award size={11} className="text-orange-500" />{Number(m.experience)} yrs exp</span> : <span className="mt-2 text-[11px] text-gray-400">Experience not provided</span>}
-                                                         {!(Number(m.experience) > 0) && m.skills?.length > 0 && <div className="mt-2 flex max-h-8 flex-wrap justify-center gap-1 overflow-hidden">{m.skills.slice(0, 2).map((skill, index) => <span key={`${skill}-${index}`} className="max-w-full truncate rounded-full border border-amber-100 bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-800">{formatLabel(skill)}</span>)}</div>}
-                                                         <button type="button" onClick={() => { setEditingStaffId(m._id); setEditStaffForm({ name: m.name, role: m.role, experience: String(m.experience ?? ""), skills: m.skills?.join(", ") || "" }); }} className="mt-auto inline-flex min-h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#1a1a1a] px-3 py-2 text-xs font-semibold text-white hover:bg-black"><Edit2 size={12} className="text-[#D4AF37]" />Edit Profile</button>
-                                                     </>
-                                                 )}
-                                             </div>
-                                         ))}
-                                     </div>
+                                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4">
+                                          {staff.map(m => (
+                                              <div key={m._id} className="relative w-full h-[256px] min-w-0 bg-white p-3 sm:p-5 rounded-xl border border-gray-100 shadow-sm group hover:border-[#D4AF37]/30 hover:shadow-md transition-all flex flex-col items-center text-center">
+                                                  {editingStaffId === m._id ? (
+                                                      <div className="w-full h-full flex flex-col justify-center gap-2">
+                                                          <input 
+                                                              aria-label="Staff member name"
+                                                              className="w-full bg-gray-50 border border-gray-100 rounded-lg px-3 py-2 font-medium text-sm"
+                                                              value={editStaffForm.name}
+                                                              onChange={e => setEditStaffForm({...editStaffForm, name: e.target.value})}
+                                                          />
+                                                          <input 
+                                                              aria-label="Staff member role"
+                                                              className="w-full bg-gray-50 border border-gray-100 rounded-lg px-3 py-2 text-sm"
+                                                              value={editStaffForm.role}
+                                                              onChange={e => setEditStaffForm({...editStaffForm, role: e.target.value})}
+                                                          />
+                                                          <input
+                                                              aria-label="Experience in years"
+                                                              type="number"
+                                                              min="0"
+                                                              className="w-full bg-gray-50 border border-gray-100 rounded-lg px-3 py-2 text-sm"
+                                                              value={editStaffForm.experience}
+                                                              onChange={e => setEditStaffForm({...editStaffForm, experience: e.target.value})}
+                                                              placeholder="Experience (years)"
+                                                          />
+                                                          <div className="flex gap-2">
+                                                              <button onClick={() => handleUpdateStaff(m._id)} className="flex-1 bg-[#1a1a1a] text-white py-2 rounded-xl text-xs font-bold hover:bg-black transition-all flex items-center justify-center gap-2">
+                                                                  <Save size={14} /> Save
+                                                              </button>
+                                                              <button onClick={() => setEditingStaffId(null)} className="px-4 bg-gray-100 rounded-xl text-gray-500 hover:bg-gray-200 transition-all font-bold text-xs"><X size={14} /></button>
+                                                          </div>
+                                                      </div>
+                                                  ) : (
+                                                      <>
+                                                          <div className="absolute right-2.5 top-2.5 sm:right-3 sm:top-3 flex gap-1">
+                                                              <button type="button" aria-label={`Delete ${m.name}`} onClick={() => handleDeleteStaff(m._id)} className="rounded-md p-1 sm:p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-600"><Trash2 size={14} /></button>
+                                                          </div>
+                                                          <div className="relative mb-2.5 sm:mb-4 mt-1">
+                                                              {m.profilePic ? <img src={m.profilePic} alt={m.name} className="size-16 sm:size-20 rounded-full border-2 border-amber-100 object-cover" /> : <div className="size-16 sm:size-20 rounded-full bg-gradient-to-br from-[#1a1a1a] to-gray-700 flex items-center justify-center text-white text-xl sm:text-2xl font-semibold border-2 border-[#D4AF37]/40">{(m.name || "?").split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase()}</div>}
+                                                          </div>
+                                                          <h3 className="w-full truncate text-xs sm:text-sm font-semibold leading-5 text-gray-900">{m.name}</h3>
+                                                          <p className="mt-0.5 w-full truncate text-[11px] sm:text-xs font-medium text-[#B88A16]">{formatLabel(m.role, "Stylist")}</p>
+                                                          {Number(m.experience) > 0 ? <span className="mt-1.5 sm:mt-2 inline-flex items-center gap-1 rounded-full border border-gray-100 bg-gray-50 px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium text-gray-600"><Award size={11} className="text-orange-500" />{Number(m.experience)} yrs exp</span> : <span className="mt-1.5 sm:mt-2 text-[10px] sm:text-[11px] text-gray-400">Experience not provided</span>}
+                                                          {!(Number(m.experience) > 0) && m.skills?.length > 0 && <div className="mt-1.5 sm:mt-2 flex max-h-8 flex-wrap justify-center gap-1 overflow-hidden">{m.skills.slice(0, 2).map((skill, index) => <span key={`${skill}-${index}`} className="max-w-full truncate rounded-full border border-amber-100 bg-amber-50 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-medium text-amber-800">{formatLabel(skill)}</span>)}</div>}
+                                                          <button type="button" onClick={() => { setEditingStaffId(m._id); setEditStaffForm({ name: m.name, role: m.role, experience: String(m.experience ?? ""), skills: m.skills?.join(", ") || "" }); }} className="mt-auto inline-flex min-h-8 w-full items-center justify-center gap-1 sm:gap-1.5 rounded-lg bg-[#1a1a1a] px-2 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-white hover:bg-black"><Edit2 size={12} className="text-[#D4AF37]" />Edit Profile</button>
+                                                      </>
+                                                  )}
+                                              </div>
+                                          ))}
+                                      </div>
                                  ) : (
                                      <div className="bg-white rounded-xl py-10 md:py-12 px-6 text-center border border-gray-100 shadow-sm border-dashed">
                                          <Users className="mx-auto text-gray-200 mb-3" size={32} />

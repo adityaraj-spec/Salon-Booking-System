@@ -6,6 +6,14 @@ html { -webkit-text-size-adjust: 100%; }
 body { min-width: 320px; overflow-x: clip; }
 button, input, select, textarea, [role="button"] { min-height: 44px; }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* ── SALONNOW DESIGN SYSTEM: LUXURY CONSUMER UI ── */
 @theme {
   /* Unified Clean Sans-Serif Typography Stack */
@@ -258,6 +266,35 @@ button, input, select, textarea, [role="button"] { min-height: 44px; }
     box-shadow: 0 4px 14px -2px rgba(28, 25, 23, 0.25);
   }
 
+  
+  /* Action button fallbacks */
+  .salon-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .salon-action-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .salon-action-button--primary {
+    background-color: #D4AF37;
+    color: #FFFFFF;
+  }
+  .salon-action-button--primary:hover:not(:disabled) {
+    background-color: #b8962e;
+  }
+  .salon-action-button--dark {
+    background-color: #1a1a1a;
+    color: #FFFFFF;
+  }
+  .salon-action-button--dark:hover:not(:disabled) {
+    background-color: #000000;
+  }
+
   .salon-btn-dark:hover:not(:disabled) {
     background-color: #000000;
     transform: scale(1.01);
@@ -322,11 +359,7 @@ button, input, select, textarea, [role="button"] { min-height: 44px; }
   .mobile-bottom-nav { display: grid; }
   .mobile-nav-spacer { height: 76px; }
   .customer-page { padding-inline: 1rem; }
-  .landing-hero { min-height: min(760px, 88svh); padding-top: 5.5rem; padding-bottom: 2rem; }
   .landing-page section:not(.landing-hero) { scroll-margin-top: 5rem; }
-  .landing-page .landing-hero h1 { max-width: 19ch; font-size: clamp(2.15rem, 9vw, 3.1rem) !important; line-height: 1.08 !important; letter-spacing: -0.045em !important; }
-  .landing-page .landing-hero h1 button { font-size: inherit; line-height: inherit; }
-  .landing-page .landing-hero > div > div:first-child { font-size: 10px; }
   .landing-page section:not(.landing-hero) { padding-top: 2.75rem; padding-bottom: 2.75rem; }
   .landing-page .grid.grid-cols-2 { gap: .75rem; }
   .landing-page .max-w-7xl { max-width: 100%; }
@@ -379,9 +412,6 @@ button, input, select, textarea, [role="button"] { min-height: 44px; }
   .salon-management-page > div > div:nth-of-type(1) h2 { font-size: 1.45rem; line-height: 1.2; }
 }
 
-@media (min-width: 768px) {
-  .landing-hero { min-height: 680px; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .skeleton {

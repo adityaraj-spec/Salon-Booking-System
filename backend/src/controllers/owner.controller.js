@@ -1,3 +1,20 @@
+const normalizeTimeString = (val) => {
+    if (!val || typeof val !== "string") return val;
+    const trimmed = val.trim();
+    if (!trimmed) return "";
+    const match = trimmed.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?$/i);
+    if (!match) return trimmed;
+    let hours = parseInt(match[1], 10);
+    const minutes = match[2] || "00";
+    let period = match[3]?.toUpperCase();
+    if (!period) {
+        period = hours >= 12 ? "PM" : "AM";
+        if (hours > 12) hours -= 12;
+        if (hours === 0) hours = 12;
+    }
+    return `${hours}:${minutes} ${period}`;
+};
+
 import * as queueService from "../services/queue.service.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import ApiError from "../utils/apiError.js";
@@ -140,8 +157,8 @@ const updateOwnerSalon = asyncHandler(async (req, res) => {
     if (description !== undefined) updates.description = description;
     if (address) updates.address = address;
     if (contactNumber) updates.contactNumber = contactNumber;
-    if (openingHours) updates.openingHours = openingHours;
-    if (closingHours) updates.closingHours = closingHours;
+    if (openingHours) updates.openingHours = normalizeTimeString(openingHours);
+    if (closingHours) updates.closingHours = normalizeTimeString(closingHours);
     if (totalSeats) updates.totalSeats = totalSeats;
     if (newImageUrls.length > 0) updates.images = [...(salon.images || []), ...newImageUrls];
 
