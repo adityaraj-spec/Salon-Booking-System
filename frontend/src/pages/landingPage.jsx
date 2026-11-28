@@ -186,29 +186,29 @@ export function LandingPage() {
                     </motion.h1>
 
                     {/* CTAs: Primary & Secondary (Use my location) */}
-                    <motion.div variants={fadeUpVariants} className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 w-full max-w-sm sm:max-w-none px-4 sm:px-0">
+                    <motion.div variants={fadeUpVariants} className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 w-full">
                         <NavLink 
                             to={`/home?city=${encodeURIComponent(resolvedCity)}`} 
-                            className="w-full sm:w-auto h-11 min-h-[44px] px-5 sm:px-6 text-sm font-semibold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95 bg-[#ffd166] text-[#1a1a1a] hover:bg-[#ffc633] cursor-pointer"
+                            className="w-[210px] sm:w-auto h-11 min-h-[44px] px-4 sm:px-6 text-sm font-semibold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95 bg-[#ffd166] text-[#1a1a1a] hover:bg-[#ffc633] cursor-pointer"
                         >
-                            <span>Salons in {resolvedCity}</span>
-                            <ArrowRight size={16} />
+                            <span className="truncate">Salons in {resolvedCity}</span>
+                            <ArrowRight size={16} className="shrink-0" />
                         </NavLink>
 
                         <button 
                             type="button"
                             onClick={handleUseLocation}
                             disabled={detectingLocation}
-                            className="w-full sm:w-auto h-11 min-h-[44px] px-5 sm:px-6 text-sm font-semibold rounded-xl transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95 border border-white/80 text-white hover:bg-white/15 backdrop-blur-sm flex items-center justify-center gap-2 disabled:opacity-75 cursor-pointer"
+                            className="w-[210px] sm:w-auto h-11 min-h-[44px] px-4 sm:px-6 text-sm font-semibold rounded-xl transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95 border border-white/80 text-white hover:bg-white/15 backdrop-blur-sm flex items-center justify-center gap-2 disabled:opacity-75 cursor-pointer"
                         >
                             {detectingLocation ? (
                                 <>
-                                    <Loader2 size={16} className="animate-spin text-[#ffd166]" />
+                                    <Loader2 size={16} className="animate-spin text-[#ffd166] shrink-0" />
                                     <span>Locating...</span>
                                 </>
                             ) : (
                                 <>
-                                    <Navigation size={16} className="text-[#ffd166]" />
+                                    <Navigation size={16} className="text-[#ffd166] shrink-0" />
                                     <span>Use my location</span>
                                 </>
                             )}
@@ -217,7 +217,7 @@ export function LandingPage() {
                         {!user && (
                             <NavLink 
                                 to="/signup" 
-                                className="w-full sm:w-auto h-11 min-h-[44px] px-5 sm:px-6 text-sm font-semibold rounded-xl transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95 border border-white/50 hover:border-white bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm flex items-center justify-center cursor-pointer"
+                                className="w-[210px] sm:w-auto h-11 min-h-[44px] px-4 sm:px-6 text-sm font-semibold rounded-xl transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95 border border-white/50 hover:border-white bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm flex items-center justify-center cursor-pointer"
                             >
                                 Sign up
                             </NavLink>
