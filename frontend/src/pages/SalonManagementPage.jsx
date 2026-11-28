@@ -1,42 +1,4 @@
-const INDIAN_STATES_AND_UTS = [
-    "Andaman and Nicobar Islands",
-    "Andhra Pradesh",
-    "Arunachal Pradesh",
-    "Assam",
-    "Bihar",
-    "Chandigarh",
-    "Chhattisgarh",
-    "Dadra and Nagar Haveli and Daman and Diu",
-    "Delhi",
-    "Goa",
-    "Gujarat",
-    "Haryana",
-    "Himachal Pradesh",
-    "Jammu and Kashmir",
-    "Jharkhand",
-    "Karnataka",
-    "Kerala",
-    "Ladakh",
-    "Lakshadweep",
-    "Madhya Pradesh",
-    "Maharashtra",
-    "Manipur",
-    "Meghalaya",
-    "Mizoram",
-    "Nagaland",
-    "Odisha",
-    "Puducherry",
-    "Punjab",
-    "Rajasthan",
-    "Sikkim",
-    "Tamil Nadu",
-    "Telangana",
-    "Tripura",
-    "Uttar Pradesh",
-    "Uttarakhand",
-    "West Bengal"
-];
-
+import { StateCitySelector } from "../components/StateCitySelector";
 import { useState, useEffect } from "react";
 import { useNavigate, NavLink } from "react-router-dom";
 import axiosInstance from "../api/axiosConfig";
@@ -677,39 +639,17 @@ export function SalonManagementPage() {
                                         required
                                     />
                                 </div>
-                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 md:col-span-2">
+                                <div className="space-y-4 md:col-span-2">
+                                    <StateCitySelector
+                                        stateValue={salonSettings.state}
+                                        cityValue={salonSettings.city}
+                                        onStateChange={(st) => setSalonSettings(prev => ({ ...prev, state: st, city: "" }))}
+                                        onCityChange={(ct) => setSalonSettings(prev => ({ ...prev, city: ct }))}
+                                        gridCols="grid-cols-1 sm:grid-cols-2"
+                                        labelClassName="ui-label block mb-1.5"
+                                        inputClassName="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all shadow-2xs pr-10"
+                                    />
                                     <div className="space-y-1.5">
-                                        <label className="ui-label">State</label>
-                                        <select 
-                                            required
-                                            className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all appearance-none cursor-pointer shadow-2xs"
-                                            value={salonSettings.state}
-                                            onChange={e => setSalonSettings({...salonSettings, state: e.target.value})}
-                                            style={{
-                                                backgroundImage: "url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%231A1A1A%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E')",
-                                                backgroundRepeat: 'no-repeat',
-                                                backgroundPosition: 'right 1.25rem top 50%',
-                                                backgroundSize: '0.65rem auto',
-                                                paddingRight: '2.5rem'
-                                            }}
-                                        >
-                                            <option value="">Select State</option>
-                                            {INDIAN_STATES_AND_UTS.map((st) => (
-                                                <option key={st} value={st}>{st}</option>
-                                            ))}
-                                        </select>
-                                    </div>
-                                    <div className="space-y-1.5">
-                                        <label className="ui-label">City</label>
-                                        <input 
-                                            className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all shadow-2xs"
-                                            value={salonSettings.city}
-                                            onChange={e => setSalonSettings({...salonSettings, city: e.target.value})}
-                                            placeholder="Mumbai"
-                                            required
-                                        />
-                                    </div>
-                                    <div className="space-y-1.5 md:col-span-2">
                                         <label className="ui-label">Pincode / Zip Code</label>
                                         <input 
                                             className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all shadow-2xs"

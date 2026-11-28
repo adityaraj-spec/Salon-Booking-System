@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { useLocation, NavLink } from 'react-router-dom';
-import { Scissors, LogOut, ChevronDown, User, Calendar, Settings, Menu, X, Bell, CheckCircle2, Clock, LayoutDashboard, Heart, Store } from "lucide-react";
+import { Scissors, LogOut, ChevronDown, User, Calendar, Menu, X, Bell, CheckCircle2, Clock, LayoutDashboard, Heart, Store } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useSocket } from "../context/SocketContext";
 import { useUI } from "../context/UIContext";
@@ -362,15 +362,6 @@ export function NavBar() {
                                                     </NavLink>
                                                 </>
                                             )}
-
-                                            <NavLink
-                                                to="/profile"
-                                                className="flex items-center gap-3 mx-1.5 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#D4AF37] transition-all"
-                                                onClick={() => setIsMenuOpen(false)}
-                                            >
-                                                <Settings size={18} />
-                                                Settings
-                                            </NavLink>
 
                                             {(user?.role === "salonOwner" || user?.role === "super_admin") && (
                                                 <>
