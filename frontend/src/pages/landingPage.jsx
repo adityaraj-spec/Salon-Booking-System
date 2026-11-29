@@ -240,7 +240,7 @@ export function LandingPage() {
                             initial={{ scale: 0.95, y: 15 }}
                             animate={{ scale: 1, y: 0 }}
                             exit={{ scale: 0.95, y: 15 }}
-                            className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-gray-100 max-h-[85vh] flex flex-col"
+                            className="bg-white rounded-[18px] max-w-lg w-full p-6 border border-[#E5E7EB] max-h-[85vh] flex flex-col"
                             onClick={(e) => e.stopPropagation()}
                         >
                             <div className="flex items-center justify-between pb-4 border-b border-gray-100">
@@ -415,7 +415,7 @@ export function LandingPage() {
             {(loading || cheapestServices.length > 0) && (
                 <section className="py-6 md:py-10 px-4 sm:px-6 lg:px-8">
                     <div className="max-w-7xl mx-auto">
-                        <div className="bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+                        <div className="bg-white border border-[#E5E7EB] rounded-[18px] p-5">
                             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-4 gap-2">
                                 <div className="flex items-baseline gap-3">
                                     <h2 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">Cheapest Services</h2>
@@ -434,7 +434,7 @@ export function LandingPage() {
                                         [...Array(6)].map((_, i) => <MiniSalonCardSkeleton key={i} />)
                                     ) : (
                                         cheapestServices.map((service) => (
-                                            <div key={service._id} className="min-w-[210px] w-[210px] flex-shrink-0 bg-white border border-gray-100 rounded-xl overflow-hidden flex flex-col hover:shadow-md transition group snap-start cursor-pointer" onClick={() => service.salon?._id && navigate(`/shop/${service.salon._id}`)}>
+                                            <div key={service._id} className="min-w-[210px] w-[210px] flex-shrink-0 bg-white border border-[#E5E7EB] rounded-[16px] overflow-hidden flex flex-col hover:border-[#D1D5DB] transition group snap-start cursor-pointer" onClick={() => service.salon?._id && navigate(`/shop/${service.salon._id}`)}>
                                                 <div className="relative h-36 w-full overflow-hidden flex-shrink-0">
                                                     <img src={service.salon?.images?.[0] || salonPlaceholder} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={service.name} />
                                                     <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/75 to-transparent px-3 py-2">
@@ -476,7 +476,7 @@ export function LandingPage() {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                         {WHY_CHOOSE.map((card, i) => (
-                            <div key={i} className="bg-[#fafafa] border border-gray-100 p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+                            <div key={i} className="bg-white border border-[#E5E7EB] p-6 rounded-[18px] hover:border-[#D1D5DB] transition-colors flex flex-col gap-4">
                                 <div className={`w-10 h-10 ${card.bg} rounded-xl flex items-center justify-center shrink-0`}>{card.icon}</div>
                                 <div>
                                     <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1">{card.title}</h3>
@@ -535,7 +535,7 @@ export function LandingPage() {
                                     { title: "Flexible Payment", desc: "Pay securely online via UPI/cards or directly at the salon counter." },
                                     { title: "Live Chair Availability", desc: "See open chairs and live wait times so you never have to wait." },
                                 ].map((item, i) => (
-                                    <div key={i} className="p-4 bg-[#fafafa] border border-gray-100 rounded-xl flex flex-col gap-1 hover:border-[#D4AF37]/30 transition-all">
+                                    <div key={i} className="p-4 bg-white border border-[#E5E7EB] rounded-[14px] flex flex-col gap-1 hover:border-[#D4AF37]/50 transition-colors">
                                         <h4 className="text-base font-semibold text-gray-900">{item.title}</h4>
                                         <p className="text-gray-500 text-xs leading-relaxed">{item.desc}</p>
                                     </div>
@@ -550,7 +550,7 @@ export function LandingPage() {
                         </div>
 
                         {/* Right: How to book steps */}
-                        <div className="bg-[#fafafa] p-6 md:p-8 rounded-xl border border-gray-100 h-fit">
+                        <div className="bg-white p-6 md:p-8 rounded-[18px] border border-[#E5E7EB] h-fit">
                             <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-4 flex items-center gap-2">
                                 <Clock size={20} className="text-[#D4AF37]" /> 4 Simple Steps to Book
                             </h3>

@@ -92,7 +92,7 @@ export function ResetPasswordPage() {
                 </div>
 
                 {/* Main Card */}
-                <div className="bg-white rounded-2xl shadow-soft-lg border border-stone-200/60 p-6 sm:p-8">
+                <div className="bg-white rounded-[18px] border border-[#E5E7EB] p-6 sm:p-8">
                     {success ? (
                         <div className="text-center py-4">
                             <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4 border border-emerald-100 shadow-sm">

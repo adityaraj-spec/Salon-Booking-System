@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useCallback } from "react";
+﻿import { useEffect, useMemo, useState, useCallback } from "react";
 import { useParams, NavLink, useNavigate, useLocation } from "react-router-dom";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import { BookingPageSkeleton } from "../components/skeletons/index.jsx";
@@ -403,7 +403,7 @@ export function BookingPage() {
 
         return (
             <div className="min-h-screen bg-[#fafafa] py-12 px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center">
-                <div className="w-full max-w-xl bg-white border border-stone-200/50 rounded-xl p-5 sm:p-8 shadow-xl relative overflow-hidden">
+                <div className="w-full max-w-xl bg-white border border-[#E5E7EB] rounded-[18px] p-5 sm:p-8 relative overflow-hidden">
                     {turnSoonAlert && (
                         <div className="mb-6 bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-xl p-4 text-xs sm:text-sm font-bold flex items-center gap-3 shadow-lg animate-pulse">
                             <Sparkles className="w-6 h-6 flex-shrink-0" />
@@ -563,7 +563,7 @@ export function BookingPage() {
                                 You are marked as arrived at <strong>{salon?.name}</strong>. Please relax in the waiting area.
                             </p>
 
-                            <div className="bg-gray-50 rounded-xl p-5 border border-stone-200/50 mb-6">
+                            <div className="bg-white rounded-[16px] p-5 border border-[#E5E7EB] mb-6">
                                 <div className="flex justify-between items-center mb-2">
                                     <span className="text-xs text-gray-500">Spot in Line</span>
                                     <span className="font-bold text-gray-900 text-lg">#{activeBooking.queuePosition}</span>
@@ -709,7 +709,7 @@ export function BookingPage() {
                 </div>
             </header>
 
-            <main className="flex-1 pt-[57px] md:pt-[61px] pb-24 lg:pb-12">
+            <main className="flex-1 pt-[65px] md:pt-[69px] pb-24 lg:pb-12">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
                     {/* Header */}
@@ -732,22 +732,22 @@ export function BookingPage() {
                     </div>
 
                     {/* LIVE SALON QUEUE STATUS BANNER */}
-                    <div className="mb-5 sm:mb-6 bg-white border border-stone-200/50 rounded-xl p-3.5 sm:p-5 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-5">
+                    <div className="mb-5 sm:mb-6 bg-white border border-[#E5E7EB] rounded-[18px] overflow-hidden flex flex-col sm:flex-row">
                         <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[#D4AF37] shrink-0">
-                                <Clock size={24} />
+                            <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[#D4AF37] shrink-0">
+                                <Clock size={20} />
                             </div>
                             <div>
-                                <p className="text-xs font-semibold text-gray-400">Estimated Wait Time</p>
-                                <p className="text-xl font-sans font-bold text-gray-900 mt-0.5">
+                                <p className="text-xs font-medium text-gray-400">Estimated Wait Time</p>
+                                <p className="text-lg font-bold text-gray-900 mt-0.5">
                                     ~{queueSummary?.estimatedWaitRangeForNewCustomer?.min || 5} – {queueSummary?.estimatedWaitRangeForNewCustomer?.max || 20} mins wait
                                 </p>
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-6 border-t md:border-t-0 md:border-l border-stone-200/50 pt-4 md:pt-0 md:pl-6 w-full md:w-auto">
+                        <div className="flex items-center gap-5 p-4 sm:p-5">
                             <div>
-                                <p className="text-xs font-semibold text-gray-400">People Ahead of You</p>
+                                <p className="text-[11px] font-medium text-gray-400">People Ahead of You</p>
                                 <p className="text-lg font-bold text-gray-900">
                                     {queueSummary?.waitingCount || 0} customer{(queueSummary?.waitingCount || 0) === 1 ? "" : "s"}
                                 </p>
@@ -786,10 +786,10 @@ export function BookingPage() {
                                                 <button
                                                     key={service._id}
                                                     onClick={() => toggleService(service)}
-                                                    className={`group relative p-3 sm:p-3.5 rounded-xl border-2 transition-all flex flex-col justify-between text-left ${
+                                                    className={`group relative p-3.5 rounded-[14px] border transition-all flex flex-col justify-between text-left ${
                                                         isSelected
-                                                            ? "border-[#D4AF37] bg-gradient-to-b from-amber-50/80 to-orange-50/30 shadow-md ring-1 ring-[#D4AF37]/30 scale-[1.02]"
-                                                            : "border-stone-200/50 bg-white hover:border-stone-200/70 hover:shadow-sm"
+                                                            ? "border-[#D4AF37] bg-[#FDFAF0]"
+                                                            : "border-[#E5E7EB] bg-white hover:border-[#9CA3AF]"
                                                     }`}
                                                     type="button"
                                                 >
@@ -835,7 +835,7 @@ export function BookingPage() {
                                             );
                                         })
                                     ) : (
-                                        <div className="col-span-full text-center py-10 bg-white rounded-xl border border-dashed border-stone-200/70 text-gray-400 text-sm">
+                                        <div className="col-span-full text-center py-10 bg-white rounded-[14px] border border-dashed border-[#E5E7EB] text-gray-400 text-sm">
                                             No active services catalog found for this salon.
                                         </div>
                                     )}
@@ -854,10 +854,10 @@ export function BookingPage() {
                                             <button
                                                 key={staff._id}
                                                 onClick={() => setSelectedStaff(selectedStaff?._id === staff._id ? null : staff)}
-                                                className={`cursor-pointer p-4 rounded-xl border-2 transition-all text-center ${
+                                                className={`cursor-pointer p-3.5 rounded-[14px] border transition-all text-center ${
                                                     selectedStaff?._id === staff._id
-                                                        ? "border-[#D4AF37] bg-orange-50/30 shadow-sm"
-                                                        : "border-stone-200/50 bg-white hover:border-stone-200/70"
+                                                        ? "border-[#D4AF37] bg-[#FDFAF0]"
+                                                        : "border-[#E5E7EB] bg-white hover:border-[#9CA3AF]"
                                                 }`}
                                                 type="button"
                                             >
@@ -876,7 +876,7 @@ export function BookingPage() {
                                             </button>
                                         ))
                                     ) : (
-                                        <div className="col-span-full text-center py-6 bg-white rounded-xl border border-dashed border-stone-200/70 text-gray-400 text-sm">
+                                        <div className="col-span-full text-center py-6 bg-white rounded-[14px] border border-dashed border-[#E5E7EB] text-gray-400 text-sm">
                                             You'll get the first free stylist when you arrive.
                                         </div>
                                     )}
@@ -887,8 +887,8 @@ export function BookingPage() {
 
                         {/* RIGHT COLUMN: QUEUE REQUEST SUMMARY */}
                         <div className="lg:col-span-1">
-                            <div className="bg-white border border-stone-200/50 rounded-xl p-4 sm:p-6 sticky top-20 shadow-sm">
-                                <h2 className="text-xl font-bold text-gray-900 tracking-tight mb-4 border-b border-gray-100 pb-3">
+                            <div className="bg-white border border-[#E5E7EB] rounded-[18px] p-4 sm:p-6 sticky top-20">
+                                <h2 className="text-xl font-bold text-gray-900 tracking-tight mb-4 border-b border-[#E5E7EB] pb-3">
                                     Booking Summary
                                 </h2>
 
@@ -907,7 +907,7 @@ export function BookingPage() {
                                                     <span className="font-bold text-gray-900">₹{s.price}</span>
                                                 </div>
                                             ))}
-                                            <div className="flex justify-between items-center text-xs text-gray-500 pt-3 border-t border-stone-200/50">
+                                            <div className="flex justify-between items-center text-xs text-gray-500 pt-3 border-t border-[#E5E7EB]">
                                                 <span>Estimated Total Time</span>
                                                 <span className="font-semibold text-gray-800">{combinedDurationMin} mins</span>
                                             </div>
@@ -929,7 +929,7 @@ export function BookingPage() {
                                     </div>
                                 )}
 
-                                <div className="pt-6 border-t border-stone-200/50 mt-6 space-y-4">
+                                <div className="pt-6 border-t border-[#E5E7EB] mt-6 space-y-4">
                                     <div className="flex justify-between items-center">
                                         <span className="text-sm text-gray-500">Est. Total Amount</span>
                                         <span className="text-2xl font-black font-sans text-[#1a1a1a]">₹{subtotal}</span>

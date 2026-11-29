@@ -385,7 +385,7 @@ export function SalonBookingsPage() {
             <div className="space-y-6">
 
                 {/* HEADER & QUEUE STATUS BAR */}
-                <div className="owner-queue-header bg-white rounded-xl p-6 md:p-8 border border-stone-200/50 shadow-soft-md flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="owner-queue-header bg-white rounded-[18px] p-6 md:p-8 border border-[#E5E7EB] flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div>
                         <div className="flex items-center gap-3">
                             <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
@@ -407,7 +407,7 @@ export function SalonBookingsPage() {
 
                     <div className="flex items-center gap-4 flex-wrap">
                         {/* Queue Stats Chips */}
-                        <div className="flex items-center gap-3 bg-stone-50/80 border border-stone-200/50 px-4 py-2.5 rounded-xl shadow-soft-xs">
+                        <div className="flex items-center gap-3 bg-white border border-[#E5E7EB] px-4 py-2.5 rounded-[14px]">
                             <Users size={18} className="text-[#D4AF37]" />
                             <div className="text-left">
                                 <p className="text-[11px] font-semibold text-gray-500 leading-none">Seats Available</p>
@@ -480,7 +480,7 @@ export function SalonBookingsPage() {
                 {activeTab === "queue" && (
                     <div className="space-y-4">
                         {activeQueueList.length === 0 ? (
-                            <div className="bg-white rounded-xl py-10 md:py-12 px-6 text-center border border-gray-100 shadow-sm">
+                            <div className="bg-white rounded-[18px] py-10 md:py-12 px-6 text-center border border-[#E5E7EB]">
                                 <Users size={32} className="text-gray-300 mx-auto mb-3" />
                                 <h3 className="text-lg font-sans font-semibold text-gray-900">The Line is Currently Empty</h3>
                                 <p className="text-xs text-gray-400 mt-1 leading-relaxed">New customers requesting service will appear here once accepted.</p>
@@ -494,12 +494,12 @@ export function SalonBookingsPage() {
                                     return (
                                         <div
                                             key={booking._id}
-                                            className={`bg-white rounded-xl p-6 md:p-8 border transition-all duration-200 shadow-soft-sm hover:shadow-soft-md hover:scale-[1.006] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 ${
+                                            className={`bg-white rounded-[18px] p-5 md:p-7 border transition-colors duration-200 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 ${
                                                 isInProgress
-                                                    ? "border-purple-200/80 bg-purple-50/15"
+                                                    ? "border-purple-300"
                                                     : isArrived
-                                                    ? "border-emerald-200/80 bg-emerald-50/15"
-                                                    : "border-stone-200/60"
+                                                    ? "border-emerald-300"
+                                                    : "border-[#E5E7EB] hover:border-[#D1D5DB]"
                                             }`}
                                         >
                                             {/* LEFT: Queue Position Badge & Customer Info */}
@@ -642,7 +642,7 @@ export function SalonBookingsPage() {
                 {activeTab === "requests" && (
                     <div className="space-y-4">
                         {incomingRequests.length === 0 ? (
-                            <div className="bg-white rounded-xl py-10 md:py-12 px-6 text-center border border-gray-100 shadow-sm">
+                            <div className="bg-white rounded-[18px] py-10 md:py-12 px-6 text-center border border-[#E5E7EB]">
                                 <Clock size={32} className="text-gray-300 mx-auto mb-3" />
                                 <h3 className="text-lg font-sans font-semibold text-gray-900">No Pending Requests</h3>
                                 <p className="text-xs text-gray-400 mt-1 leading-relaxed">When customers request queue entry, they will appear here for review.</p>
@@ -652,7 +652,7 @@ export function SalonBookingsPage() {
                                 {incomingRequests.map((req) => (
                                     <div
                                         key={req._id}
-                                        className="bg-white rounded-xl p-6 md:p-8 border border-amber-200/70 bg-gradient-to-r from-amber-50/30 via-white to-white shadow-soft-sm hover:shadow-soft-md hover:scale-[1.006] transition-all duration-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+                                        className="bg-white rounded-[18px] p-5 md:p-7 border border-amber-300 hover:border-amber-400 transition-colors duration-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
                                     >
                                         <div>
                                             <div className="flex items-center gap-3">
@@ -722,7 +722,7 @@ export function SalonBookingsPage() {
                 {activeTab === "history" && (
                     <div className="space-y-4">
                         {historicalList.length === 0 ? (
-                            <div className="bg-white rounded-xl py-10 md:py-12 px-6 text-center border border-gray-100 shadow-sm">
+                            <div className="bg-white rounded-[18px] py-10 md:py-12 px-6 text-center border border-[#E5E7EB]">
                                 <CheckCircle size={32} className="text-gray-300 mx-auto mb-3" />
                                 <h3 className="text-lg font-sans font-semibold text-gray-900">No Historical Records</h3>
                                 <p className="text-xs text-gray-400 mt-1 leading-relaxed">Completed appointments will be archived here.</p>
@@ -769,7 +769,7 @@ export function SalonBookingsPage() {
                                     return (
                                         <div
                                             key={b._id}
-                                            className="bg-white rounded-xl p-6 md:p-8 border border-stone-200/50 shadow-soft-sm hover:shadow-soft-md hover:scale-[1.006] transition-all duration-200 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
+                                            className="bg-white rounded-[18px] p-5 md:p-7 border border-[#E5E7EB] hover:border-[#D1D5DB] transition-colors duration-200 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
                                         >
                                             {/* LEFT: Customer & Appointment Details */}
                                             <div className="space-y-2 flex-1">
@@ -861,7 +861,7 @@ export function SalonBookingsPage() {
             {/* PAYMENT & SETTLEMENT MODAL */}
             {paymentBooking && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/40 backdrop-blur-md p-4">
-                    <div className="bg-white rounded-xl max-w-md w-full p-6 md:p-8 shadow-soft-xl border border-stone-200/50 animate-in fade-in zoom-in-95">
+                    <div className="bg-white rounded-[18px] max-w-md w-full p-6 md:p-8 border border-[#E5E7EB] animate-in fade-in zoom-in-95">
                         <div className="flex justify-between items-start mb-6">
                             <div>
                                 <h3 className="text-xl font-sans font-bold text-gray-900">Complete Visit & Collect Payment</h3>
@@ -872,7 +872,7 @@ export function SalonBookingsPage() {
                             </button>
                         </div>
 
-                        <div className="mb-6 p-4 bg-gray-50 rounded-xl border border-gray-100 flex justify-between items-center">
+                        <div className="mb-6 p-4 bg-white rounded-[14px] border border-[#E5E7EB] flex justify-between items-center">
                             <div>
                                 <span className="text-xs text-gray-500 block">Customer</span>
                                 <span className="text-sm font-bold text-gray-900">{paymentBooking.customer?.fullName || paymentBooking.guestName || "Customer"}</span>
@@ -896,8 +896,8 @@ export function SalonBookingsPage() {
                                         onClick={() => setPaymentMethod(m.id)}
                                         className={`p-3 rounded-xl border text-center flex flex-col items-center gap-1.5 transition-all ${
                                             paymentMethod === m.id
-                                                ? "border-[#D4AF37] bg-amber-50/70 text-[#1a1a1a] font-bold shadow-sm"
-                                                : "border-gray-200 text-gray-500 hover:bg-gray-50"
+                                                ? "border-[#D4AF37] bg-[#FDFAF0] text-[#1a1a1a] font-bold"
+                                                : "border-[#E5E7EB] bg-white text-gray-500 hover:border-[#9CA3AF]"
                                         }`}
                                     >
                                         <m.icon size={18} className={paymentMethod === m.id ? "text-[#D4AF37]" : "text-gray-400"} />
@@ -939,7 +939,7 @@ export function SalonBookingsPage() {
             {/* ADD EXTRA SERVICES MODAL */}
             {extraServiceModalBooking && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-                    <div className="bg-white rounded-xl max-lg w-full p-6 md:p-8 shadow-soft-xl border border-stone-200/50 animate-in fade-in zoom-in-95">
+                    <div className="bg-white rounded-[18px] max-w-lg w-full p-6 md:p-8 border border-[#E5E7EB] animate-in fade-in zoom-in-95">
                         <div className="flex justify-between items-start mb-4">
                             <div>
                                 <h3 className="text-xl font-sans font-bold text-gray-900">Add Extra Service to Appointment</h3>

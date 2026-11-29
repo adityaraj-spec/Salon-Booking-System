@@ -99,7 +99,7 @@ export function FavoritesPage() {
                         </button>
                     </div>
                 ) : salons.length === 0 ? (
-                    <div className="text-center py-10 md:py-12 px-6 bg-white rounded-xl border border-gray-100 shadow-sm max-w-2xl mx-auto">
+                    <div className="text-center py-10 md:py-12 px-6 bg-white rounded-[18px] border border-[#E5E7EB] max-w-2xl mx-auto">
                         <div className="bg-gray-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                             <Heart className="text-gray-300 w-8 h-8" />
                         </div>
@@ -123,7 +123,7 @@ export function FavoritesPage() {
                             return (
                                 <div
                                     key={salon._id}
-                                    className="w-full bg-white border border-stone-200/60 rounded-xl overflow-hidden flex flex-col shadow-soft-sm hover:shadow-soft-lg hover:-translate-y-1 transition-all duration-200 group"
+                                    className="w-full bg-white border border-[#E5E7EB] rounded-[18px] overflow-hidden flex flex-col hover:border-[#D1D5DB] transition-all duration-200 group"
                                 >
                                     <div className="relative h-48 md:h-52 w-full overflow-hidden flex-shrink-0 cursor-pointer" onClick={() => navigate(`/shop/${salon._id}`)}>
                                         <img

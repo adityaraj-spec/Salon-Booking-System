@@ -240,7 +240,7 @@ export function MyBookingsPage() {
                 )}
 
                 {bookings.length === 0 ? (
-                    <div className="bg-white rounded-xl py-10 md:py-12 px-6 text-center border border-stone-200/50 shadow-sm">
+                    <div className="bg-white rounded-[18px] py-10 md:py-12 px-6 text-center border border-[#E5E7EB]">
                         <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300">
                             <Calendar size={32} />
                         </div>
@@ -257,7 +257,7 @@ export function MyBookingsPage() {
                             const badge = getStatusBadge(booking.status, booking.queuePosition);
 
                             return (
-                                <div key={booking._id} className="appointment-card relative bg-white rounded-xl p-6 lg:p-8 shadow-sm border border-stone-200/50 flex flex-col lg:flex-row gap-6 lg:gap-8 hover:shadow-md transition-all duration-300">
+                                <div key={booking._id} className="appointment-card relative bg-white rounded-[18px] p-5 lg:p-7 border border-[#E5E7EB] flex flex-col lg:flex-row gap-5 lg:gap-7 hover:border-[#D1D5DB] transition-all duration-200">
 
                                     {/* Status Badge - Top Right */}
                                     <div className="absolute top-6 right-6 md:top-8 md:right-8 z-10">
@@ -283,7 +283,7 @@ export function MyBookingsPage() {
                                             <h3 className="text-base sm:text-lg font-semibold text-gray-900">
                                                 {booking.salon?.name || "Style Station"}
                                             </h3>
-                                            <div className="flex items-start gap-2.5 text-gray-500 bg-gray-50/70 w-fit px-3.5 py-2 rounded-xl border border-stone-200/50 max-w-sm">
+                                            <div className="flex items-start gap-2.5 text-gray-500 bg-white w-fit px-3.5 py-2 rounded-xl border border-[#E5E7EB] max-w-sm">
                                                 <MapPin size={16} className="text-[#D4AF37] shrink-0 mt-0.5" />
                                                 <div className="flex flex-col">
                                                     <span className="text-xs text-gray-700 leading-snug">{booking.salon?.address || "No address provided"}</span>
@@ -296,7 +296,7 @@ export function MyBookingsPage() {
                                         <div className="mt-5 grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 max-w-md">
                                             {isQueue ? (
                                                 <>
-                                                    <div className="flex items-center gap-3 bg-amber-50/50 px-4 py-2.5 rounded-xl border border-amber-100/60">
+                                                    <div className="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-[#E5E7EB]">
                                                         <Users size={18} className="text-[#D4AF37]" />
                                                         <div className="flex flex-col">
                                                             <p className="text-[11px] font-semibold text-gray-400">Position</p>
@@ -305,7 +305,7 @@ export function MyBookingsPage() {
                                                             </p>
                                                         </div>
                                                     </div>
-                                                    <div className="flex items-center gap-3 bg-amber-50/50 px-4 py-2.5 rounded-xl border border-amber-100/60">
+                                                    <div className="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-[#E5E7EB]">
                                                         <Clock size={18} className="text-[#D4AF37]" />
                                                         <div className="flex flex-col">
                                                             <p className="text-[11px] font-semibold text-gray-400">Est. Wait</p>
@@ -317,14 +317,14 @@ export function MyBookingsPage() {
                                                 </>
                                             ) : (
                                                 <>
-                                                    <div className="flex items-center gap-3 bg-gray-50 px-4 py-2.5 rounded-xl border border-stone-200/50">
+                                                    <div className="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-[#E5E7EB]">
                                                         <Clock size={18} className="text-[#D4AF37]" />
                                                         <div className="flex flex-col">
                                                             <p className="text-[11px] font-semibold text-gray-400">Time</p>
                                                             <p className="text-sm font-bold text-gray-800">{booking.time}</p>
                                                         </div>
                                                     </div>
-                                                    <div className="flex items-center gap-3 bg-gray-50 px-4 py-2.5 rounded-xl border border-stone-200/50">
+                                                    <div className="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-[#E5E7EB]">
                                                         <Calendar size={18} className="text-[#D4AF37]" />
                                                         <div className="flex flex-col">
                                                             <p className="text-[11px] font-semibold text-gray-400">Date</p>
@@ -339,7 +339,7 @@ export function MyBookingsPage() {
                                     </div>
 
                                     {/* PART 3: DETAILS & ACTIONS (Right) */}
-                                    <div className="lg:w-[45%] bg-gray-50/60 rounded-xl p-6 border border-stone-200/50 flex flex-col justify-between gap-5">
+                                    <div className="lg:w-[45%] bg-white rounded-[16px] p-5 border border-[#E5E7EB] flex flex-col justify-between gap-5">
                                         
                                         {/* 4-DIGIT CHECK-IN PIN CARD */}
                                         {booking.verificationPin && (
@@ -434,7 +434,7 @@ export function MyBookingsPage() {
             {/* Cancellation Modal */}
             {cancelModalBooking && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-                    <div className="bg-white rounded-xl max-w-md w-full p-6 md:p-8 shadow-2xl border border-stone-200/50">
+                    <div className="bg-white rounded-[18px] max-w-md w-full p-6 md:p-8 border border-[#E5E7EB]">
                         <div className="flex justify-between items-start mb-4">
                             <h3 className="text-xl font-bold text-gray-900 tracking-tight">Cancel Request</h3>
                             <button

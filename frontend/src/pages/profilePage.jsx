@@ -71,7 +71,7 @@ export function ProfilePage() {
     return (
         <main className="profile-page flex-1 pb-12">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 md:pt-5 pb-8">
-                <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100">
+                <div className="bg-white rounded-[18px] overflow-hidden border border-[#E5E7EB]">
                     {/* Header/Cover */}
                     <div className="h-28 sm:h-32 bg-[#1a1a1a] flex items-end px-4 sm:px-6 md:px-12 relative">
                         <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-[#D4AF37] border-4 border-white translate-y-10 md:translate-y-12 flex items-center justify-center text-white text-2xl md:text-3xl font-bold z-0">
@@ -211,7 +211,7 @@ export function ProfilePage() {
                                     </p>
                                 </div>
                                 {(loyaltyData?.referralCode || user?.referralCode) && (
-                                    <div className="flex items-center gap-2 bg-amber-50/80 border border-amber-200/70 rounded-xl px-4 py-2 self-start md:self-auto">
+                                    <div className="flex items-center gap-2 bg-white border border-[#E5E7EB] rounded-[12px] px-4 py-2 self-start md:self-auto">
                                         <Gift size={16} className="text-[#D4AF37]" />
                                         <div className="text-left">
                                             <p className="text-[11px] font-semibold text-amber-800">Your Referral Code</p>
@@ -233,7 +233,7 @@ export function ProfilePage() {
 
                             {/* Summary Cards */}
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
-                                <div className="bg-gradient-to-br from-[#1a1a1a] to-[#2d2d2d] rounded-xl p-5 text-white shadow-sm flex flex-col justify-between">
+                                <div className="bg-[#1C1917] rounded-[14px] p-5 text-white flex flex-col justify-between border border-[#2d2d2d]">
                                     <div className="flex items-center justify-between">
                                         <span className="text-xs font-semibold text-gray-300">Current Balance</span>
                                         <Coins size={18} className="text-[#D4AF37]" />
@@ -249,7 +249,7 @@ export function ProfilePage() {
                                     </div>
                                 </div>
 
-                                <div className="bg-white border border-gray-100 rounded-xl p-5 shadow-sm flex flex-col justify-between">
+                                <div className="bg-white border border-[#E5E7EB] rounded-[14px] p-5 flex flex-col justify-between">
                                     <div className="flex items-center justify-between">
                                         <span className="text-xs font-semibold text-gray-500">Cashback Equivalent</span>
                                         <Award size={18} className="text-emerald-600" />
@@ -265,7 +265,7 @@ export function ProfilePage() {
                                     </div>
                                 </div>
 
-                                <div className="bg-white border border-gray-100 rounded-xl p-5 shadow-sm flex flex-col justify-between">
+                                <div className="bg-white border border-[#E5E7EB] rounded-[14px] p-5 flex flex-col justify-between">
                                     <div className="flex items-center justify-between">
                                         <span className="text-xs font-semibold text-gray-500">Earn Rate</span>
                                         <Sparkles size={18} className="text-orange-500" />
@@ -292,7 +292,7 @@ export function ProfilePage() {
                                 {loyaltyLoading ? (
                                     <PointsLedgerSkeleton count={3} />
                                 ) : (loyaltyData?.transactions && loyaltyData.transactions.length > 0) ? (
-                                    <div className="bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm divide-y divide-gray-50">
+                                    <div className="bg-white border border-[#E5E7EB] rounded-[14px] overflow-hidden divide-y divide-[#F3F4F6]">
                                         {loyaltyData.transactions.map((tx, idx) => {
                                             const isEarn = tx.type === "earn" || tx.type === "earned" || tx.type === "referral_bonus";
                                             const isRedeem = tx.type === "redeem" || tx.type === "redeemed";

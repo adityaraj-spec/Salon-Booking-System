@@ -414,7 +414,7 @@ export function SalonManagementPage() {
                 </header>
                 {/* Header & Multi-Salon Selector */}
                 {/* Header & Multi-Salon Selector - Redesigned 3-Column Layout */}
-                <div className="bg-white rounded-xl p-6 lg:p-10 shadow-sm border border-gray-100 mb-8 relative overflow-hidden flex flex-col lg:flex-row gap-8 lg:gap-12">
+                <div className="bg-white rounded-[18px] p-6 lg:p-10 border border-[#E5E7EB] mb-8 relative overflow-hidden flex flex-col lg:flex-row gap-8 lg:gap-12">
                     {/* Background decoration */}
                     <div className="absolute top-0 right-0 w-80 h-80 bg-[#D4AF37]/5 rounded-full -mr-40 -mt-20 blur-3xl"></div>
                     
@@ -478,7 +478,7 @@ export function SalonManagementPage() {
                                 </div>
                             </div>
 
-                            <div className="flex items-start gap-3 text-gray-500 bg-gray-50/80 w-fit px-4 py-3 rounded-xl border border-gray-100 max-w-sm lg:max-w-md">
+                            <div className="flex items-start gap-3 text-gray-500 bg-white w-fit px-4 py-3 rounded-[12px] border border-[#E5E7EB] max-w-sm lg:max-w-md">
                                 <MapPin size={22} className="text-[#D4AF37] shrink-0 mt-0.5" />
                                 <div className="flex flex-col">
                                     <span className="text-sm font-normal leading-relaxed text-gray-600">{activeSalon?.address || "No address provided"}</span>
@@ -522,10 +522,10 @@ export function SalonManagementPage() {
                     </div>
 
                     {/* COLUMN 3: STATS & ACTIONS (Right) */}
-                    <div className="lg:w-[38%] bg-gray-50/50 rounded-xl p-6 lg:p-8 border border-gray-100 flex flex-col justify-center gap-6 relative z-10">
+                    <div className="lg:w-[38%] bg-white rounded-[16px] p-6 lg:p-8 border border-[#E5E7EB] flex flex-col justify-center gap-6 relative z-10">
                             <div className="grid grid-cols-2 gap-3">
                             {/* Service Menu Stat */}
-                            <div className="bg-white p-3.5 rounded-xl border border-gray-100 flex items-center gap-3 min-w-0">
+                            <div className="bg-white p-3.5 rounded-[12px] border border-[#E5E7EB] flex items-center gap-3 min-w-0">
                                 <div className="size-9 bg-amber-50 rounded-full flex items-center justify-center text-[#B88A16] shrink-0">
                                     <Scissors size={18} strokeWidth={1.8} />
                                 </div>
@@ -536,7 +536,7 @@ export function SalonManagementPage() {
                             </div>
 
                             {/* Staff Stat */}
-                            <div className="bg-white p-3.5 rounded-xl border border-gray-100 flex items-center gap-3 min-w-0">
+                            <div className="bg-white p-3.5 rounded-[12px] border border-[#E5E7EB] flex items-center gap-3 min-w-0">
                                 <div className="size-9 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-700 shrink-0">
                                     <Users size={18} strokeWidth={1.8} />
                                 </div>
@@ -547,7 +547,7 @@ export function SalonManagementPage() {
                             </div>
 
                             {/* Performance Stat */}
-                            <div className="bg-white p-3.5 rounded-xl border border-gray-100 flex items-center gap-3 min-w-0">
+                            <div className="bg-white p-3.5 rounded-[12px] border border-[#E5E7EB] flex items-center gap-3 min-w-0">
                                 <div className="size-9 bg-amber-50 rounded-full flex items-center justify-center text-[#B88A16] shrink-0">
                                     <TrendingUp size={18} strokeWidth={1.8} />
                                 </div>
@@ -560,7 +560,7 @@ export function SalonManagementPage() {
                             {/* View Bookings Button (Integrated into grid) */}
                             <NavLink 
                                 to="/salon/dashboard"
-                                className="bg-white hover:bg-gray-50 text-gray-800 p-3.5 rounded-xl border border-gray-100 flex items-center gap-3 transition-colors"
+                                className="bg-white hover:bg-gray-50 text-gray-800 p-3.5 rounded-[12px] border border-[#E5E7EB] flex items-center gap-3 transition-colors"
                             >
                                 <span className="size-9 bg-gray-100 rounded-full flex items-center justify-center text-[#B88A16]"><CalendarCheck size={18} strokeWidth={1.8} /></span>
                                 <span className="text-xs sm:text-sm font-medium">Bookings</span>
@@ -603,7 +603,7 @@ export function SalonManagementPage() {
                 </div>
                 
                 {tab === "settings" && (
-                    <div className="bg-white rounded-xl p-4 sm:p-6 md:p-8 border border-gray-100 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    <div className="bg-white rounded-[18px] p-4 sm:p-6 md:p-8 border border-[#E5E7EB] animate-in fade-in slide-in-from-bottom-4 duration-500">
                         <div className="mb-6">
                             <h2 className="text-xl font-bold text-gray-900 tracking-tight mb-4">Salon Settings</h2>
                             <p className="text-gray-500 text-sm">Manage your salon's basic information, location, and operational schedule.</p>
@@ -748,7 +748,7 @@ export function SalonManagementPage() {
                 )}
 
                 {tab === "gallery" && (
-                    <div className="bg-white rounded-xl p-6 md:p-10 border border-gray-100 shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    <div className="bg-white rounded-[18px] p-6 md:p-10 border border-[#E5E7EB] animate-in fade-in slide-in-from-bottom-4 duration-500">
                         <div className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
                             <div>
                                 <h2 className="text-xl font-bold text-gray-900 tracking-tight mb-4">Photo Gallery</h2>
@@ -820,7 +820,7 @@ export function SalonManagementPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                     {/* Form Section */}
                     <div className="lg:col-span-4">
-                        <div className="bg-white rounded-2xl p-6 border border-gray-200/90 shadow-sm sticky top-32">
+                        <div className="bg-white rounded-[18px] p-6 border border-[#E5E7EB] sticky top-32">
                             <h2 className="text-xl font-sans font-semibold text-gray-900 mb-4 flex items-center gap-2">
                                 <Plus size={20} className="text-[#D4AF37]" />
                                 {tab === "services" ? "Add New Service" : "Add Team Member"}
@@ -929,7 +929,7 @@ export function SalonManagementPage() {
                                  services.length > 0 ? (
                                      <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
                                          {services.map(s => (
-                                             <div key={s._id} className="bg-white p-3 sm:p-3.5 rounded-xl border border-gray-100 shadow-sm group hover:shadow-md transition-shadow flex flex-col items-start justify-between">
+                                             <div key={s._id} className="bg-white p-3.5 sm:p-4 rounded-[14px] border border-[#E5E7EB] group hover:border-[#D1D5DB] transition-colors flex flex-col items-start justify-between">
                                                  {editingServiceId === s._id ? (
                                                      <div className="w-full space-y-4">
                                                          <input 
@@ -1000,7 +1000,7 @@ export function SalonManagementPage() {
                                          ))}
                                      </div>
                                  ) : (
-                                     <div className="bg-white rounded-xl py-10 md:py-12 px-6 text-center border border-gray-100 shadow-sm border-dashed">
+                                     <div className="bg-white rounded-[16px] py-10 md:py-12 px-6 text-center border border-[#E5E7EB] border-dashed">
                                          <Scissors className="mx-auto text-gray-200 mb-3" size={32} />
                                          <p className="text-gray-500 font-medium italic">No services listed yet.</p>
                                      </div>
@@ -1009,7 +1009,7 @@ export function SalonManagementPage() {
                                  staff.length > 0 ? (
                                       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4">
                                           {staff.map(m => (
-                                              <div key={m._id} className="relative w-full h-[256px] min-w-0 bg-white p-3 sm:p-5 rounded-xl border border-gray-100 shadow-sm group hover:border-[#D4AF37]/30 hover:shadow-md transition-all flex flex-col items-center text-center">
+                                              <div key={m._id} className="relative w-full h-[256px] min-w-0 bg-white p-3 sm:p-5 rounded-[16px] border border-[#E5E7EB] group hover:border-[#D4AF37]/50 transition-colors flex flex-col items-center text-center">
                                                   {editingStaffId === m._id ? (
                                                       <div className="w-full h-full flex flex-col justify-center gap-2">
                                                           <input 
@@ -1059,7 +1059,7 @@ export function SalonManagementPage() {
                                           ))}
                                       </div>
                                  ) : (
-                                     <div className="bg-white rounded-xl py-10 md:py-12 px-6 text-center border border-gray-100 shadow-sm border-dashed">
+                                     <div className="bg-white rounded-[16px] py-10 md:py-12 px-6 text-center border border-[#E5E7EB] border-dashed">
                                          <Users className="mx-auto text-gray-200 mb-3" size={32} />
                                          <p className="text-gray-500 font-medium italic">Your team is empty.</p>
                                      </div>

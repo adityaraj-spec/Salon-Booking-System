@@ -190,7 +190,7 @@ export function CreateSalonPage() {
 
                 <form onSubmit={handleSubmit} noValidate className="space-y-6">
                     {/* Basic Info Section */}
-                    <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 space-y-4">
+                    <div className="bg-white p-6 rounded-[18px] border border-[#E5E7EB] space-y-4">
                         <h3 className="text-lg font-semibold text-gray-800 flex items-center">
                             <Store className="mr-2 text-[#D4AF37]" size={20} />
                             Basic Information
@@ -272,7 +272,7 @@ export function CreateSalonPage() {
                     </div>
 
                     {/* Location Section */}
-                    <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 space-y-4">
+                    <div className="bg-white p-6 rounded-[18px] border border-[#E5E7EB] space-y-4">
                         <h3 className="text-lg font-semibold text-gray-800 flex items-center">
                             <MapPin className="mr-2 text-[#D4AF37]" size={20} />
                             Location & Address
@@ -333,7 +333,7 @@ export function CreateSalonPage() {
                     </div>
 
                     {/* Hours Section */}
-                    <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 space-y-4">
+                    <div className="bg-white p-6 rounded-[18px] border border-[#E5E7EB] space-y-4">
                         <h3 className="text-lg font-semibold text-gray-800 flex items-center">
                             <Clock className="mr-2 text-[#D4AF37]" size={20} />
                             Operating Hours
@@ -438,7 +438,7 @@ export function CreateSalonPage() {
                     </div>
 
                     {/* Images Section */}
-                    <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 space-y-4">
+                    <div className="bg-white p-6 rounded-[18px] border border-[#E5E7EB] space-y-4">
                         <div className="flex justify-between items-center">
                             <h3 className="text-lg font-semibold text-gray-800 flex items-center">
                                 <Camera className="mr-2 text-[#D4AF37]" size={20} />
@@ -492,7 +492,7 @@ export function CreateSalonPage() {
                     </div>
 
                     {/* Transformation gallery */}
-                    <div className="bg-white p-3.5 sm:p-5 md:p-6 rounded-xl shadow-sm border border-gray-100 space-y-4">
+                    <div className="bg-white p-4 sm:p-5 md:p-6 rounded-[18px] border border-[#E5E7EB] space-y-4">
                         <div>
                             <h3 className="text-base sm:text-lg font-medium sm:font-semibold text-gray-800">Transformation Gallery</h3>
                             <p className="mt-1 text-xs sm:text-sm text-gray-600">Add before-and-after photos and hairstyle pictures. They will be shown in the Our Work section of your salon page.</p>

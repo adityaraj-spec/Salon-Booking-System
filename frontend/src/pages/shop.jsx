@@ -103,7 +103,7 @@ function StaffSection({ staff, salonId, navigate, user, formatLabel }) {
                     return (
                         <div
                             key={member._id}
-                            className="group shrink-0 w-[170px] sm:w-[190px] bg-white border border-gray-100 rounded-xl p-3.5 sm:p-4 flex flex-col items-center text-center shadow-sm hover:shadow-md hover:border-[#D4AF37]/30 transition-all duration-300"
+                            className="group shrink-0 w-[170px] sm:w-[190px] bg-white border border-[#E5E7EB] rounded-[16px] p-3.5 sm:p-4 flex flex-col items-center text-center hover:border-[#D4AF37]/50 transition-all duration-200"
                         >
                             {/* Photo / Avatar */}
                             <div className="relative mb-2.5">
@@ -210,7 +210,7 @@ function BeforeAfterCard({ item }) {
     const handlePointerUp = () => setIsInteracting(false);
 
     return (
-        <div className="shrink-0 w-[290px] sm:w-[330px] bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+        <div className="shrink-0 w-[290px] sm:w-[330px] bg-white border border-[#E5E7EB] rounded-[16px] overflow-hidden transition-all duration-200 flex flex-col hover:border-[#D1D5DB]">
             {/* Interactive Image Split Container */}
             <div
                 ref={containerRef}
@@ -850,7 +850,7 @@ export function Shop() {
     const renderAvailabilityAndSeats = () => (
         <>
             <div className="space-y-3 mb-4 lg:mb-6">
-                <div className="p-3.5 bg-gray-50/70 border border-gray-100 rounded-xl text-xs">
+                <div className="p-3.5 bg-white border border-[#E5E7EB] rounded-[12px] text-xs">
                     <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2 text-gray-600 font-medium shrink-0">
                             <Clock size={15} className="text-[#D4AF37] shrink-0" />
@@ -863,7 +863,7 @@ export function Shop() {
                         </span>
                     </div>
                 </div>
-                <div className="p-3.5 bg-gray-50/70 border border-gray-100 rounded-xl flex items-center justify-between gap-2 text-xs">
+                <div className="p-3.5 bg-white border border-[#E5E7EB] rounded-[12px] flex items-center justify-between gap-2 text-xs">
                     <div className="flex items-center gap-2 text-gray-600 font-medium min-w-0">
                         <Sparkles size={15} className={`shrink-0 ${liveAvailability.seatsLeft > 0 ? "text-emerald-500" : "text-rose-500"}`} />
                         <span className="truncate">Available Seats</span>
@@ -889,7 +889,7 @@ export function Shop() {
                 </div>
             </div>
 
-            <div className="lg:mb-6 lg:-mx-2 rounded-xl border border-gray-100 bg-gray-50/70 px-3 py-2">
+            <div className="lg:mb-6 lg:-mx-2 rounded-[12px] border border-[#E5E7EB] bg-white px-3 py-2">
                 <div className="mb-1.5 flex items-center justify-between gap-3">
                     <span className="text-[11px] font-semibold text-gray-500">Seats</span>
                     <span className="text-[10px] font-semibold text-gray-400">Available Chairs</span>
@@ -1149,7 +1149,7 @@ export function Shop() {
                 {/* RIGHT: Sidebar (Rating + Map) */}
                 <div className="lg:w-[28%] xl:w-[25%] flex flex-col gap-3 h-[460px]">
                     {/* Rating Card */}
-                    <div className="bg-white border border-gray-200 rounded-xl p-4 flex justify-between items-start shadow-sm h-fit">
+                    <div className="bg-white border border-[#E5E7EB] rounded-[14px] p-4 flex justify-between items-start h-fit">
                         <div className="flex flex-col">
                             <span className="font-bold text-[#1a1a1a] text-base leading-tight">
                                 {salon.rating >= 4.5 ? "Excellent" : salon.rating >= 4 ? "Very Good" : salon.rating > 0 ? "Good" : "New"}
@@ -1163,7 +1163,7 @@ export function Shop() {
 
                     {/* Location Preview Card */}
                     <div
-                        className="flex-1 overflow-hidden rounded-xl border border-gray-200 shadow-sm relative group bg-gradient-to-br from-amber-50/50 via-white to-gray-50 p-4 flex flex-col justify-between cursor-pointer hover:border-[#D4AF37]/50 hover:shadow-md transition-all"
+                        className="flex-1 overflow-hidden rounded-[14px] border border-[#E5E7EB] relative group bg-white p-4 flex flex-col justify-between cursor-pointer hover:border-[#D4AF37]/50 transition-all"
                         onClick={() => document.getElementById('salon-location-section')?.scrollIntoView({ behavior: 'smooth' })}
                     >
                         <div className="flex-1 min-h-[280px] pointer-events-none">
@@ -1282,10 +1282,10 @@ export function Shop() {
                                     return (
                                         <div 
                                             key={service._id} 
-                                            className={`p-3.5 sm:p-4 bg-white border rounded-xl transition-all group flex justify-between items-center shadow-sm ${
+                                            className={`p-3.5 sm:p-4 bg-white border rounded-[14px] transition-all group flex justify-between items-center ${
                                                 inCart 
-                                                    ? 'border-[#D4AF37] ring-1 ring-[#D4AF37]/30 bg-amber-50/10' 
-                                                    : 'border-gray-100 hover:border-[#D4AF37]/40'
+                                                    ? 'border-[#D4AF37] bg-[#FDFAF0]' 
+                                                    : 'border-[#E5E7EB] hover:border-[#D4AF37]/50'
                                             }`}
                                         >
                                             <div className="min-w-0 flex-1 pr-3">
@@ -1404,7 +1404,7 @@ export function Shop() {
                         {/* Reviews Header: Score + Breakdown Bars (Sprint 3.2) */}
                         <div className="mb-10">
                             <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-6">Customer Reviews</h3>
-                            <div className="flex flex-col sm:flex-row gap-6 bg-white border border-gray-100 rounded-xl p-6 shadow-sm">
+                            <div className="flex flex-col sm:flex-row gap-6 bg-white border border-[#E5E7EB] rounded-[16px] p-6">
 
                                 {/* Left: Overall Score */}
                                 <div className="flex flex-col items-center justify-center text-center sm:border-r sm:border-gray-100 sm:pr-10 shrink-0">
@@ -1534,7 +1534,7 @@ export function Shop() {
                         {/* REVIEW FORM */}
                         {user ? (
                             user.role !== "salonOwner" ? (
-                                <div className="bg-white border border-gray-100 rounded-xl p-6 mb-8 shadow-sm">
+                                <div className="bg-white border border-[#E5E7EB] rounded-[16px] p-6 mb-8">
                                     <h4 className="text-base sm:text-lg font-semibold text-gray-900 mb-4">Write a Review</h4>
                                     <form onSubmit={handleReviewSubmit} noValidate className="space-y-6">
                                         <div>
@@ -1594,7 +1594,7 @@ export function Shop() {
 
                 {/* RIGHT BOOKING CARD (Desktop only; mobile uses inline metadata + seats + fixed bottom bar) */}
                 <div className="hidden lg:block lg:w-[32%] xl:w-[30%] relative">
-                    <div className="border border-stone-200/50 rounded-xl shadow-soft-lg p-6 md:p-8 lg:sticky lg:top-32 bg-white">
+                    <div className="border border-[#E5E7EB] rounded-[18px] p-6 md:p-8 lg:sticky lg:top-32 bg-white">
                         <div className="flex justify-between items-end mb-6">
                             <div>
                                 <span className="text-gray-500 text-xs font-semibold">Starting from</span>

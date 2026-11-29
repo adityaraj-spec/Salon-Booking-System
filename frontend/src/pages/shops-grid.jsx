@@ -667,7 +667,7 @@ export function Shops() {
 
                                 {/* Bottom Section */}
                                 <div className="p-6 bg-gray-50/50 border-t border-gray-100">
-                                    <div className="flex items-center justify-between p-4 bg-white rounded-xl border border-gray-100 mb-4">
+                                    <div className="flex items-center justify-between p-4 bg-white rounded-[14px] border border-[#E5E7EB] mb-4">
                                         <div className="flex items-center gap-3">
                                             <div className="w-10 h-10 rounded-xl bg-[#D4AF37] flex items-center justify-center shadow-lg shadow-[#D4AF37]/20">
                                                 <span className="text-lg font-sans font-black text-white">{salons.length}</span>
@@ -718,7 +718,7 @@ export function Shops() {
                             <button onClick={() => fetchSalons()} className="bg-amber-50 text-[#D4AF37] px-4 py-2 rounded-lg font-semibold hover:bg-amber-100 transition-colors">Try Again</button>
                         </div>
                     ) : salons.length === 0 ? (
-                        <div className="max-w-2xl mx-auto my-12 p-8 md:p-12 text-center bg-gradient-to-b from-gray-50/80 to-white border border-gray-100 rounded-xl shadow-sm">
+                        <div className="max-w-2xl mx-auto my-12 p-8 md:p-12 text-center bg-white border border-[#E5E7EB] rounded-[18px]">
                             <div className="w-20 h-20 mx-auto mb-6 rounded-xl bg-amber-500/10 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shadow-inner">
                                 <MapPinOff size={36} strokeWidth={1.8} />
                             </div>
@@ -795,7 +795,7 @@ export function Shops() {
                                     const operatingHours = (salon.openingHours && salon.closingHours) ? `${salon.openingHours} - ${salon.closingHours}` : "9:00 AM - 8:00 PM";
 
                                     return (
-                                        <div key={salon._id} className="salon-card w-full bg-white border border-stone-200/60 rounded-xl overflow-hidden flex flex-col shadow-soft-sm hover:shadow-soft-lg hover:-translate-y-1 transition-all duration-200 group">
+                                        <div key={salon._id} className="salon-card w-full bg-white border border-[#E5E7EB] rounded-[18px] overflow-hidden flex flex-col hover:border-[#D1D5DB] transition-all duration-200 group">
                                             <div className="relative h-48 md:h-52 w-full overflow-hidden flex-shrink-0 cursor-pointer" onClick={() => navigate(`/shop/${salon._id}`)}>
                                                 <img
                                                     src={salon.images && salon.images.length > 0 ? salon.images[0] : salonPlaceholder}
