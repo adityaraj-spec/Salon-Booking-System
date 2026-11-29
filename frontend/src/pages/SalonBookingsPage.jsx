@@ -4,6 +4,7 @@ import { useNotification } from "../context/NotificationContext";
 import { useSocket } from "../context/SocketContext";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import { SalonDashboardSkeleton } from "../components/skeletons/index.jsx";
+import QueueEntryCard from "../components/QueueEntryCard";
 import {
     Clock,
     User,
@@ -68,6 +69,7 @@ export function SalonBookingsPage() {
     const [paymentBooking, setPaymentBooking] = useState(null);
     const [paymentMethod, setPaymentMethod] = useState("cash");
     const [paymentLoading, setPaymentLoading] = useState(false);
+    const [detailsBooking, setDetailsBooking] = useState(null);
 
     // Extra services state
     const [extraServiceModalBooking, setExtraServiceModalBooking] = useState(null);
@@ -284,7 +286,7 @@ export function SalonBookingsPage() {
                                 await axiosInstance.post(`/queue/${paymentBooking._id}/complete`, {
                                     paymentMethod,
                                     razorpayPaymentId: response.razorpay_payment_id,
-                                });
+                                    });
 
                                 showNotification("UPI Payment verified & service completed!", "success");
                                 resolve();
@@ -405,13 +407,13 @@ export function SalonBookingsPage() {
                         </p>
                     </div>
 
-                    <div className="flex items-center gap-4 flex-wrap">
-                        {/* Queue Stats Chips */}
-                        <div className="flex items-center gap-3 bg-white border border-[#E5E7EB] px-4 py-2.5 rounded-[14px]">
-                            <Users size={18} className="text-[#D4AF37]" />
+                    <div className="flex items-center gap-3 flex-nowrap">
+                        {/* Queue Stats Chip */}
+                        <div className="flex items-center gap-2.5 bg-white border border-[#E5E7EB] px-3.5 py-2 rounded-[14px] shrink-0">
+                            <Users size={16} className="text-[#D4AF37] shrink-0" />
                             <div className="text-left">
-                                <p className="text-[11px] font-semibold text-gray-500 leading-none">Seats Available</p>
-                                <p className="text-sm font-bold text-emerald-700 mt-0.5">
+                                <p className="text-[10px] font-semibold text-gray-500 leading-none whitespace-nowrap">Seats Available</p>
+                                <p className="text-sm font-bold text-emerald-700 mt-0.5 whitespace-nowrap">
                                     {(seatAvailability?.availableSeats ?? Math.max(0, (queueSummary?.totalSeats || 0) - (queueSummary?.totalActive || 0)))} / {seatAvailability?.totalSeats || queueSummary?.totalSeats || queueSummary?.maxCapacity || 6} free
                                 </p>
                             </div>
@@ -420,14 +422,14 @@ export function SalonBookingsPage() {
                         {/* Pause / Resume Button */}
                         <button
                             onClick={handleTogglePause}
-                            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ease-out hover:scale-[1.02] active:scale-[0.98] shadow-soft-xs ${
+                            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ease-out hover:scale-[1.02] active:scale-[0.98] shrink-0 ${
                                 queueSummary?.isPaused
                                     ? "bg-emerald-600 hover:bg-emerald-700 text-white"
                                     : "bg-amber-100 hover:bg-amber-200 text-amber-900"
                             }`}
                         >
-                            {queueSummary?.isPaused ? <PlayCircle size={16} /> : <PauseCircle size={16} />}
-                            <span>{queueSummary?.isPaused ? "Resume Line" : "Pause Line"}</span>
+                            {queueSummary?.isPaused ? <PlayCircle size={15} /> : <PauseCircle size={15} />}
+                            <span className="whitespace-nowrap">{queueSummary?.isPaused ? "Resume Line" : "Pause Line"}</span>
                         </button>
                     </div>
                 </div>
@@ -486,151 +488,29 @@ export function SalonBookingsPage() {
                                 <p className="text-xs text-gray-400 mt-1 leading-relaxed">New customers requesting service will appear here once accepted.</p>
                             </div>
                         ) : (
-                            <div className="grid gap-4">
-                                {activeQueueList.map((booking) => {
-                                    const isInProgress = booking.status === "in_progress";
-                                    const isArrived = booking.status === "arrived";
-
-                                    return (
-                                        <div
-                                            key={booking._id}
-                                            className={`bg-white rounded-[18px] p-5 md:p-7 border transition-colors duration-200 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 ${
-                                                isInProgress
-                                                    ? "border-purple-300"
-                                                    : isArrived
-                                                    ? "border-emerald-300"
-                                                    : "border-[#E5E7EB] hover:border-[#D1D5DB]"
-                                            }`}
-                                        >
-                                            {/* LEFT: Queue Position Badge & Customer Info */}
-                                            <div className="flex items-start gap-4">
-                                                <div className={`w-14 h-14 rounded-xl flex flex-col items-center justify-center shrink-0 border ${
-                                                    isInProgress
-                                                        ? "bg-purple-600 text-white border-purple-600"
-                                                        : isArrived
-                                                        ? "bg-emerald-600 text-white border-emerald-600"
-                                                        : "bg-amber-50 text-[#D4AF37] border-amber-200"
-                                                }`}>
-                                                    <span className="text-[11px] font-bold leading-none">Line</span>
-                                                    <span className="text-xl font-black font-sans leading-tight">
-                                                        #{booking.queuePosition || 1}
-                                                    </span>
-                                                </div>
-
-                                                <div>
-                                                    <div className="flex items-center gap-2.5">
-                                                        <h3 className="font-semibold text-gray-900 text-base">
-                                                            {booking.customer?.fullName || booking.guestName || "Customer"}
-                                                        </h3>
-                                                        <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full border shadow-soft-xs ${
-                                                            isInProgress
-                                                                ? "bg-purple-50 text-purple-700 border-purple-200/80"
-                                                                : isArrived
-                                                                ? "bg-emerald-50 text-emerald-800 border-emerald-200/80"
-                                                                : "bg-blue-50 text-blue-700 border-blue-200/80"
-                                                        }`}>
-                                                            <span className={`w-1.5 h-1.5 rounded-full ${isInProgress ? "bg-purple-500 animate-pulse" : isArrived ? "bg-emerald-500 animate-pulse" : "bg-blue-500"}`} />
-                                                            <span>{isInProgress ? "In Service" : isArrived ? "Arrived & Waiting" : "On the Way / Waiting"}</span>
-                                                        </span>
-                                                    </div>
-
-                                                    <div className="flex items-center gap-3 text-xs text-gray-500 mt-1">
-                                                        {booking.customer?.phonenumber && (
-                                                            <span className="flex items-center gap-1 font-mono">
-                                                                <Phone size={12} /> {booking.customer.phonenumber}
-                                                            </span>
-                                                        )}
-                                                        <span>•</span>
-                                                        <span className="flex items-center gap-1">
-                                                            <Clock size={12} /> ~{booking.estimatedWaitMin || 0}m wait
-                                                        </span>
-                                                        <span>•</span>
-                                                        <span className="font-bold text-gray-900">
-                                                            Total: ₹{booking.totalAmount}
-                                                        </span>
-                                                        {getDisplayStylist(booking) && (
-                                                            <>
-                                                                <span>•</span>
-                                                                <span className="flex items-center gap-1 text-purple-700 font-medium bg-purple-50 px-2 py-0.5 rounded-md">
-                                                                    <Scissors size={11} /> Stylist: {getDisplayStylist(booking)}
-                                                                </span>
-                                                            </>
-                                                        )}
-                                                    </div>
-
-                                                    {/* Services list */}
-                                                    <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
-                                                        {booking.serviceNames?.map((s, i) => (
-                                                            <span key={i} className="text-[11px] bg-gray-50 border border-gray-200 px-2.5 py-0.5 rounded-lg text-gray-700 font-medium">
-                                                                {s}
-                                                            </span>
-                                                        ))}
-
-                                                        {/* Add Service Button on Active Card */}
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => {
-                                                                setExtraServiceModalBooking(booking);
-                                                                setSelectedExtraServiceId("");
-                                                            }}
-                                                            className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-lg transition-colors"
-                                                        >
-                                                            <Plus size={11} />
-                                                            <span>Add Service</span>
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            {/* RIGHT: Actions (Start Service / Complete Service / PIN) */}
-                                            <div className="w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3 border-t lg:border-t-0 pt-4 lg:pt-0">
-                                                {!isInProgress ? (
-                                                    <form
-                                                        onSubmit={(e) => handleStartService(e, booking)}
-                                                        noValidate
-                                                        className="flex items-center gap-2"
-                                                    >
-                                                        <input
-                                                            type="text"
-                                                            maxLength={4}
-                                                            placeholder="Booking Code"
-                                                            value={cardCheckInPins[booking._id] || ""}
-                                                            onChange={(e) =>
-                                                                setCardCheckInPins((prev) => ({
-                                                                    ...prev,
-                                                                    [booking._id]: e.target.value.replace(/\D/g, ""),
-                                                                }))
-                                                            }
-                                                            className="w-28 px-3 py-2 text-center font-mono font-bold text-sm tracking-pin border border-stone-200/80 rounded-lg focus:outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 transition-all"
-                                                        />
-                                                        <button
-                                                            type="submit"
-                                                            disabled={cardCheckInLoading[booking._id]}
-                                                            className="px-4 py-2 bg-[#D4AF37] hover:bg-[#B8962E] text-white rounded-xl text-xs font-bold transition-all duration-200 ease-out hover:scale-[1.02] active:scale-[0.98] hover:shadow-glow-gold flex items-center gap-1.5 shrink-0 shadow-soft-sm"
-                                                        >
-                                                            {cardCheckInLoading[booking._id] ? (
-                                                                <Loader2 size={14} className="animate-spin" />
-                                                            ) : (
-                                                                <Scissors size={14} />
-                                                            )}
-                                                            <span>Start Service</span>
-                                                        </button>
-                                                    </form>
-                                                ) : (
-                                                    <div className="flex items-center gap-3">
-                                                        <button
-                                                            onClick={() => setPaymentBooking(booking)}
-                                                            className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all duration-200 ease-out hover:scale-[1.02] active:scale-[0.98] flex items-center gap-1.5 shadow-soft-sm"
-                                                        >
-                                                            <CheckCircle size={14} />
-                                                            <span>Complete Service (₹{booking.totalAmount})</span>
-                                                        </button>
-                                                    </div>
-                                                )}
-                                            </div>
-                                        </div>
-                                    );
-                                })}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                                {activeQueueList.map((booking) => (
+                                    <QueueEntryCard
+                                        key={booking._id}
+                                        booking={booking}
+                                        stylistName={getDisplayStylist(booking)}
+                                        pinValue={cardCheckInPins[booking._id] || ""}
+                                        onPinChange={(id, val) =>
+                                            setCardCheckInPins((prev) => ({
+                                                ...prev,
+                                                [id]: val,
+                                            }))
+                                        }
+                                        onStartService={(e, b) => handleStartService(e, b)}
+                                        isStarting={cardCheckInLoading[booking._id]}
+                                        onCompleteService={(b) => setPaymentBooking(b)}
+                                        onAddService={(b) => {
+                                            setExtraServiceModalBooking(b);
+                                            setSelectedExtraServiceId("");
+                                        }}
+                                        onViewDetails={(b) => setDetailsBooking(b)}
+                                    />
+                                ))}
                             </div>
                         )}
                     </div>
@@ -648,66 +528,78 @@ export function SalonBookingsPage() {
                                 <p className="text-xs text-gray-400 mt-1 leading-relaxed">When customers request queue entry, they will appear here for review.</p>
                             </div>
                         ) : (
-                            <div className="grid gap-4">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
                                 {incomingRequests.map((req) => (
                                     <div
                                         key={req._id}
-                                        className="bg-white rounded-[18px] p-5 md:p-7 border border-amber-300 hover:border-amber-400 transition-colors duration-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+                                        className="bg-white rounded-[16px] lg:rounded-[18px] p-4 sm:p-5 border border-[#E5E7EB] hover:border-[#D1D5DB] transition-colors duration-150 flex flex-col gap-3"
                                     >
-                                        <div>
-                                            <div className="flex items-center gap-3">
-                                                <h3 className="font-semibold text-gray-900 text-lg">
-                                                    {req.customer?.fullName || req.guestName || "Customer"}
-                                                </h3>
-                                                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 shadow-soft-xs">
+                                        <div className="min-w-0">
+                                            <div className="flex items-center justify-between gap-3">
+                                                <div className="flex items-center gap-3 min-w-0 flex-1">
+                                                    <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-700 flex flex-col items-center justify-center shrink-0">
+                                                        <Clock size={17} />
+                                                    </div>
+                                                    <div className="min-w-0 flex-1">
+                                                        <h3 className="text-[15px] font-semibold text-[#0F172A] truncate">
+                                                            {req.customer?.fullName || req.guestName || "Customer"}
+                                                        </h3>
+                                                        {getDisplayStylist(req) && (
+                                                            <p className="text-[11px] text-gray-500 mt-0.5 truncate">
+                                                                Stylist: <span className="font-medium text-gray-700">{getDisplayStylist(req)}</span>
+                                                            </p>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 shrink-0">
                                                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-                                                    <span>Pending Review</span>
+                                                    <span>Pending</span>
                                                 </span>
                                             </div>
 
-                                            <p className="text-xs text-gray-500 mt-1 flex items-center gap-2">
-                                                <span>Total Amount: <strong>₹{req.totalAmount}</strong></span>
-                                                <span>•</span>
-                                                <span>Est. Duration: <strong>{req.durationMinutes || 30} mins</strong></span>
-                                                {getDisplayStylist(req) && (
-                                                    <>
-                                                        <span>•</span>
-                                                        <span className="flex items-center gap-1 text-purple-700 font-medium bg-purple-50 px-2 py-0.5 rounded-md">
-                                                            <Scissors size={11} /> Stylist: {getDisplayStylist(req)}
-                                                        </span>
-                                                    </>
-                                                )}
-                                            </p>
+                                            <div className="mt-2.5 pt-2.5 border-t border-[#F3F4F6] flex items-center gap-3 text-xs text-gray-600">
+                                                <div className="flex items-center gap-1.5">
+                                                    <Clock size={12} className="text-gray-400 shrink-0" />
+                                                    <span className="text-[12px] text-gray-700">{req.durationMinutes || 30} mins</span>
+                                                </div>
+                                                <span className="text-gray-300">·</span>
+                                                <div className="flex items-center gap-1">
+                                                    <span className="text-[11px] font-medium text-gray-400">Total</span>
+                                                    <span className="text-sm font-bold text-[#0F172A]">₹{req.totalAmount}</span>
+                                                </div>
+                                            </div>
+                                        </div>
 
-                                            <div className="flex flex-wrap gap-1.5 mt-3">
+                                        <div className="pt-2.5 border-t border-[#F3F4F6] min-w-0">
+                                            <div className="flex flex-wrap items-center gap-1.5">
                                                 {req.services?.map((s, i) => (
-                                                    <span key={i} className="text-xs bg-white border border-gray-200 px-3 py-1 rounded-lg font-medium text-gray-700">
+                                                    <span key={i} className="inline-flex items-center bg-white border border-[#E5E7EB] rounded-lg px-2.5 py-1 text-xs font-medium text-gray-700">
                                                         {s.name || "Service"}
                                                     </span>
                                                 ))}
                                             </div>
                                         </div>
 
-                                        <div className="flex items-center gap-3 w-full md:w-auto">
-                                            <button
-                                                disabled={actionLoadingId === req._id}
-                                                onClick={() => handleRejectRequest(req._id)}
-                                                className="flex-1 md:flex-none px-5 py-2.5 rounded-xl border border-red-200/80 text-red-600 hover:bg-red-50 text-xs font-bold transition-all duration-200 ease-out hover:scale-[1.02] active:scale-[0.98]"
-                                            >
-                                                Decline
-                                            </button>
-                                            <button
-                                                disabled={actionLoadingId === req._id}
-                                                onClick={() => handleAcceptRequest(req._id)}
-                                                className="flex-1 md:flex-none px-6 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#B8962E] text-white text-xs font-bold transition-all duration-200 ease-out hover:scale-[1.02] active:scale-[0.98] hover:shadow-glow-gold flex items-center justify-center gap-1.5 shadow-soft-sm"
-                                            >
-                                                {actionLoadingId === req._id ? (
-                                                    <Loader2 size={14} className="animate-spin" />
-                                                ) : (
-                                                    <CheckCircle size={14} />
-                                                )}
-                                                <span>Accept Booking</span>
-                                            </button>
+                                        <div className="pt-2.5 border-t border-[#E5E7EB] shrink-0">
+                                            <div className="grid grid-cols-2 gap-2.5">
+                                                <button
+                                                    type="button"
+                                                    disabled={actionLoadingId === req._id}
+                                                    onClick={() => handleRejectRequest(req._id)}
+                                                    className="h-10 min-h-[40px] px-3.5 rounded-xl border border-red-200 bg-white hover:bg-red-50 text-red-600 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+                                                >
+                                                    <span>Decline</span>
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    disabled={actionLoadingId === req._id}
+                                                    onClick={() => handleAcceptRequest(req._id)}
+                                                    className="h-10 min-h-[40px] px-4 rounded-xl bg-[#D4AF37] hover:bg-[#B8962E] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+                                                >
+                                                    {actionLoadingId === req._id ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle size={14} />}
+                                                    <span>Accept</span>
+                                                </button>
+                                            </div>
                                         </div>
                                     </div>
                                 ))}
@@ -728,135 +620,185 @@ export function SalonBookingsPage() {
                                 <p className="text-xs text-gray-400 mt-1 leading-relaxed">Completed appointments will be archived here.</p>
                             </div>
                         ) : (
-                            <div className="grid gap-4">
-                                {historicalList.map((b) => {
-                                    const formattedDate = b.completedAt
-                                        ? new Date(b.completedAt).toLocaleString("en-IN", {
-                                              day: "numeric",
-                                              month: "short",
-                                              year: "numeric",
-                                              hour: "numeric",
-                                              minute: "2-digit",
-                                              hour12: true,
-                                          })
-                                        : b.createdAt
-                                        ? new Date(b.createdAt).toLocaleString("en-IN", {
-                                              day: "numeric",
-                                              month: "short",
-                                              year: "numeric",
-                                              hour: "numeric",
-                                              minute: "2-digit",
-                                              hour12: true,
-                                          })
-                                        : "Recent";
-
-                                    const paymentMethodLabel =
-                                        b.paymentMethod === "upi"
-                                            ? "UPI (Razorpay)"
-                                            : b.paymentMethod === "card"
-                                            ? "Card"
-                                            : "Cash";
-
-                                    const PaymentIcon =
-                                        b.paymentMethod === "upi"
-                                            ? Smartphone
-                                            : b.paymentMethod === "card"
-                                            ? CreditCard
-                                            : Banknote;
-
-                                    const stylistName = getDisplayStylist(b) || "First Available";
-
-                                    return (
-                                        <div
-                                            key={b._id}
-                                            className="bg-white rounded-[18px] p-5 md:p-7 border border-[#E5E7EB] hover:border-[#D1D5DB] transition-colors duration-200 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
-                                        >
-                                            {/* LEFT: Customer & Appointment Details */}
-                                            <div className="space-y-2 flex-1">
-                                                <div className="flex items-center gap-3">
-                                                    <h3 className="font-semibold text-gray-900 text-base md:text-lg">
-                                                        {b.customer?.fullName || b.guestName || "Guest Customer"}
-                                                    </h3>
-                                                    <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full border shadow-soft-xs ${
-                                                        b.status === "completed"
-                                                            ? "bg-emerald-50 text-emerald-800 border-emerald-200/80"
-                                                            : "bg-stone-100 text-stone-600 border-stone-200"
-                                                    }`}>
-                                                        <span className={`w-1.5 h-1.5 rounded-full ${b.status === "completed" ? "bg-emerald-500" : "bg-stone-400"}`} />
-                                                        <span>{b.status === "completed" ? "Completed" : b.status}</span>
-                                                    </span>
-                                                </div>
-
-                                                <div className="flex flex-wrap items-center gap-4 text-xs text-gray-500">
-                                                    <span className="flex items-center gap-1.5 text-gray-700 font-medium">
-                                                        <Calendar size={13} className="text-[#D4AF37]" />
-                                                        {formattedDate}
-                                                    </span>
-
-                                                    <span className="flex items-center gap-1.5 text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-md font-medium">
-                                                        <Scissors size={12} />
-                                                        Stylist: {stylistName}
-                                                    </span>
-
-                                                    {b.customer?.phonenumber && (
-                                                        <span className="flex items-center gap-1 font-mono text-gray-500">
-                                                            <Phone size={12} /> {b.customer.phonenumber}
-                                                        </span>
-                                                    )}
-
-                                                    
-                                                </div>
-
-                                                {/* Selected Services Tags */}
-                                                <div className="pt-2">
-                                                    <p className="text-[10px] font-semibold text-gray-400 mb-1.5">Services Rendered</p>
-                                                    <div className="flex flex-wrap gap-1.5">
-                                                        {(b.snapshotServices?.length > 0
-                                                            ? b.snapshotServices
-                                                            : b.services?.length > 0
-                                                            ? b.services
-                                                            : (b.serviceNames || []).map((name) => ({ name, price: "" }))
-                                                        ).map((s, idx) => (
-                                                            <span
-                                                                key={idx}
-                                                                className="text-xs bg-gray-50 border border-gray-200/80 px-3 py-1 rounded-lg text-gray-700 font-medium flex items-center gap-1.5"
-                                                            >
-                                                                <span>{s.name || s}</span>
-                                                                {s.price ? (
-                                                                    <span className="font-bold text-gray-900 text-[11px]">₹{s.price}</span>
-                                                                ) : null}
-                                                            </span>
-                                                        ))}
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            {/* RIGHT: Payment Method & Total Settled Amount */}
-                                            <div className="w-full lg:w-auto flex lg:flex-col items-center lg:items-end justify-between border-t lg:border-t-0 pt-4 lg:pt-0 gap-3">
-                                                <div className="flex items-center gap-2">
-                                                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200">
-                                                        <PaymentIcon size={13} className="text-[#D4AF37]" />
-                                                        <span>{paymentMethodLabel}</span>
-                                                    </span>
-                                                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                                                        Paid
-                                                    </span>
-                                                </div>
-
-                                                <div className="text-right">
-                                                    <p className="text-[10px] font-semibold text-gray-400">Total Bill</p>
-                                                    <p className="text-2xl font-black font-sans text-gray-900">₹{b.totalAmount}</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    );
-                                })}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                                {historicalList.map((b) => (
+                                    <QueueEntryCard
+                                        key={b._id}
+                                        booking={b}
+                                        isHistory={true}
+                                        stylistName={getDisplayStylist(b)}
+                                        onViewDetails={(b) => setDetailsBooking(b)}
+                                    />
+                                ))}
                             </div>
                         )}
                     </div>
                 )}
 
             </div>
+
+            {/* BOOKING DETAILS INSPECTION MODAL */}
+            {detailsBooking && (
+                <div
+                    className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-4 md:p-6 overflow-y-auto"
+                    onClick={(e) => {
+                        if (e.target === e.currentTarget) setDetailsBooking(null);
+                    }}
+                >
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="booking-details-heading"
+                        className="bg-white rounded-[18px] sm:rounded-[20px] max-w-[620px] w-full p-4 sm:p-6 md:p-7 border border-[#E5E7EB] shadow-2xl animate-in fade-in zoom-in-95 my-auto max-h-[92vh] flex flex-col overflow-hidden"
+                    >
+                        {/* Modal header */}
+                        <div className="flex items-center justify-between pb-3.5 sm:pb-4 border-b border-[#E5E7EB] gap-3 shrink-0">
+                            <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
+                                {/* Queue badge in sentence case (Line #1) with dark navy background */}
+                                <div className="px-3 py-1.5 rounded-xl bg-[#0F172A] text-white flex items-center justify-center shrink-0">
+                                    <span className="text-xs sm:text-sm font-bold tracking-tight text-white whitespace-nowrap">
+                                        Line #{detailsBooking.queuePosition || 1}
+                                    </span>
+                                </div>
+
+                                <div className="min-w-0 flex-1">
+                                    <h3 id="booking-details-heading" className="text-base sm:text-lg font-bold text-[#0F172A] truncate">
+                                        {detailsBooking.customer?.fullName || detailsBooking.guestName || "Customer details"}
+                                    </h3>
+                                    <p className="text-[11px] sm:text-xs text-gray-400 font-mono mt-0.5 truncate">
+                                        ID: {detailsBooking._id}
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Close button */}
+                            <button
+                                type="button"
+                                onClick={() => setDetailsBooking(null)}
+                                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors shrink-0"
+                                aria-label="Close details modal"
+                            >
+                                <X size={18} />
+                            </button>
+                        </div>
+
+                        {/* Modal body (scrollable) */}
+                        <div className="py-4 space-y-4 overflow-y-auto flex-1 pr-1 -mr-1">
+                            {/* Customer information (one row / two columns) */}
+                            <div className="grid grid-cols-2 gap-3 sm:gap-4 p-3.5 sm:p-4 bg-[#F9FAFB] rounded-[16px] border border-[#E5E7EB] items-start">
+                                <div className="min-w-0">
+                                    <p className="text-xs text-gray-500 font-normal leading-snug">Phone number</p>
+                                    <p className="text-sm font-semibold text-[#0F172A] mt-1 truncate font-mono">
+                                        {detailsBooking.customer?.phonenumber || detailsBooking.phone || "Not provided"}
+                                    </p>
+                                </div>
+                                <div className="min-w-0">
+                                    <p className="text-xs text-gray-500 font-normal leading-snug">Booking status</p>
+                                    <div className="mt-1">
+                                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border ${
+                                            detailsBooking.status === "waiting" || detailsBooking.status === "accepted"
+                                                ? "bg-blue-50 text-blue-700 border-blue-200"
+                                                : detailsBooking.status === "arrived" || detailsBooking.status === "ready_to_start"
+                                                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                                : detailsBooking.status === "in_progress"
+                                                ? "bg-amber-50 text-amber-800 border-amber-200"
+                                                : detailsBooking.status === "completed"
+                                                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                                : "bg-gray-100 text-gray-700 border-gray-200"
+                                        }`}>
+                                            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                                detailsBooking.status === "in_progress" || detailsBooking.status === "arrived" || detailsBooking.status === "ready_to_start"
+                                                    ? "bg-current animate-pulse"
+                                                    : "bg-current"
+                                            }`} />
+                                            <span>
+                                                {detailsBooking.status === "waiting" || detailsBooking.status === "accepted"
+                                                    ? "On the way"
+                                                    : detailsBooking.status === "arrived" || detailsBooking.status === "ready_to_start"
+                                                    ? "Arrived & waiting"
+                                                    : detailsBooking.status === "in_progress"
+                                                    ? "In service"
+                                                    : detailsBooking.status === "completed"
+                                                    ? "Completed"
+                                                    : detailsBooking.status === "cancelled"
+                                                    ? "Cancelled"
+                                                    : detailsBooking.status === "rejected"
+                                                    ? "Declined"
+                                                    : detailsBooking.status
+                                                    ? detailsBooking.status.replace(/_/g, " ").charAt(0).toUpperCase() + detailsBooking.status.replace(/_/g, " ").slice(1).toLowerCase()
+                                                    : "Waiting"}
+                                            </span>
+                                        </span>
+                                    </div>
+                                </div>
+                                {getDisplayStylist(detailsBooking) && (
+                                    <div className="col-span-2 pt-2.5 border-t border-[#EEF0F2] min-w-0">
+                                        <p className="text-xs text-gray-500 font-normal leading-snug">Assigned stylist</p>
+                                        <p className="text-sm font-semibold text-[#0F172A] mt-0.5 truncate">
+                                            {getDisplayStylist(detailsBooking)}
+                                        </p>
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Booked services (sentence case heading: Booked services) */}
+                            <div className="space-y-2">
+                                <h4 className="text-xs sm:text-sm font-semibold text-[#0F172A]">Booked services</h4>
+                                <div className="space-y-2 max-h-48 overflow-y-auto pr-0.5">
+                                    {(detailsBooking.snapshotServices?.length > 0
+                                        ? detailsBooking.snapshotServices
+                                        : detailsBooking.services?.length > 0
+                                        ? detailsBooking.services
+                                        : (detailsBooking.serviceNames || []).map((name) => ({ name }))
+                                    ).map((s, idx) => (
+                                        <div
+                                            key={idx}
+                                            className="flex items-center justify-between py-2.5 sm:py-3 px-3.5 sm:px-4 bg-white rounded-[12px] border border-[#E5E7EB] text-xs sm:text-sm hover:border-[#D1D5DB] transition-colors min-h-[44px]"
+                                        >
+                                            <div className="flex items-center gap-2.5 min-w-0 pr-3">
+                                                <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] shrink-0" />
+                                                <span className="font-medium text-[#0F172A] truncate">
+                                                    {s.name || s}
+                                                </span>
+                                            </div>
+                                            <span className="font-bold text-[#0F172A] shrink-0 font-sans">
+                                                {s.price !== undefined && s.price !== null && s.price !== "" ? `₹${s.price}` : "—"}
+                                            </span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Booking summary (sentence case labels: Estimated wait, Total amount) */}
+                            <div className="p-4 sm:p-5 bg-[#FDFBF7] rounded-[16px] border border-[#F1E8D2] space-y-2.5 text-xs sm:text-sm">
+                                <div className="flex justify-between items-center text-gray-600">
+                                    <span className="font-normal text-gray-500">Estimated wait</span>
+                                    <span className="font-medium text-[#0F172A]">
+                                        ~{detailsBooking.estimatedWaitMin ?? 0} mins
+                                    </span>
+                                </div>
+                                <div className="pt-3 border-t border-[#E8E1CD] flex justify-between items-center">
+                                    <span className="font-semibold text-gray-900 text-sm sm:text-base">Total amount</span>
+                                    <span className="text-xl sm:text-2xl font-extrabold text-[#D4AF37] tracking-tight">
+                                        ₹{detailsBooking.totalAmount ?? 0}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Modal footer */}
+                        <div className="pt-3.5 sm:pt-4 border-t border-[#E5E7EB] flex items-center justify-end shrink-0">
+                            <button
+                                type="button"
+                                onClick={() => setDetailsBooking(null)}
+                                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 active:scale-[0.99] text-gray-700 text-xs sm:text-sm font-semibold transition-all text-center"
+                            >
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* PAYMENT & SETTLEMENT MODAL */}
             {paymentBooking && (
@@ -1062,4 +1004,3 @@ export function SalonBookingsPage() {
 }
 
 export default SalonBookingsPage;
-

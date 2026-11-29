@@ -404,7 +404,7 @@ button, input, select, textarea, [role="button"] { min-height: 44px; }
   .booking-summary-bar > button:first-child { gap: .5rem; }
   .booking-summary-bar > button:first-child > div:first-child { width: 2.25rem; height: 2.25rem; }
   .booking-summary-bar > button:last-child { padding-inline: .875rem; font-size: .75rem; }
-  .booking-flow main { padding-top: 0.75rem; }
+  .booking-flow main { padding-top: 1rem; }
   .booking-flow main > div > div:first-child { margin-bottom: 1.25rem; }
   .booking-flow h1 { font-size: 1.45rem !important; line-height: 1.15 !important; }
   .booking-flow main > div > div:nth-child(3) { margin-bottom: 1.25rem; }

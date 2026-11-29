@@ -905,8 +905,8 @@ export function Shop() {
     );
 
     return (
-        <div className="shop-detail-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 lg:pt-4 pb-24 lg:pb-6">
-            <div className="hidden lg:flex items-center justify-between mb-3">
+        <div className="shop-detail-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5 lg:pt-7 pb-24 lg:pb-6">
+            <div className="hidden lg:flex items-center justify-between mb-5">
                 <NavLink to="/discover" className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 transition-colors shadow-sm">
                     <ArrowLeft size={16} /> Back to Discover
                 </NavLink>

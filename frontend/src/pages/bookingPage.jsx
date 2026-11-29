@@ -681,7 +681,7 @@ export function BookingPage() {
     return (
         <div className="booking-flow flex flex-col bg-[#fafafa] font-sans min-h-screen">
             {/* Dedicated Salon Header Bar */}
-            <header className="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
+            <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E7EB]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-3">
                     <button
                         type="button"
@@ -709,7 +709,7 @@ export function BookingPage() {
                 </div>
             </header>
 
-            <main className="flex-1 pt-[65px] md:pt-[69px] pb-24 lg:pb-12">
+            <main className="flex-1 pt-4 sm:pt-6 pb-24 lg:pb-12">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
                     {/* Header */}
@@ -732,31 +732,38 @@ export function BookingPage() {
                     </div>
 
                     {/* LIVE SALON QUEUE STATUS BANNER */}
-                    <div className="mb-5 sm:mb-6 bg-white border border-[#E5E7EB] rounded-[18px] overflow-hidden flex flex-col sm:flex-row">
-                        <div className="flex items-center gap-4">
-                            <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[#D4AF37] shrink-0">
-                                <Clock size={20} />
+                    <div className="mb-5 sm:mb-6 bg-white border border-[#E5E7EB] rounded-[18px] md:rounded-[22px] p-4 md:p-6">
+                        <div className="flex flex-col md:grid md:grid-cols-[1.5fr_1fr_0.8fr] md:items-center">
+                            {/* Column 1 / Mobile Row 1: Estimated Wait Time */}
+                            <div className="flex items-center gap-3 md:gap-4 min-w-0 md:pr-6">
+                                <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[#D4AF37] shrink-0">
+                                    <Clock size={20} />
+                                </div>
+                                <div className="min-w-0">
+                                    <p className="text-[13px] md:text-xs font-medium text-gray-500 leading-snug">Estimated Wait Time</p>
+                                    <p className="text-[18px] sm:text-xl font-bold text-gray-900 mt-0.5 leading-tight truncate">
+                                        ~{queueSummary?.estimatedWaitRangeForNewCustomer?.min || 5} – {queueSummary?.estimatedWaitRangeForNewCustomer?.max || 20} mins wait
+                                    </p>
+                                </div>
                             </div>
-                            <div>
-                                <p className="text-xs font-medium text-gray-400">Estimated Wait Time</p>
-                                <p className="text-lg font-bold text-gray-900 mt-0.5">
-                                    ~{queueSummary?.estimatedWaitRangeForNewCustomer?.min || 5} – {queueSummary?.estimatedWaitRangeForNewCustomer?.max || 20} mins wait
-                                </p>
-                            </div>
-                        </div>
 
-                        <div className="flex items-center gap-5 p-4 sm:p-5">
-                            <div>
-                                <p className="text-[11px] font-medium text-gray-400">People Ahead of You</p>
-                                <p className="text-lg font-bold text-gray-900">
-                                    {queueSummary?.waitingCount || 0} customer{(queueSummary?.waitingCount || 0) === 1 ? "" : "s"}
-                                </p>
-                            </div>
-                            <div>
-                                <p className="text-xs font-semibold text-gray-400">Max Spots</p>
-                                <p className="text-lg font-bold text-gray-900">
-                                    {queueSummary?.waitingCount || 0} / {queueSummary?.totalSeats || salon?.totalSeats || salon?.maxConcurrentStaff || queueSummary?.maxCapacity || 6}
-                                </p>
+                            {/* Mobile Divider */}
+                            <div className="my-3 border-t border-[#E5E7EB] md:hidden" />
+
+                            {/* Columns 2 & 3 / Mobile Row 2: People Ahead & Max Spots */}
+                            <div className="grid grid-cols-2 items-center md:contents">
+                                <div className="min-w-0 pr-3 md:px-6 md:border-l md:border-[#E5E7EB]">
+                                    <p className="text-[13px] md:text-xs font-medium text-gray-500 leading-snug">People Ahead of You</p>
+                                    <p className="text-[18px] sm:text-lg font-bold text-gray-900 mt-0.5 leading-tight">
+                                        {queueSummary?.waitingCount || 0} customer{(queueSummary?.waitingCount || 0) === 1 ? "" : "s"}
+                                    </p>
+                                </div>
+                                <div className="min-w-0 pl-4 border-l border-[#E5E7EB] md:pl-6">
+                                    <p className="text-[13px] md:text-xs font-medium text-gray-500 leading-snug">Max Spots</p>
+                                    <p className="text-[18px] sm:text-lg font-bold text-gray-900 mt-0.5 leading-tight">
+                                        {queueSummary?.waitingCount || 0} / {queueSummary?.totalSeats || salon?.totalSeats || salon?.maxConcurrentStaff || queueSummary?.maxCapacity || 6}
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -941,7 +948,7 @@ export function BookingPage() {
                                     <button
                                         onClick={handleRequestService}
                                         disabled={!canJoinQueue || submitting || selectedServices.length === 0}
-                                        className={`w-full py-3 sm:py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all shadow-lg flex items-center justify-center gap-2 ${
+                                        className={`hidden lg:flex w-full py-3 sm:py-3.5 rounded-xl font-bold text-sm sm:text-base transition-all items-center justify-center gap-2 ${
                                             canJoinQueue && selectedServices.length > 0 && !submitting
                                                 ? "bg-[#D4AF37] hover:bg-[#B8962E] text-white active:scale-[0.99]"
                                                 : "bg-gray-200 text-gray-400 cursor-not-allowed shadow-none"
@@ -959,7 +966,7 @@ export function BookingPage() {
                                                 ? "Line Paused"
                                                 : isQueueFull
                                                 ? "Line Full"
-                                                : "Book Your Spot"}
+                                                : "Proceed to book"}
                                         </span>
                                     </button>
 
