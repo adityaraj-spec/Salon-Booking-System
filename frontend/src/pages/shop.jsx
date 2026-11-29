@@ -848,7 +848,7 @@ export function Shop() {
     }
 
     return (
-        <div className="shop-detail-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[72px] pb-6 md:pt-[80px]">
+        <div className="shop-detail-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[72px] pb-28 lg:pb-6 md:pt-[80px]">
             <div className="flex items-center justify-between mb-3">
                 <NavLink to="/discover" className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 transition-colors shadow-sm">
                     <ArrowLeft size={16} /> Back to Discover
@@ -1168,20 +1168,15 @@ export function Shop() {
                         <h2 className="text-xl font-bold text-gray-900 tracking-tight mb-4">
                             Premium Experience in {salon.city}
                         </h2>
-                        <div className="flex flex-wrap gap-6 text-gray-500 font-medium">
-                            <span className="flex items-center gap-2">
-                                <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]"></div>
-                                Professional Staff
-                            </span>
-                            <span className="flex items-center gap-2">
-                                <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]"></div>
-                                Modern Interior
-                            </span>
-                            <span className="flex items-center gap-2">
-                                <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]"></div>
-                                Purity Certified
-                            </span>
-                        </div>
+                        <p className="text-sm sm:text-base text-gray-600 font-medium flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <span>Premium interior</span>
+                            <span className="text-[#D4AF37] font-bold">·</span>
+                            <span>AC</span>
+                            <span className="text-[#D4AF37] font-bold">·</span>
+                            <span>Waiting area</span>
+                            <span className="text-[#D4AF37] font-bold">·</span>
+                            <span>Hygiene maintained</span>
+                        </p>
                     </div>
 
                     
@@ -1640,6 +1635,48 @@ export function Shop() {
                     <SalonMap salons={[salon]} zoom={15} />
                 </div>
             </div>
+
+            {/* AIRBNB-STYLE FIXED MOBILE BOOKING BAR (when cart is empty) */}
+            {!(cartSalonId === salon?._id && totalCount > 0) && (
+                <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-stone-200/80 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-4 py-3 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                        <div className="flex items-baseline gap-1.5">
+                            <span className="text-lg font-extrabold text-gray-900">
+                                {services.length > 0 ? `₹${Math.min(...services.map(s => s.price))}` : "₹—"}
+                            </span>
+                            <span className="text-[11px] font-medium text-gray-500">onwards</span>
+                        </div>
+                        <div className="flex items-center gap-1.5 text-xs font-semibold mt-0.5">
+                            <span className={`w-2 h-2 rounded-full shrink-0 ${liveAvailability.seatsLeft > 0 ? "bg-emerald-500" : "bg-rose-500"}`} />
+                            <span className={liveAvailability.seatsLeft > 0 ? "text-emerald-700" : "text-rose-600"}>
+                                {liveAvailability.loading
+                                    ? "Checking seats..."
+                                    : liveAvailability.error
+                                        ? "Seats unavailable"
+                                        : !liveAvailability.hasSlots
+                                            ? (liveAvailability.reason || "No slots")
+                                            : `${liveAvailability.seatsLeft}/${liveAvailability.maxCapacity || salon?.totalSeats || "?"} seats available`}
+                            </span>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        onClick={() => {
+                            if (salon.isOpen) goToBooking(`/booking/${salon._id}`);
+                        }}
+                        disabled={!salon.isOpen}
+                        className={`px-5 py-3 rounded-xl font-bold text-sm transition-all active:scale-[0.98] shadow-md flex items-center gap-2 shrink-0 ${
+                            salon.isOpen
+                                ? 'bg-[#1a1a1a] text-white hover:bg-black shadow-black/10'
+                                : 'bg-gray-100 text-gray-400 cursor-not-allowed shadow-none'
+                        }`}
+                    >
+                        <Scissors size={16} className="text-[#D4AF37]" />
+                        <span>{salon.isOpen ? 'Book Your Spot' : 'Closed'}</span>
+                    </button>
+                </div>
+            )}
 
             {/* STICKY BOTTOM CART BAR & EXPANDABLE DRAWER */}
             {cartSalonId === salon?._id && totalCount > 0 && (
