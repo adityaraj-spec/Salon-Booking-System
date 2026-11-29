@@ -847,9 +847,66 @@ export function Shop() {
         galleryImages.push(displayImages[galleryImages.length % displayImages.length]);
     }
 
+    const renderAvailabilityAndSeats = () => (
+        <>
+            <div className="space-y-3 mb-4 lg:mb-6">
+                <div className="p-3.5 bg-gray-50/70 border border-gray-100 rounded-xl text-xs">
+                    <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-2 text-gray-600 font-medium shrink-0">
+                            <Clock size={15} className="text-[#D4AF37] shrink-0" />
+                            <span>Opening Hours</span>
+                        </div>
+                        <span className="font-semibold text-gray-900 text-right whitespace-nowrap text-xs">
+                            {salon.openingHours && salon.closingHours
+                                ? `${salon.openingHours} – ${salon.closingHours}`
+                                : "Hours not provided"}
+                        </span>
+                    </div>
+                </div>
+                <div className="p-3.5 bg-gray-50/70 border border-gray-100 rounded-xl flex items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-2 text-gray-600 font-medium min-w-0">
+                        <Sparkles size={15} className={`shrink-0 ${liveAvailability.seatsLeft > 0 ? "text-emerald-500" : "text-rose-500"}`} />
+                        <span className="truncate">Available Seats</span>
+                        <DateInput
+                            id="availability-date"
+                            ariaLabel="Select availability date"
+                            value={availabilityDate}
+                            min={getTodayDate()}
+                            onChange={(event) => setAvailabilityDate(event.target.value)}
+                            iconSize={11}
+                            className="text-[11px] text-gray-500 font-normal bg-white border border-gray-200/80 rounded-md px-1.5 py-0.5 hover:border-gray-300 shrink-0"
+                        />
+                    </div>
+                    <span className={`font-semibold text-right whitespace-nowrap ${liveAvailability.seatsLeft > 0 ? "text-emerald-700" : "text-rose-600"}`}>
+                        {liveAvailability.loading
+                            ? "Checking..."
+                            : liveAvailability.error
+                                ? "Unavailable"
+                                : !liveAvailability.hasSlots
+                                    ? (liveAvailability.reason || "No slots")
+                                    : `${liveAvailability.seatsLeft}/${liveAvailability.maxCapacity || salon?.totalSeats || "?"}`}
+                    </span>
+                </div>
+            </div>
+
+            <div className="lg:mb-6 lg:-mx-2 rounded-xl border border-gray-100 bg-gray-50/70 px-3 py-2">
+                <div className="mb-1.5 flex items-center justify-between gap-3">
+                    <span className="text-[11px] font-semibold text-gray-500">Seats</span>
+                    <span className="text-[10px] font-semibold text-gray-400">Available Chairs</span>
+                </div>
+                <SeatDisplay
+                    totalSeats={liveAvailability.maxCapacity || salon.totalSeats}
+                    availableSeats={liveAvailability.seatsLeft}
+                    loading={liveAvailability.loading}
+                    error={liveAvailability.error}
+                />
+            </div>
+        </>
+    );
+
     return (
         <div className="shop-detail-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[72px] pb-28 lg:pb-6 md:pt-[80px]">
-            <div className="flex items-center justify-between mb-3">
+            <div className="hidden lg:flex items-center justify-between mb-3">
                 <NavLink to="/discover" className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 transition-colors shadow-sm">
                     <ArrowLeft size={16} /> Back to Discover
                 </NavLink>
@@ -886,7 +943,7 @@ export function Shop() {
 
 
             {/* Title & Brand Section */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-4">
+            <div className="hidden lg:flex flex-col md:flex-row md:items-end justify-between mb-5 gap-4">
                 <div>
                     <div className="flex flex-wrap items-center gap-2.5">
                         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight leading-tight">
@@ -1163,12 +1220,13 @@ export function Shop() {
             <div className="flex flex-col lg:flex-row gap-4">
 
                 {/* LEFT CONTENT */}
-                <div className="lg:w-[68%] xl:w-[70%] space-y-8 order-last lg:order-first">
-                    <div className="pb-4 border-b border-gray-100">
-                        <h2 className="text-xl font-bold text-gray-900 tracking-tight mb-4">
-                            Premium Experience in {salon.city}
+                <div className="lg:w-[68%] xl:w-[70%] space-y-6 lg:space-y-8">
+                    <div className="pb-4 border-b border-gray-100 text-center lg:text-left">
+                        <h2 className="text-2xl lg:text-xl font-bold text-gray-900 tracking-tight mb-2 lg:mb-4">
+                            <span className="lg:hidden">{salon.name}</span>
+                            <span className="hidden lg:inline">Premium Experience in {salon.city}</span>
                         </h2>
-                        <p className="text-sm sm:text-base text-gray-600 font-medium flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <p className="text-sm sm:text-base text-gray-600 font-medium flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1">
                             <span>Premium interior</span>
                             <span className="text-[#D4AF37] font-bold">·</span>
                             <span>AC</span>
@@ -1177,6 +1235,30 @@ export function Shop() {
                             <span className="text-[#D4AF37] font-bold">·</span>
                             <span>Hygiene maintained</span>
                         </p>
+                    </div>
+
+                    {/* MOBILE-ONLY RATING SUMMARY (Airbnb style, without Guest favourite) */}
+                    <div className="lg:hidden flex flex-col items-center justify-center py-3 border-b border-gray-100">
+                        <span className="text-2xl font-extrabold text-gray-900 leading-none">
+                            {salon.rating ? Number(salon.rating).toFixed(2) : "New"}
+                        </span>
+                        <div className="flex items-center gap-0.5 my-1.5">
+                            {[1, 2, 3, 4, 5].map((star) => (
+                                <Star
+                                    key={star}
+                                    size={12}
+                                    className={salon.rating && star <= Math.round(salon.rating) ? "fill-gray-900 text-gray-900" : "fill-gray-300 text-gray-300"}
+                                />
+                            ))}
+                        </div>
+                        <span className="text-xs font-semibold text-gray-500">
+                            {reviews.length} {reviews.length === 1 ? "Review" : "Reviews"}
+                        </span>
+                    </div>
+
+                    {/* MOBILE-ONLY AVAILABILITY & SEATS (without price header or booking buttons) */}
+                    <div className="lg:hidden pb-4 border-b border-gray-100">
+                        {renderAvailabilityAndSeats()}
                     </div>
 
                     
@@ -1510,8 +1592,8 @@ export function Shop() {
 
                 </div>
 
-                {/* RIGHT BOOKING CARD */}
-                <div className="lg:w-[32%] xl:w-[30%] relative order-first lg:order-last">
+                {/* RIGHT BOOKING CARD (Desktop only; mobile uses inline metadata + seats + fixed bottom bar) */}
+                <div className="hidden lg:block lg:w-[32%] xl:w-[30%] relative">
                     <div className="border border-stone-200/50 rounded-xl shadow-soft-lg p-6 md:p-8 lg:sticky lg:top-32 bg-white">
                         <div className="flex justify-between items-end mb-6">
                             <div>
@@ -1528,58 +1610,7 @@ export function Shop() {
                             </div>
                         </div>
 
-                        <div className="space-y-3 mb-6">
-                            <div className="p-3.5 bg-gray-50/70 border border-gray-100 rounded-xl text-xs">
-                                <div className="flex items-center justify-between gap-3">
-                                    <div className="flex items-center gap-2 text-gray-600 font-medium shrink-0">
-                                        <Clock size={15} className="text-[#D4AF37] shrink-0" />
-                                        <span>Opening Hours</span>
-                                    </div>
-                                    <span className="font-semibold text-gray-900 text-right whitespace-nowrap text-xs">
-                                        {salon.openingHours && salon.closingHours
-                                            ? `${salon.openingHours} – ${salon.closingHours}`
-                                            : "Hours not provided"}
-                                    </span>
-                                </div>
-                            </div>
-                            <div className="p-3.5 bg-gray-50/70 border border-gray-100 rounded-xl flex items-center justify-between gap-2 text-xs">
-                                <div className="flex items-center gap-2 text-gray-600 font-medium min-w-0">
-                                    <Sparkles size={15} className={`shrink-0 ${liveAvailability.seatsLeft > 0 ? "text-emerald-500" : "text-rose-500"}`} />
-                                    <span className="truncate">Available Seats</span>
-                                    <DateInput
-                                        id="availability-date"
-                                        ariaLabel="Select availability date"
-                                        value={availabilityDate}
-                                        min={getTodayDate()}
-                                        onChange={(event) => setAvailabilityDate(event.target.value)}
-                                        iconSize={11}
-                                        className="text-[11px] text-gray-500 font-normal bg-white border border-gray-200/80 rounded-md px-1.5 py-0.5 hover:border-gray-300 shrink-0"
-                                    />
-                                </div>
-                                <span className={`font-semibold text-right whitespace-nowrap ${liveAvailability.seatsLeft > 0 ? "text-emerald-700" : "text-rose-600"}`}>
-                                    {liveAvailability.loading
-                                        ? "Checking..."
-                                        : liveAvailability.error
-                                            ? "Unavailable"
-                                            : !liveAvailability.hasSlots
-                                                ? (liveAvailability.reason || "No slots")
-                                                : `${liveAvailability.seatsLeft}/${liveAvailability.maxCapacity || salon?.totalSeats || "?"}`}
-                                </span>
-                            </div>
-                        </div>
-
-                        <div className="mb-6 -mx-2 rounded-xl border border-gray-100 bg-gray-50/70 px-3 py-2">
-                            <div className="mb-1.5 flex items-center justify-between gap-3">
-                                <span className="text-[11px] font-semibold text-gray-500">Seats</span>
-                                <span className="text-[10px] font-semibold text-gray-400">Available Chairs</span>
-                            </div>
-                            <SeatDisplay
-                                totalSeats={liveAvailability.maxCapacity || salon.totalSeats}
-                                availableSeats={liveAvailability.seatsLeft}
-                                loading={liveAvailability.loading}
-                                error={liveAvailability.error}
-                            />
-                        </div>
+                        {renderAvailabilityAndSeats()}
 
                         
 
