@@ -14,7 +14,7 @@ const MainLayout = () => {
         <div className="min-h-screen flex flex-col bg-[#fafafa] font-sans selection:bg-[#D4AF37]/30 selection:text-black overflow-x-hidden">
             <NavBar />
             
-            <main className={`flex-1 w-full relative ${isLandingPage ? '' : 'pt-20'} ${user?.role === 'customer' && !location.pathname.startsWith('/booking/') ? 'pb-20 md:pb-0' : ''}`}>
+            <main className={`flex-1 w-full relative ${isLandingPage ? '' : 'pt-[60px] md:pt-[68px]'} ${user?.role === 'customer' && !location.pathname.startsWith('/booking/') && !location.pathname.startsWith('/shop/') ? 'pb-16 md:pb-0' : ''}`}>
                 <motion.div
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}

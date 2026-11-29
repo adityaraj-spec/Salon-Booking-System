@@ -675,11 +675,11 @@ export function BookingPage() {
 
     return (
         <div className="booking-flow flex flex-col bg-[#fafafa] font-sans min-h-screen">
-            <main className="flex-1 pt-16 md:pt-20 pb-20 lg:pb-16">
+            <main className="flex-1 pt-3 md:pt-5 pb-12">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
                     {/* Header */}
-                    <div className="mb-8">
+                    <div className="mb-4 sm:mb-6">
                         <div className="flex items-center gap-3">
                             <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">Join Live Line & Book</h1>
                             <span className={`text-[11px] font-semibold px-3 py-1 rounded-full border ${
@@ -698,7 +698,7 @@ export function BookingPage() {
                     </div>
 
                     {/* LIVE SALON QUEUE STATUS BANNER */}
-                    <div className="mb-8 bg-white border border-stone-200/50 rounded-xl p-4 sm:p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-6">
+                    <div className="mb-5 sm:mb-6 bg-white border border-stone-200/50 rounded-xl p-3.5 sm:p-5 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-5">
                         <div className="flex items-center gap-4">
                             <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-[#D4AF37] shrink-0">
                                 <Clock size={24} />
@@ -734,15 +734,15 @@ export function BookingPage() {
                         </div>
                     )}
 
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-8">
                         {/* LEFT COLUMN: SELECTIONS */}
-                        <div className="lg:col-span-2 space-y-10">
+                        <div className="lg:col-span-2 space-y-6 lg:space-y-8">
 
                             {/* 1. Services Section */}
                             <section>
-                                <div className="flex items-center gap-2 mb-4">
+                                <div className="flex items-center gap-2 mb-3">
                                     <span className="bg-[#1a1a1a] text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold font-sans">1</span>
-                                    <h2 className="text-xl font-bold text-gray-900 tracking-tight mb-4">Select Desired Services</h2>
+                                    <h2 className="text-lg sm:text-xl font-bold text-gray-900 tracking-tight">Select Desired Services</h2>
                                 </div>
                                 <div className="grid grid-cols-1 min-[480px]:grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-3.5">
                                     {services.length > 0 ? (
@@ -752,7 +752,7 @@ export function BookingPage() {
                                                 <button
                                                     key={service._id}
                                                     onClick={() => toggleService(service)}
-                                                    className={`group relative p-4 rounded-xl border-2 transition-all flex flex-col justify-between text-left min-h-[145px] ${
+                                                    className={`group relative p-3 sm:p-3.5 rounded-xl border-2 transition-all flex flex-col justify-between text-left ${
                                                         isSelected
                                                             ? "border-[#D4AF37] bg-gradient-to-b from-amber-50/80 to-orange-50/30 shadow-md ring-1 ring-[#D4AF37]/30 scale-[1.02]"
                                                             : "border-stone-200/50 bg-white hover:border-stone-200/70 hover:shadow-sm"
@@ -810,9 +810,9 @@ export function BookingPage() {
 
                             {/* 2. Stylist Section (Optional) */}
                             <section>
-                                <div className="flex items-center gap-2 mb-4">
+                                <div className="flex items-center gap-2 mb-3">
                                     <span className="bg-[#1a1a1a] text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold font-sans">2</span>
-                                    <h2 className="text-xl font-bold text-gray-900 tracking-tight mb-4">Preferred Stylist (Optional)</h2>
+                                    <h2 className="text-lg sm:text-xl font-bold text-gray-900 tracking-tight">Preferred Stylist (Optional)</h2>
                                 </div>
                                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                                     {staffMembers.length > 0 ? (
@@ -853,7 +853,7 @@ export function BookingPage() {
 
                         {/* RIGHT COLUMN: QUEUE REQUEST SUMMARY */}
                         <div className="lg:col-span-1">
-                            <div className="bg-white border border-stone-200/50 rounded-xl p-6 md:p-8 sticky top-20 shadow-sm">
+                            <div className="bg-white border border-stone-200/50 rounded-xl p-4 sm:p-6 sticky top-20 shadow-sm">
                                 <h2 className="text-xl font-bold text-gray-900 tracking-tight mb-4 border-b border-gray-100 pb-3">
                                     Booking Summary
                                 </h2>

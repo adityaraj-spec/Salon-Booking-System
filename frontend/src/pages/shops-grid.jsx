@@ -274,7 +274,7 @@ export function Shops() {
     return (
         <div className="shops-page w-full min-h-screen bg-[#FBFBFA]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center pt-[72px] pb-3 md:pt-[80px] md:pb-4">
+                <div className="text-center pt-3 pb-2 md:pt-5 md:pb-4">
                     <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight mb-2 leading-tight">
                         Explore <span className="text-[#D4AF37]">Salons</span>
                     </h1>

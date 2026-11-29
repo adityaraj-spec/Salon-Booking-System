@@ -59,11 +59,11 @@ function StaffSection({ staff, salonId, navigate, user, formatLabel }) {
     };
 
     return (
-        <div className="py-8 border-b border-gray-100">
+        <div className="py-4 lg:py-6 border-b border-gray-100">
             {/* Header */}
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center justify-between mb-3 lg:mb-5">
                 <div>
-                    <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-4">Meet Our Team</h3>
+                    <h3 className="text-xl font-bold text-gray-900 tracking-tight">Meet Our Team</h3>
                     <p className="text-sm text-gray-500 mt-1">Book directly with your preferred stylist</p>
                 </div>
                 {/* Desktop scroll arrows */}
@@ -103,10 +103,10 @@ function StaffSection({ staff, salonId, navigate, user, formatLabel }) {
                     return (
                         <div
                             key={member._id}
-                            className="group shrink-0 w-[200px] bg-white border border-gray-100 rounded-xl p-5 flex flex-col items-center text-center shadow-sm hover:shadow-md hover:border-[#D4AF37]/30 transition-all duration-300"
+                            className="group shrink-0 w-[170px] sm:w-[190px] bg-white border border-gray-100 rounded-xl p-3.5 sm:p-4 flex flex-col items-center text-center shadow-sm hover:shadow-md hover:border-[#D4AF37]/30 transition-all duration-300"
                         >
                             {/* Photo / Avatar */}
-                            <div className="relative mb-4">
+                            <div className="relative mb-2.5">
                                 {hasPhoto ? (
                                     <img
                                         src={member.profilePic}
@@ -326,9 +326,9 @@ function TransformationGallerySection({ photos = [], transformationGallery = [] 
     const scrollRight = () => scrollRef.current?.scrollBy({ left: 320, behavior: 'smooth' });
 
     return (
-        <div className="py-8 border-b border-gray-100">
+        <div className="py-4 lg:py-6 border-b border-gray-100">
             {/* Header */}
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center justify-between mb-3 lg:mb-5">
                 <div>
                     <div className="flex items-center gap-2">
                         <Sparkles size={18} className="text-[#D4AF37]" />
@@ -905,7 +905,7 @@ export function Shop() {
     );
 
     return (
-        <div className="shop-detail-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[72px] pb-28 lg:pb-6 md:pt-[80px]">
+        <div className="shop-detail-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 lg:pt-4 pb-24 lg:pb-6">
             <div className="hidden lg:flex items-center justify-between mb-3">
                 <NavLink to="/discover" className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 transition-colors shadow-sm">
                     <ArrowLeft size={16} /> Back to Discover
@@ -1182,7 +1182,7 @@ export function Shop() {
             </div>
 
             {/* Image Gallery - Mobile Carousel */}
-            <div className="md:hidden relative w-full h-[300px] sm:h-[400px] mb-8 rounded-xl overflow-hidden shadow-sm">
+            <div className="md:hidden relative w-full h-[280px] sm:h-[380px] mb-4 rounded-xl overflow-hidden shadow-sm">
                 <img 
                     src={galleryImages[currentImageIndex]} 
                     className="w-full h-full object-cover transition-opacity duration-300" 
@@ -1220,8 +1220,8 @@ export function Shop() {
             <div className="flex flex-col lg:flex-row gap-4">
 
                 {/* LEFT CONTENT */}
-                <div className="lg:w-[68%] xl:w-[70%] space-y-6 lg:space-y-8">
-                    <div className="pb-4 border-b border-gray-100 text-center lg:text-left">
+                <div className="lg:w-[68%] xl:w-[70%] space-y-3 lg:space-y-8">
+                    <div className="pb-3 lg:pb-4 border-b border-gray-100 text-center lg:text-left">
                         <h2 className="text-2xl lg:text-xl font-bold text-gray-900 tracking-tight mb-2 lg:mb-4">
                             <span className="lg:hidden">{salon.name}</span>
                             <span className="hidden lg:inline">Premium Experience in {salon.city}</span>
@@ -1238,7 +1238,7 @@ export function Shop() {
                     </div>
 
                     {/* MOBILE-ONLY RATING SUMMARY (Airbnb style, without Guest favourite) */}
-                    <div className="lg:hidden flex flex-col items-center justify-center py-3 border-b border-gray-100">
+                    <div className="lg:hidden flex flex-col items-center justify-center pt-1 pb-3 border-b border-gray-100">
                         <span className="text-2xl font-extrabold text-gray-900 leading-none">
                             {salon.rating ? Number(salon.rating).toFixed(2) : "New"}
                         </span>
@@ -1257,7 +1257,7 @@ export function Shop() {
                     </div>
 
                     {/* MOBILE-ONLY AVAILABILITY & SEATS (without price header or booking buttons) */}
-                    <div className="lg:hidden pb-4 border-b border-gray-100">
+                    <div className="lg:hidden pt-1 pb-3 border-b border-gray-100">
                         {renderAvailabilityAndSeats()}
                     </div>
 
@@ -1268,9 +1268,9 @@ export function Shop() {
 
                     {/* OUR SERVICES SECTION */}
                     {services.length > 0 && (
-                        <div className="py-6 border-b border-gray-100">
-                            <div className="flex items-center justify-between mb-6">
-                                <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-4">Our Services</h3>
+                        <div className="py-4 lg:py-6 border-b border-gray-100">
+                            <div className="flex items-center justify-between mb-3 lg:mb-5">
+                                <h3 className="text-xl font-bold text-gray-900 tracking-tight">Our Services</h3>
                                 <span className="ui-badge bg-gray-50 px-3 py-1 rounded-full">
                                     {services.length} {services.length === 1 ? 'Service' : 'Services'}
                                 </span>
@@ -1282,7 +1282,7 @@ export function Shop() {
                                     return (
                                         <div 
                                             key={service._id} 
-                                            className={`p-5 bg-white border rounded-xl transition-all group flex justify-between items-center shadow-sm ${
+                                            className={`p-3.5 sm:p-4 bg-white border rounded-xl transition-all group flex justify-between items-center shadow-sm ${
                                                 inCart 
                                                     ? 'border-[#D4AF37] ring-1 ring-[#D4AF37]/30 bg-amber-50/10' 
                                                     : 'border-gray-100 hover:border-[#D4AF37]/40'
@@ -1293,7 +1293,7 @@ export function Shop() {
                                                     <Scissors size={15} className="text-[#D4AF37] shrink-0" />
                                                     <h4 className="text-base font-semibold text-gray-900 truncate">{formatServiceName(service.name)}</h4>
                                                 </div>
-                                                <p className="text-sm font-normal leading-relaxed text-gray-600 line-clamp-2 mb-2">{service.description || "No service description provided."}</p>
+                                                <p className="text-xs sm:text-sm font-normal leading-snug text-gray-600 line-clamp-2 mb-1.5">{service.description || "No service description provided."}</p>
                                                 <div className="flex items-center gap-2 text-xs text-gray-500">
                                                     <span className="inline-flex items-center gap-1 font-medium bg-gray-50 border border-gray-100 px-2 py-0.5 rounded-md text-gray-600">
                                                         <Clock size={11} className="text-[#D4AF37]" />
@@ -1345,7 +1345,7 @@ export function Shop() {
 
                     
 
-                    <div className="grid sm:grid-cols-2 gap-8">
+                    <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
                         <div className="flex gap-5">
                             <div className="p-3 bg-orange-50 rounded-xl text-[#e65c00] h-fit"><ShieldCheck size={28} /></div>
                             <div>
@@ -1363,8 +1363,8 @@ export function Shop() {
                     </div>
 
                     {/* LOCATION & CONTACT SECTION */}
-                    <div className="pt-6 border-t border-gray-100">
-                        <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-4">Location & Contact</h3>
+                    <div className="pt-4 lg:pt-6 border-t border-gray-100">
+                        <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-3">Location & Contact</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl">
                             <div className="flex items-start gap-3.5">
                                 <MapPin size={20} className="text-[#D4AF37] shrink-0 mt-0.5" />
@@ -1650,7 +1650,7 @@ export function Shop() {
             </div>
 
             {/* FULL WIDTH BOTTOM MAP SECTION */}
-            <div id="salon-location-section" className="mt-16 pt-16 border-t border-gray-100">
+            <div id="salon-location-section" className="mt-8 pt-8 lg:mt-14 lg:pt-12 border-t border-gray-100">
                 <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
                     <div>
                         <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-4">Salon Location</h3>

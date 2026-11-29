@@ -176,7 +176,7 @@ export function CreateSalonPage() {
 
     return (
         <div className="font-sans pb-20 w-full">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 md:pt-5 pb-8">
                 <div className="mb-6">
                     <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight mb-4">Register Your Salon</h2>
                     <p className="text-gray-500 max-w-xl leading-relaxed">Tell us about your business to get started.</p>

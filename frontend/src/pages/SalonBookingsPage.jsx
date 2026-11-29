@@ -381,7 +381,7 @@ export function SalonBookingsPage() {
     }
 
     return (
-        <div className="owner-queue-page min-h-screen bg-[#fafafa] py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="owner-queue-page min-h-screen bg-[#fafafa] pt-3 md:pt-5 pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <div className="space-y-6">
 
                 {/* HEADER & QUEUE STATUS BAR */}
@@ -530,7 +530,7 @@ export function SalonBookingsPage() {
                                                                 : "bg-blue-50 text-blue-700 border-blue-200/80"
                                                         }`}>
                                                             <span className={`w-1.5 h-1.5 rounded-full ${isInProgress ? "bg-purple-500 animate-pulse" : isArrived ? "bg-emerald-500 animate-pulse" : "bg-blue-500"}`} />
-                                                            <span>{isInProgress ? "In Service" : isArrived ? "Arrived & Waiting" : "En Route / Waiting"}</span>
+                                                            <span>{isInProgress ? "In Service" : isArrived ? "Arrived & Waiting" : "On the Way / Waiting"}</span>
                                                         </span>
                                                     </div>
 

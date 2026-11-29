@@ -360,32 +360,32 @@ button, input, select, textarea, [role="button"] { min-height: 44px; }
   .mobile-nav-spacer { height: 76px; }
   .customer-page { padding-inline: 1rem; }
   .landing-page section:not(.landing-hero) { scroll-margin-top: 5rem; }
-  .landing-page section:not(.landing-hero) { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+  .landing-page section:not(.landing-hero) { padding-top: 1.5rem; padding-bottom: 1.5rem; }
   .landing-page .grid.grid-cols-2 { gap: .75rem; }
   .landing-page .max-w-7xl { max-width: 100%; }
   .landing-page img { max-width: 100%; }
   .landing-page [class*="overflow-x-auto"] { scrollbar-width: none; }
   .landing-page [class*="overflow-x-auto"]::-webkit-scrollbar { display: none; }
   .shop-detail-page, .booking-flow { padding-bottom: 1rem; }
-  .shop-detail-page { padding-bottom: 10rem; }
+  .shop-detail-page { padding-bottom: 5.5rem; }
   .booking-summary-bar { bottom: calc(5.25rem + env(safe-area-inset-bottom)); left: .75rem; right: .75rem; padding: .75rem; gap: .5rem; border-radius: 1.1rem; }
   .booking-summary-bar > button:first-child { gap: .5rem; }
   .booking-summary-bar > button:first-child > div:first-child { width: 2.25rem; height: 2.25rem; }
   .booking-summary-bar > button:last-child { padding-inline: .875rem; font-size: .75rem; }
-  .booking-flow main { padding-top: 5.5rem; }
+  .booking-flow main { padding-top: 0.75rem; }
   .booking-flow main > div > div:first-child { margin-bottom: 1.25rem; }
   .booking-flow h1 { font-size: 1.45rem !important; line-height: 1.15 !important; }
   .booking-flow main > div > div:nth-child(3) { margin-bottom: 1.25rem; }
   .booking-flow .grid.grid-cols-1.lg\:grid-cols-3 { gap: 1.5rem; }
   .booking-flow .lg\:col-span-2 { gap: 1.5rem; }
   .booking-flow .booking-summary-bar { bottom: 1rem; }
-  .bookings-list-page { padding-top: 5.5rem; }
+  .bookings-list-page { padding-top: 0.75rem; }
   .bookings-list-page .appointment-card { padding: 1rem; gap: .875rem; border-radius: 1.2rem; }
   .bookings-list-page .appointment-photo { height: 10rem; border-radius: 1rem; }
   .favorites-page h1 { font-size: 1.6rem !important; }
   .favorites-page h1 svg { width: 1.5rem; height: 1.5rem; }
   .favorites-page .grid { gap: 1rem; }
-  .profile-page > div { padding-top: 5.5rem; }
+  .profile-page > div { padding-top: 0.75rem; }
   .profile-page > div > div:first-child { border-radius: 1.25rem; }
   .profile-page > div > div:first-child > div:first-child { height: 7rem; }
   .profile-page > div > div:first-child > div:first-child > button { right: 1rem; bottom: .75rem; }
@@ -404,7 +404,7 @@ button, input, select, textarea, [role="button"] { min-height: 44px; }
   .owner-queue-tabs::-webkit-scrollbar { display: none; }
   .owner-queue-tabs button { flex: 0 0 auto; padding: .65rem .8rem; font-size: .7rem; white-space: nowrap; }
   .owner-queue-page [class*="grid-cols-"] { min-width: 0; }
-  .salon-management-page { padding: 5.5rem 1rem 2rem; }
+  .salon-management-page { padding: 0.75rem 1rem 2rem; }
   .salon-management-page > div > div:nth-of-type(1) { padding: 1rem; gap: 1rem; border-radius: 1.25rem; }
   .salon-management-page > div > div:nth-of-type(1) > div:nth-of-type(2) { height: 10rem; border-radius: 1rem; }
   .salon-management-page > div > div:nth-of-type(1) > div:nth-of-type(3) { padding-block: 0; }

@@ -70,7 +70,7 @@ export function ProfilePage() {
 
     return (
         <main className="profile-page flex-1 pb-12">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[72px] md:pt-[80px] pb-8">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 md:pt-5 pb-8">
                 <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100">
                     {/* Header/Cover */}
                     <div className="h-28 sm:h-32 bg-[#1a1a1a] flex items-end px-4 sm:px-6 md:px-12 relative">

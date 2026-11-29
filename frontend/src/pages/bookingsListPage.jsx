@@ -218,7 +218,7 @@ export function MyBookingsPage() {
     }
 
     return (
-        <div className="bookings-list-page min-h-screen bg-[#fafafa] pt-[72px] md:pt-[80px] pb-12">
+        <div className="bookings-list-page min-h-screen bg-[#fafafa] pt-3 md:pt-5 pb-10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="mb-6">
                     <NavLink to="/discover" className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 transition-colors shadow-sm">

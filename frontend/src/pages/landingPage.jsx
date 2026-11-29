@@ -364,7 +364,7 @@ export function LandingPage() {
 
 
             {/* ── POPULAR CITIES ── */}
-            <section className="py-10 px-4 sm:px-6 lg:px-8 bg-white">
+            <section className="py-6 md:py-10 px-4 sm:px-6 lg:px-8 bg-white">
                 <div className="max-w-7xl mx-auto">
                     <div className="my-12">
                         <div className="flex items-center justify-between mb-4">
@@ -413,7 +413,7 @@ export function LandingPage() {
 
             {/* ── CHEAPEST SERVICES SLIDER ── */}
             {(loading || cheapestServices.length > 0) && (
-                <section className="py-10 px-4 sm:px-6 lg:px-8">
+                <section className="py-6 md:py-10 px-4 sm:px-6 lg:px-8">
                     <div className="max-w-7xl mx-auto">
                         <div className="bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
                             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-4 gap-2">
@@ -468,7 +468,7 @@ export function LandingPage() {
             )}
 
             {/* ── WHY CHOOSE US ── */}
-            <section className="py-12 md:py-16 bg-white px-4 sm:px-6 lg:px-8 border-t border-gray-50">
+            <section className="py-8 md:py-12 bg-white px-4 sm:px-6 lg:px-8 border-t border-gray-50">
                 <div className="max-w-7xl mx-auto">
                     <div className="text-center mb-8">
                         <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">Why Choose SalonNow?</h2>
@@ -489,7 +489,7 @@ export function LandingPage() {
             </section>
 
             {/* ── HOW IT WORKS ── */}
-            <section className="py-12 md:py-16 bg-white px-4 sm:px-6 lg:px-8 border-t border-gray-50">
+            <section className="py-8 md:py-12 bg-white px-4 sm:px-6 lg:px-8 border-t border-gray-50">
                 <div className="max-w-7xl mx-auto">
                     <div className="text-center mb-8">
                         <h2 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight mb-6">How It Works</h2>
@@ -512,7 +512,7 @@ export function LandingPage() {
             </section>
 
             {/* ── INFORMATIONAL FEATURE SECTION ── */}
-            <section className="py-12 md:py-16 bg-white px-4 sm:px-6 lg:px-8 border-t border-gray-100">
+            <section className="py-8 md:py-12 bg-white px-4 sm:px-6 lg:px-8 border-t border-gray-100">
                 <div className="max-w-7xl mx-auto">
                     <div className="text-center max-w-2xl mx-auto mb-8">
                         <span className="text-[#D4AF37] font-semibold text-xs bg-amber-50 px-3 py-1 rounded-full">Discover SalonNow</span>
@@ -584,7 +584,7 @@ export function LandingPage() {
             </section>
 
             {/* ── CTA ── */}
-            <section className="py-12 md:py-16 bg-[#1f1e1d] px-4 sm:px-6 lg:px-8 text-center">
+            <section className="py-8 md:py-12 bg-[#1f1e1d] px-4 sm:px-6 lg:px-8 text-center">
                 <div className="max-w-3xl mx-auto flex flex-col items-center">
                     <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-4">Ready to Get Started?</h2>
                     <p className="text-gray-300 text-base md:text-lg mb-6 font-normal max-w-xl leading-relaxed">Join thousands of satisfied customers who book their beauty appointments with us.</p>
