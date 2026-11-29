@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+﻿import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, NavLink, useNavigate } from "react-router-dom";
 import { Star, MapPin, Users, Clock, ShieldCheck, Sparkles, ArrowLeft, MessageSquare, Send, Trash2, Heart, Phone, Scissors, Award, ChevronLeft, ChevronRight, X, Images, Settings, Share2, Check, Plus, ShoppingBag, ChevronUp, ChevronDown } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
@@ -1182,7 +1182,7 @@ export function Shop() {
             </div>
 
             {/* Image Gallery - Mobile Carousel */}
-            <div className="md:hidden relative w-full h-[280px] sm:h-[380px] mb-4 rounded-xl overflow-hidden shadow-sm">
+            <div className="md:hidden relative w-full h-[280px] sm:h-[380px] mt-2 mb-4 rounded-xl overflow-hidden shadow-sm">
                 <img 
                     src={galleryImages[currentImageIndex]} 
                     className="w-full h-full object-cover transition-opacity duration-300" 

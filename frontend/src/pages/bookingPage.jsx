@@ -6,7 +6,9 @@ import axiosInstance from "../api/axiosConfig";
 import { useAuth } from "../context/AuthContext";
 import { useBookingCart } from "../context/BookingCartContext";
 import { useSocket } from "../context/SocketContext";
+import salonPlaceholder from "../assets/salon1.jpg";
 import {
+    ArrowLeft,
     Clock,
     User,
     Check,
@@ -673,9 +675,41 @@ export function BookingPage() {
 
     const canJoinQueue = isSalonOpen && isAccepting && !isPaused && !isQueueFull;
 
+    const salonThumb = salon?.images?.[0]?.url || salon?.images?.[0] || salon?.image || salonPlaceholder;
+    const minServicePrice = services.length > 0 ? Math.min(...services.map((s) => Number(s.price) || 0)) : null;
+
     return (
         <div className="booking-flow flex flex-col bg-[#fafafa] font-sans min-h-screen">
-            <main className="flex-1 pt-3 md:pt-5 pb-12">
+            {/* Dedicated Salon Header Bar */}
+            <header className="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-3">
+                    <button
+                        type="button"
+                        onClick={() => navigate(`/shop/${id}`)}
+                        aria-label="Back to salon"
+                        className="p-1.5 -ml-1.5 rounded-lg hover:bg-gray-100 text-gray-800 transition-colors shrink-0"
+                    >
+                        <ArrowLeft size={20} />
+                    </button>
+                    <img
+                        src={salonThumb}
+                        alt={salon?.name || "Salon"}
+                        className="w-10 h-10 rounded-lg object-cover border border-stone-200 shrink-0"
+                    />
+                    <div className="min-w-0 flex-1">
+                        <p className="text-sm sm:text-base font-bold text-gray-900 truncate leading-tight">
+                            {salon?.name || "Salon"}
+                        </p>
+                        <p className="text-xs text-gray-500 truncate mt-0.5 flex items-center gap-0.5">
+                            {minServicePrice !== null ? `₹${minServicePrice} onwards | ` : ""}
+                            <MapPin size={10} className="shrink-0 text-gray-400" />
+                            {salon?.address || salon?.city || "Location"}
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <main className="flex-1 pt-[57px] md:pt-[61px] pb-24 lg:pb-12">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
                     {/* Header */}
@@ -940,6 +974,41 @@ export function BookingPage() {
 
                 </div>
             </main>
+
+            {/* Fixed Mobile Bottom Booking Bar */}
+            <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-stone-200/80 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-4 py-3 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                    <p className="text-xs font-medium text-gray-500 truncate">
+                        {selectedServices.length > 0
+                            ? `${selectedServices.length} ${selectedServices.length === 1 ? "service" : "services"} · ${combinedDurationMin}m`
+                            : "Select a service"}
+                    </p>
+                    <p className="text-lg font-extrabold text-gray-900 leading-tight">
+                        ₹{subtotal}
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    onClick={handleRequestService}
+                    disabled={!canJoinQueue || submitting || selectedServices.length === 0}
+                    className={`px-6 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 shrink-0 ${
+                        canJoinQueue && selectedServices.length > 0 && !submitting
+                            ? "bg-[#1a1a1a] hover:bg-black text-white shadow-md active:scale-[0.98]"
+                            : "bg-gray-200 text-gray-400 cursor-not-allowed"
+                    }`}
+                >
+                    {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                    <span>
+                        {!isSalonOpen
+                            ? "Salon Closed"
+                            : isPaused
+                            ? "Line Paused"
+                            : isQueueFull
+                            ? "Line Full"
+                            : "Proceed to book"}
+                    </span>
+                </button>
+            </div>
         </div>
     );
 }

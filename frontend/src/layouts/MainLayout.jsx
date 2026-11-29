@@ -9,12 +9,13 @@ const MainLayout = () => {
     const location = useLocation();
     const { user } = useAuth();
     const isLandingPage = location.pathname === '/';
+    const isBookingPage = location.pathname.startsWith('/booking/');
 
     return (
         <div className="min-h-screen flex flex-col bg-[#fafafa] font-sans selection:bg-[#D4AF37]/30 selection:text-black overflow-x-hidden">
-            <NavBar />
+            {!isBookingPage && <NavBar />}
             
-            <main className={`flex-1 w-full relative ${isLandingPage ? '' : 'pt-[60px] md:pt-[68px]'} ${user?.role === 'customer' && !location.pathname.startsWith('/booking/') && !location.pathname.startsWith('/shop/') ? 'pb-16 md:pb-0' : ''}`}>
+            <main className={`flex-1 w-full relative ${isLandingPage || isBookingPage ? '' : 'pt-[60px] md:pt-[68px]'} ${user?.role === 'customer' && !isBookingPage && !location.pathname.startsWith('/shop/') ? 'pb-16 md:pb-0' : ''}`}>
                 <motion.div
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
