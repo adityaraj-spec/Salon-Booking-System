@@ -22,7 +22,7 @@ export function SeatDisplay({
             {loading && (
                 <div className="absolute inset-0 z-10 rounded-full bg-white/70" aria-hidden="true" />
             )}
-            <div className="flex flex-wrap gap-1.5">
+            <div className="grid grid-cols-3 gap-1.5">
                 {Array.from({ length: seatCount }, (_, index) => {
                     const seatNumber = index + 1;
                     const isFree = index < freeSeats;
@@ -38,7 +38,7 @@ export function SeatDisplay({
                                 setSelectedSeat(seatNumber);
                                 onSeatSelect?.(seatNumber);
                             }}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ease-out select-none ${
+                            className={`flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg text-xs font-semibold transition-all duration-200 ease-out select-none min-w-0 ${
                                 isSelected
                                     ? "border border-[#D4AF37] bg-[#1a1a1a] text-white shadow-soft-sm scale-[1.02] ring-2 ring-[#D4AF37]/25"
                                     : isFree
@@ -46,8 +46,8 @@ export function SeatDisplay({
                                         : "cursor-not-allowed border border-rose-200/50 bg-rose-50/40 text-rose-400 opacity-60"
                             }`}
                         >
-                            <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? "bg-[#D4AF37]" : isFree ? "bg-emerald-500 animate-pulse" : "bg-rose-400"}`} />
-                            <span>Seat {seatNumber}</span>
+                            <span className={`size-1.5 rounded-full shrink-0 ${isSelected ? "bg-[#D4AF37]" : isFree ? "bg-emerald-500 animate-pulse" : "bg-rose-400"}`} />
+                            <span className="truncate">Seat {seatNumber}</span>
                         </button>
                     );
                 })}

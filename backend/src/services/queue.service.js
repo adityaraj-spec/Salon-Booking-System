@@ -299,7 +299,7 @@ export const recalculateQueuePositionsAndETAs = async (salonId) => {
  * Returns complete queue snapshot and statistics for a salon.
  */
 export const getSalonQueue = async (salonId) => {
-  const salon = await Salon.findById(salonId).select("name queueSettings isOpen operatingHours timezone totalSeats bufferMin").lean();
+  const salon = await Salon.findById(salonId).select("name queueSettings isOpen operatingHours timezone totalSeats maxConcurrentStaff bufferMin").lean();
   if (!salon) {
     throw new ApiError(404, "Salon not found");
   }

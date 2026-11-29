@@ -7,6 +7,7 @@ import { useBookingCart } from "../context/BookingCartContext";
 import axiosInstance from "../api/axiosConfig";
 import { SalonMap } from "../components/SalonMap";
 import { SeatDisplay } from "../components/SeatDisplay.jsx";
+import DateInput from "../components/DateInput";
 import { ShopDetailSkeleton } from "../components/skeletons/index.jsx";
 import salonPlaceholder from "../assets/salon1.jpg";
 import useDocumentTitle from "../hooks/useDocumentTitle";
@@ -543,12 +544,28 @@ export function Shop() {
                 .map((slot) => Number(slot?.seatsLeft ?? slot?.availableSeats))
                 .filter((seats) => Number.isFinite(seats));
 
+            const isToday = availabilityDate === getTodayDate();
+            let seatsLeft;
+            if (isToday) {
+                if (typeof availability.availableSeats === 'number') {
+                    seatsLeft = availability.availableSeats;
+                } else if (typeof salon?.availableSeats === 'number') {
+                    seatsLeft = salon.availableSeats;
+                } else if (seatsBySlot.length > 0) {
+                    seatsLeft = Math.min(...seatsBySlot);
+                } else {
+                    seatsLeft = 0;
+                }
+            } else {
+                seatsLeft = seatsBySlot.length > 0 ? Math.min(...seatsBySlot) : 0;
+            }
+
             setLiveAvailability({
                 loading: false,
                 error: false,
                 hasSlots: slots.length > 0,
-                seatsLeft: seatsBySlot.length > 0 ? Math.max(...seatsBySlot) : 0,
-                maxCapacity: Number(availability.maxCapacity ?? availability.totalSeats) || null,
+                seatsLeft,
+                maxCapacity: Number(availability.maxCapacity ?? availability.totalSeats ?? salon?.totalSeats) || null,
                 reason: availability.reason || "",
             });
         } catch (err) {
@@ -569,7 +586,17 @@ export function Shop() {
             try {
                 const response = await axiosInstance.get(`/salons/${id}`);
                 if (response.data.success) {
-                    setSalon(response.data.data);
+                    const salonData = response.data.data;
+                    setSalon(salonData);
+                    if (typeof salonData.availableSeats === 'number') {
+                        setLiveAvailability((prev) => ({
+                            ...prev,
+                            loading: false,
+                            seatsLeft: salonData.availableSeats,
+                            maxCapacity: Number(salonData.totalSeats) || prev.maxCapacity,
+                            hasSlots: true,
+                        }));
+                    }
                 }
             } catch (err) {
                 setError("Failed to load salon details. Please try again later.");
@@ -645,7 +672,15 @@ export function Shop() {
         socket.on("bookingUpdate", handleAvailabilityUpdate);
         const handleSeatStatus = (status) => {
             if (String(status?.salonId) !== String(id)) return;
-            setLiveAvailability((current) => ({ ...current, loading: false, error: false, seatsLeft: Number(status.availableSeats) || 0, maxCapacity: Number(status.totalSeats) || 0 }));
+            const updatedSeats = Number(status.availableSeats);
+            setLiveAvailability((current) => ({
+                ...current,
+                loading: false,
+                error: false,
+                seatsLeft: Number.isFinite(updatedSeats) ? updatedSeats : current.seatsLeft,
+                maxCapacity: Number(status.totalSeats) || current.maxCapacity,
+            }));
+            setSalon((prev) => prev ? { ...prev, availableSeats: updatedSeats } : prev);
         };
         socket.on("seatStatusUpdated", handleSeatStatus);
         return () => {
@@ -813,8 +848,8 @@ export function Shop() {
     }
 
     return (
-        <div className="shop-detail-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-6 md:pt-24">
-            <div className="flex items-center justify-between mb-6">
+        <div className="shop-detail-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[72px] pb-6 md:pt-[80px]">
+            <div className="flex items-center justify-between mb-3">
                 <NavLink to="/discover" className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 transition-colors shadow-sm">
                     <ArrowLeft size={16} /> Back to Discover
                 </NavLink>
@@ -851,16 +886,16 @@ export function Shop() {
 
 
             {/* Title & Brand Section */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-4">
                 <div>
-                    <div className="flex items-center gap-2 mb-2">
-                        <span className="ui-badge bg-orange-50 px-2.5 py-1 rounded-full flex items-center gap-1">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight leading-tight">
+                            {salon.name}
+                        </h1>
+                        <span className="ui-badge bg-orange-50 px-2.5 py-1 rounded-full inline-flex items-center gap-1 shrink-0">
                             <Sparkles size={12} /> {salon.rating > 4.5 ? "Top Rated Salon" : "Verified Salon"}
                         </span>
                     </div>
-                    <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight leading-tight">
-                        {salon.name}
-                    </h1>
                     <div className="flex flex-wrap items-center gap-4 mt-3 text-sm text-gray-500">
                         <div className="flex items-center gap-1">
                             <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
@@ -1128,7 +1163,7 @@ export function Shop() {
             <div className="flex flex-col lg:flex-row gap-4">
 
                 {/* LEFT CONTENT */}
-                <div className="lg:w-[72%] xl:w-[75%] space-y-8 order-last lg:order-first">
+                <div className="lg:w-[68%] xl:w-[70%] space-y-8 order-last lg:order-first">
                     <div className="pb-4 border-b border-gray-100">
                         <h2 className="text-xl font-bold text-gray-900 tracking-tight mb-4">
                             Premium Experience in {salon.city}
@@ -1481,7 +1516,7 @@ export function Shop() {
                 </div>
 
                 {/* RIGHT BOOKING CARD */}
-                <div className="lg:w-[28%] xl:w-[25%] relative order-first lg:order-last">
+                <div className="lg:w-[32%] xl:w-[30%] relative order-first lg:order-last">
                     <div className="border border-stone-200/50 rounded-xl shadow-soft-lg p-6 md:p-8 lg:sticky lg:top-32 bg-white">
                         <div className="flex justify-between items-end mb-6">
                             <div>
@@ -1499,40 +1534,41 @@ export function Shop() {
                         </div>
 
                         <div className="space-y-3 mb-6">
-                            <div className="p-3.5 bg-gray-50/70 border border-gray-100 rounded-xl flex items-center justify-between text-xs">
-                                <div className="flex items-center gap-2.5 text-gray-600 font-medium"><Clock size={16} className="text-[#D4AF37]" /> Opening Hours</div>
-                                <span className="font-semibold text-[#1a1a1a]">
-                                    {salon.openingHours && salon.closingHours
-                                        ? `${salon.openingHours} - ${salon.closingHours}`
-                                        : "Hours not provided"}
-                                </span>
-                            </div>
-                            <div className="p-3.5 bg-gray-50/70 border border-gray-100 rounded-xl flex items-center justify-between text-xs">
-                                <div className="flex items-center gap-2.5 text-gray-600 font-medium">
-                                    <Sparkles size={16} className={liveAvailability.seatsLeft > 0 ? "text-emerald-500" : "text-rose-500"} />
-                                    <div className="flex flex-col gap-1">
-                                        <span>Available Seats Today</span>
-                                        <label htmlFor="availability-date" className="text-[10px] text-gray-400 font-normal">
-                                            For {" "}
-                                            <input
-                                                id="availability-date"
-                                                type="date"
-                                                value={availabilityDate}
-                                                min={getTodayDate()}
-                                                onChange={(event) => setAvailabilityDate(event.target.value)}
-                                                className="bg-transparent text-[10px] text-gray-600 outline-none"
-                                            />
-                                        </label>
+                            <div className="p-3.5 bg-gray-50/70 border border-gray-100 rounded-xl text-xs">
+                                <div className="flex items-center justify-between gap-3">
+                                    <div className="flex items-center gap-2 text-gray-600 font-medium shrink-0">
+                                        <Clock size={15} className="text-[#D4AF37] shrink-0" />
+                                        <span>Opening Hours</span>
                                     </div>
+                                    <span className="font-semibold text-gray-900 text-right whitespace-nowrap text-xs">
+                                        {salon.openingHours && salon.closingHours
+                                            ? `${salon.openingHours} – ${salon.closingHours}`
+                                            : "Hours not provided"}
+                                    </span>
                                 </div>
-                                <span className={`font-semibold text-right ${liveAvailability.seatsLeft > 0 ? "text-emerald-700" : "text-rose-600"}`}>
+                            </div>
+                            <div className="p-3.5 bg-gray-50/70 border border-gray-100 rounded-xl flex items-center justify-between gap-2 text-xs">
+                                <div className="flex items-center gap-2 text-gray-600 font-medium min-w-0">
+                                    <Sparkles size={15} className={`shrink-0 ${liveAvailability.seatsLeft > 0 ? "text-emerald-500" : "text-rose-500"}`} />
+                                    <span className="truncate">Available Seats</span>
+                                    <DateInput
+                                        id="availability-date"
+                                        ariaLabel="Select availability date"
+                                        value={availabilityDate}
+                                        min={getTodayDate()}
+                                        onChange={(event) => setAvailabilityDate(event.target.value)}
+                                        iconSize={11}
+                                        className="text-[11px] text-gray-500 font-normal bg-white border border-gray-200/80 rounded-md px-1.5 py-0.5 hover:border-gray-300 shrink-0"
+                                    />
+                                </div>
+                                <span className={`font-semibold text-right whitespace-nowrap ${liveAvailability.seatsLeft > 0 ? "text-emerald-700" : "text-rose-600"}`}>
                                     {liveAvailability.loading
                                         ? "Checking..."
                                         : liveAvailability.error
                                             ? "Unavailable"
                                             : !liveAvailability.hasSlots
                                                 ? (liveAvailability.reason || "No slots")
-                                                    : `${liveAvailability.seatsLeft}/${liveAvailability.maxCapacity || "?"}`}
+                                                : `${liveAvailability.seatsLeft}/${liveAvailability.maxCapacity || salon?.totalSeats || "?"}`}
                                 </span>
                             </div>
                         </div>

@@ -410,11 +410,10 @@ export function SalonBookingsPage() {
                         <div className="flex items-center gap-3 bg-stone-50/80 border border-stone-200/50 px-4 py-2.5 rounded-xl shadow-soft-xs">
                             <Users size={18} className="text-[#D4AF37]" />
                             <div className="text-left">
-                                <p className="text-[11px] font-semibold text-gray-500 leading-none">People in Line / Max Spots</p>
-                                <p className="text-sm font-bold text-gray-900 mt-0.5">
-                                    {queueSummary?.totalActive ?? activeQueueList.length} / {queueSummary?.totalSeats || seatAvailability?.totalSeats || queueSummary?.maxCapacity || 0}
+                                <p className="text-[11px] font-semibold text-gray-500 leading-none">Seats Available</p>
+                                <p className="text-sm font-bold text-emerald-700 mt-0.5">
+                                    {(seatAvailability?.availableSeats ?? Math.max(0, (queueSummary?.totalSeats || 0) - (queueSummary?.totalActive || 0)))} / {seatAvailability?.totalSeats || queueSummary?.totalSeats || queueSummary?.maxCapacity || 6} free
                                 </p>
-                                {(seatAvailability || queueSummary?.totalSeats) && <p className="mt-1 text-xs font-semibold text-emerald-700">{(seatAvailability?.availableSeats ?? Math.max(0, (queueSummary?.totalSeats || 0) - (queueSummary?.totalActive || 0)))}/{seatAvailability?.totalSeats || queueSummary?.totalSeats} seats free</p>}
                             </div>
                         </div>
 

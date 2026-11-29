@@ -721,7 +721,7 @@ export function BookingPage() {
                             <div>
                                 <p className="text-xs font-semibold text-gray-400">Max Spots</p>
                                 <p className="text-lg font-bold text-gray-900">
-                                    {queueSummary?.waitingCount || 0} / {queueSummary?.maxCapacity || 10}
+                                    {queueSummary?.waitingCount || 0} / {queueSummary?.totalSeats || salon?.totalSeats || salon?.maxConcurrentStaff || queueSummary?.maxCapacity || 6}
                                 </p>
                             </div>
                         </div>

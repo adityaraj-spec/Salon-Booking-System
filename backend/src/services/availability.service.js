@@ -127,7 +127,7 @@ export const countOverlappingOccupancy = async ({
   const bookingFilter = {
     salon: salonId,
     $or: [
-      { status: { $in: ["pending", "confirmed"] } },
+      { status: { $in: ["pending", "confirmed", "in_progress", "waiting", "arrived", "ready_to_start", "accepted"] } },
       {
         status: "pending_payment",
         $or: [{ holdExpiresAt: { $exists: false } }, { holdExpiresAt: { $gt: now } }],
@@ -501,11 +501,19 @@ export const getAvailableSlots = async ({
     });
   }
 
+  const activeBookingsCount = await Booking.countDocuments({
+    salon: salonId,
+    status: { $in: ["confirmed", "in_progress", "waiting", "arrived", "ready_to_start", "accepted"] },
+  });
+  const currentAvailableSeats = Math.max(0, maxCapacity - activeBookingsCount);
+
   const result = {
     date,
     slots,
     maxCapacity,
     totalSeats: maxCapacity,
+    availableSeats: currentAvailableSeats,
+    activeBookingsCount,
     durationMinutes,
     reason: staffAvailability?.available === false ? staffAvailability.reason : undefined,
   };

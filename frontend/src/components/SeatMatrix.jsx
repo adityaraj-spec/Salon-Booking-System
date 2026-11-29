@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { CalendarDays } from "lucide-react";
 import { SeatMatrixSkeleton } from "./skeletons/index.jsx";
+import DateInput from "./DateInput";
 import axiosInstance from "../api/axiosConfig";
 
 const getTodayDate = () => {
@@ -75,13 +76,13 @@ export function SeatMatrix({ salonId, date, onDateChange, durationMinutes = 30, 
                     </div>
                     <p className="text-xs text-gray-500 mt-1">Select an available slot to continue booking.</p>
                 </div>
-                <input
-                    aria-label="Choose a booking date"
-                    type="date"
+                <DateInput
+                    ariaLabel="Choose a booking date"
                     min={today}
                     value={selectedDate}
                     onChange={(event) => changeDate(event.target.value)}
-                    className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-700 outline-none focus:border-[#D4AF37]"
+                    iconSize={14}
+                    className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-700 hover:border-[#D4AF37] transition-colors"
                 />
             </div>
             <div className="flex gap-2 mb-5">
