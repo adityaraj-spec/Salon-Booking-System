@@ -27,7 +27,7 @@ const getStatusMeta = (status) => {
             return {
                 label: "In service",
                 badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
-                dotClass: "bg-[#D4AF37] animate-pulse",
+                dotClass: "bg-[#D9AD2B] animate-pulse",
             };
         case "completed":
             return {
@@ -120,9 +120,9 @@ export function QueueEntryCard({
                             e.stopPropagation();
                             onAddService(booking);
                         }}
-                        className="h-10 min-h-[40px] px-3 sm:px-4 rounded-xl bg-white border border-[#D4AF37] hover:bg-[#FDFAF0] text-[#947623] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap cursor-pointer active:scale-[0.99]"
+                        className="h-10 min-h-[40px] px-3 sm:px-4 rounded-xl bg-white border border-[#D9AD2B] hover:bg-[#FDFAF0] text-[#947623] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap cursor-pointer active:scale-[0.99]"
                     >
-                        <Plus size={15} className="text-[#D4AF37] shrink-0" />
+                        <Plus size={15} className="text-[#D9AD2B] shrink-0" />
                         <span>Add Service</span>
                     </button>
                 ) : (
@@ -155,7 +155,7 @@ export function QueueEntryCard({
                             placeholder="Enter PIN"
                             value={pinValue}
                             onChange={(e) => onPinChange?.(booking._id, e.target.value.replace(/\D/g, ""))}
-                            className="w-full h-10 min-h-[40px] pl-9 pr-3 text-center min-[380px]:text-left font-mono font-bold text-sm tracking-widest text-[#0F172A] border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/30 transition-all placeholder:font-sans placeholder:font-normal placeholder:tracking-normal placeholder:text-gray-400"
+                            className="w-full h-10 min-h-[40px] pl-9 pr-3 text-center min-[380px]:text-left font-mono font-bold text-sm tracking-widest text-[#0F172A] border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#D9AD2B] focus:ring-1 focus:ring-[#D9AD2B]/30 transition-all placeholder:font-sans placeholder:font-normal placeholder:tracking-normal placeholder:text-gray-400"
                         />
                     </div>
 
@@ -163,7 +163,7 @@ export function QueueEntryCard({
                     <button
                         type="submit"
                         disabled={isStarting}
-                        className="h-10 min-h-[40px] px-5 sm:px-6 rounded-xl bg-[#D4AF37] hover:bg-[#B8962E] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 shrink-0 shadow-sm cursor-pointer active:scale-[0.99] disabled:opacity-60"
+                        className="h-10 min-h-[40px] px-5 sm:px-6 rounded-xl bg-[#D9AD2B] hover:bg-[#B99422] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 shrink-0 shadow-sm cursor-pointer active:scale-[0.99] disabled:opacity-60"
                     >
                         {isStarting ? (
                             <Loader2 size={15} className="animate-spin" />
@@ -178,7 +178,7 @@ export function QueueEntryCard({
             {isInProgress && (
                 <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2 text-xs text-amber-800 font-medium bg-amber-50 px-3 py-2 rounded-xl border border-amber-200">
-                        <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse shrink-0" />
+                        <span className="w-2 h-2 rounded-full bg-[#D9AD2B] animate-pulse shrink-0" />
                         <span>In service</span>
                     </div>
                     <button

@@ -82,11 +82,11 @@ export function UpcomingAppointmentBanner() {
     return (
         <aside
             aria-label="Upcoming appointment reminder"
-            className="w-full bg-gradient-to-r from-[#1a1a1a] via-[#2a2415] to-[#1a1a1a] text-white border-b border-[#D4AF37]/30 shadow-md relative z-30 transition-all duration-300"
+            className="w-full bg-gradient-to-r from-[#111B32] via-[#2a2415] to-[#111B32] text-white border-b border-[#D9AD2B]/30 shadow-md relative z-30 transition-all duration-300"
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
                 <div className="flex items-center gap-3 min-w-0">
-                    <span className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-[#D4AF37]/20 text-[#D4AF37] ring-1 ring-[#D4AF37]/40 animate-pulse">
+                    <span className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-[#D9AD2B]/20 text-[#D9AD2B] ring-1 ring-[#D9AD2B]/40 animate-pulse">
                         <Clock size={16} />
                     </span>
                     <div className="truncate">
@@ -99,11 +99,11 @@ export function UpcomingAppointmentBanner() {
                                 {upcomingBooking.salon?.name || ""}
                             </strong>{" "}
                             is scheduled for{" "}
-                            <span className="text-[#D4AF37] font-bold">
+                            <span className="text-[#D9AD2B] font-bold">
                                 {formattedDate}
                             </span>{" "}
                             at{" "}
-                            <span className="text-[#D4AF37] font-bold">
+                            <span className="text-[#D9AD2B] font-bold">
                                 {formattedTime}
                             </span>
                         </span>
@@ -113,7 +113,7 @@ export function UpcomingAppointmentBanner() {
                 <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-auto">
                     <Link
                         to="/bookings"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D4AF37] text-black font-bold text-xs hover:bg-[#b8962e] transition-colors shadow-sm"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D9AD2B] text-black font-bold text-xs hover:bg-[#B99422] transition-colors shadow-sm"
                     >
                         <span>View Details</span>
                         <ChevronRight size={14} />

@@ -71,8 +71,8 @@ export function SeatMatrix({ salonId, date, onDateChange, durationMinutes = 30, 
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
                     <div className="flex items-center gap-2">
-                        <CalendarDays size={18} className="text-[#D4AF37]" />
-                        <h3 className="text-lg font-sans font-semibold text-[#1a1a1a]">Available Chairs &amp; Times</h3>
+                        <CalendarDays size={18} className="text-[#D9AD2B]" />
+                        <h3 className="text-lg font-sans font-semibold text-[#111B32]">Available Chairs &amp; Times</h3>
                     </div>
                     <p className="text-xs text-gray-500 mt-1">Select an available slot to continue booking.</p>
                 </div>
@@ -82,7 +82,7 @@ export function SeatMatrix({ salonId, date, onDateChange, durationMinutes = 30, 
                     value={selectedDate}
                     onChange={(event) => changeDate(event.target.value)}
                     iconSize={14}
-                    className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-700 hover:border-[#D4AF37] transition-colors"
+                    className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-700 hover:border-[#D9AD2B] transition-colors"
                 />
             </div>
             <div className="flex gap-2 mb-5">
@@ -91,7 +91,7 @@ export function SeatMatrix({ salonId, date, onDateChange, durationMinutes = 30, 
                         key={option.value}
                         type="button"
                         onClick={() => changeDate(option.value)}
-                        className={`rounded-lg px-4 py-2 text-xs font-bold transition-colors ${selectedDate === option.value ? "bg-[#1a1a1a] text-white" : "bg-gray-50 text-gray-600 hover:bg-amber-50"}`}
+                        className={`rounded-lg px-4 py-2 text-xs font-bold transition-colors ${selectedDate === option.value ? "bg-[#111B32] text-white" : "bg-gray-50 text-gray-600 hover:bg-amber-50"}`}
                     >
                         {option.label}
                     </button>
@@ -111,7 +111,7 @@ export function SeatMatrix({ salonId, date, onDateChange, durationMinutes = 30, 
                             type="button"
                             disabled={!available}
                             onClick={() => onSlotSelect?.(slot, selectedDate)}
-                            className={`rounded-[12px] border px-3.5 py-3 text-left transition-colors duration-150 ${available ? "border-[#E5E7EB] bg-white hover:border-[#D4AF37]" : "cursor-not-allowed border-[#F3F4F6] bg-gray-50/50 text-gray-300 opacity-60"}`}
+                            className={`rounded-[12px] border px-3.5 py-3 text-left transition-colors duration-150 ${available ? "border-[#E5E7EB] bg-white hover:border-[#D9AD2B]" : "cursor-not-allowed border-[#F3F4F6] bg-gray-50/50 text-gray-300 opacity-60"}`}
                         >
                             <span className="block text-sm font-bold">{label}</span>
                             <span className={`text-[11px] font-semibold ${available ? "text-emerald-600" : "text-gray-400"}`}>

@@ -83,10 +83,10 @@ export function ResetPasswordPage() {
                         <img
                             src="/logo.jpg"
                             alt="SalonNow"
-                            className="w-10 h-10 rounded-full object-cover shadow-sm border border-[#D4AF37]/30 group-hover:scale-105 transition-transform"
+                            className="w-10 h-10 rounded-full object-cover shadow-sm border border-[#D9AD2B]/30 group-hover:scale-105 transition-transform"
                         />
                         <span className="text-2xl font-bold tracking-tight text-gray-900">
-                            Salon<span className="text-[#D4AF37]">Now</span>
+                            Salon<span className="text-[#D9AD2B]">Now</span>
                         </span>
                     </Link>
                 </div>
@@ -168,7 +168,7 @@ export function ResetPasswordPage() {
                                             className={`w-full bg-white border rounded-xl px-3.5 py-3 text-sm pr-10 focus:outline-none transition-all ${
                                                 fieldErrors.newPassword
                                                     ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
-                                                    : "border-gray-200 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20"
+                                                    : "border-gray-200 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20"
                                             }`}
                                         />
                                         <button
@@ -201,7 +201,7 @@ export function ResetPasswordPage() {
                                             className={`w-full bg-white border rounded-xl px-3.5 py-3 text-sm pr-10 focus:outline-none transition-all ${
                                                 fieldErrors.confirmPassword
                                                     ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
-                                                    : "border-gray-200 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20"
+                                                    : "border-gray-200 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20"
                                             }`}
                                         />
                                         <button
@@ -225,7 +225,7 @@ export function ResetPasswordPage() {
                                 >
                                     {loading ? (
                                         <>
-                                            <Loader2 size={16} className="animate-spin text-[#D4AF37]" />
+                                            <Loader2 size={16} className="animate-spin text-[#D9AD2B]" />
                                             <span>Updating Password...</span>
                                         </>
                                     ) : (

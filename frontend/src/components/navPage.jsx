@@ -195,26 +195,26 @@ export function NavBar() {
                 <UpcomingAppointmentBanner />
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-4 flex items-center justify-between">
                     <NavLink to="/" aria-label="SalonNow home" className="flex items-center gap-2.5 group cursor-pointer">
-                        <img src={salonLogo} alt="SalonNow" className="w-9 h-9 rounded-full object-cover shadow-sm border border-[#D4AF37]/30 group-hover:scale-105 transition-transform" />
-                        <span className={`text-xl md:text-2xl font-sans font-bold tracking-tight transition-colors duration-300 ${isTransparent ? (isDark ? 'text-white' : 'text-gray-900') : 'text-[#1a1a1a]'}`}>
-                            Salon<span className="text-[#D4AF37]">Now</span>
+                        <img src={salonLogo} alt="SalonNow" className="w-9 h-9 rounded-full object-cover shadow-sm border border-[#D9AD2B]/30 group-hover:scale-105 transition-transform" />
+                        <span className={`text-xl md:text-2xl font-sans font-bold tracking-tight transition-colors duration-300 ${isTransparent ? (isDark ? 'text-white' : 'text-gray-900') : 'text-[#111B32]'}`}>
+                            Salon<span className="text-[#D9AD2B]">Now</span>
                         </span>
                     </NavLink>
 
                     {/* Desktop Navigation */}
                     <div className="hidden md:flex items-center gap-6">
-                        <NavLink to="/home" aria-current={location.pathname === '/home' ? 'page' : undefined} className={`${isTransparent ? (isDark ? 'text-white' : 'text-gray-900') : 'text-[#1a1a1a]'} font-semibold text-sm hover:text-[#8a6500] transition-colors duration-1000`}>
+                        <NavLink to="/home" aria-current={location.pathname === '/home' ? 'page' : undefined} className={`${isTransparent ? (isDark ? 'text-white' : 'text-gray-900') : 'text-[#111B32]'} font-semibold text-sm hover:text-[#8a6500] transition-colors duration-1000`}>
                             Discover
                         </NavLink>
 
                         {(user?.role === "salonOwner" || user?.role === "super_admin") && (
                             <div className="flex items-center gap-6">
                                 {!hasSalon && (
-                                    <NavLink to="/create-salon" className={`${isTransparent ? 'bg-white/15 hover:bg-white/25 text-white border border-white/30' : 'bg-[#1a1a1a] hover:bg-black text-white'} px-5 py-2 rounded-xl font-bold text-xs transition-all flex items-center gap-2 backdrop-blur-sm`}>
+                                    <NavLink to="/create-salon" className={`${isTransparent ? 'bg-white/15 hover:bg-white/25 text-white border border-white/30' : 'bg-[#111B32] hover:bg-black text-white'} px-5 py-2 rounded-xl font-bold text-xs transition-all flex items-center gap-2 backdrop-blur-sm`}>
                                         Add your shop
                                     </NavLink>
                                 )}
-                                <NavLink to="/salon/dashboard" className={`${isTransparent ? 'text-white hover:text-[#ffd166]' : 'text-[#1a1a1a] hover:text-[#D4AF37]'} font-semibold text-sm transition-colors`}>
+                                <NavLink to="/salon/dashboard" className={`${isTransparent ? 'text-white hover:text-[#ffd166]' : 'text-[#111B32] hover:text-[#D9AD2B]'} font-semibold text-sm transition-colors`}>
                                     Requests
                                 </NavLink>
 
@@ -229,7 +229,7 @@ export function NavBar() {
                                         aria-label={`Notifications${unreadCount ? `, ${unreadCount} unread` : ''}`}
                                         aria-expanded={isNotificationsOpen}
                                         onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}
-                                        className="p-2.5 bg-gray-50 rounded-full text-gray-500 hover:text-[#D4AF37] hover:bg-[#D4AF37]/5 transition-all relative group"
+                                        className="p-2.5 bg-gray-50 rounded-full text-gray-500 hover:text-[#D9AD2B] hover:bg-[#D9AD2B]/5 transition-all relative group"
                                     >
                                         <Bell size={20} />
                                         {unreadCount > 0 && (
@@ -248,7 +248,7 @@ export function NavBar() {
                                                         type="button"
                                                         onClick={markAllAsRead}
                                                         disabled={notificationsBusy}
-                                                        className="text-[11px] font-semibold text-[#D4AF37] hover:text-black px-2.5 py-1 rounded-lg hover:bg-amber-50 transition-all"
+                                                        className="text-[11px] font-semibold text-[#D9AD2B] hover:text-black px-2.5 py-1 rounded-lg hover:bg-amber-50 transition-all"
                                                     >
                                                         Mark all as read
                                                     </button>
@@ -265,11 +265,11 @@ export function NavBar() {
                                                                     event.stopPropagation();
                                                                     markAsRead(notif._id);
                                                                 }}
-                                                                className={`w-full text-left p-4 hover:bg-gray-50 transition-colors cursor-pointer flex gap-4 ${!notif.isRead ? 'bg-[#D4AF37]/5' : ''}`}
+                                                                className={`w-full text-left p-4 hover:bg-gray-50 transition-colors cursor-pointer flex gap-4 ${!notif.isRead ? 'bg-[#D9AD2B]/5' : ''}`}
                                                             >
                                                                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${notif.type.includes('confirmed') ? 'bg-emerald-50 text-emerald-600' :
                                                                         notif.type.includes('rejected') ? 'bg-red-50 text-red-600' :
-                                                                            'bg-amber-50 text-[#D4AF37]'
+                                                                            'bg-amber-50 text-[#D9AD2B]'
                                                                     }`}>
                                                                     <Clock size={18} />
                                                                 </div>
@@ -282,7 +282,7 @@ export function NavBar() {
                                                                         {new Date(notif.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • {new Date(notif.createdAt).toLocaleDateString("en-GB")}
                                                                     </p>
                                                                 </div>
-                                                                {!notif.isRead && <div className="w-2 h-2 rounded-full bg-[#D4AF37] mt-2 shrink-0"></div>}
+                                                                {!notif.isRead && <div className="w-2 h-2 rounded-full bg-[#D9AD2B] mt-2 shrink-0"></div>}
                                                             </button>
                                                         ))}
                                                     </div>
@@ -311,14 +311,14 @@ export function NavBar() {
                                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                                         className="flex items-center gap-3 p-1.5 pr-4 bg-gray-50 hover:bg-gray-100 rounded-full transition-all group"
                                     >
-                                        <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-[#1a1a1a] flex items-center justify-center text-white font-bold text-sm md:text-base border-2 border-[#D4AF37]/30 group-hover:border-[#D4AF37] transition-all">
+                                        <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-[#111B32] flex items-center justify-center text-white font-bold text-sm md:text-base border-2 border-[#D9AD2B]/30 group-hover:border-[#D9AD2B] transition-all">
                                             {user.fullName?.charAt(0).toUpperCase()}
                                         </div>
                                         <div className="hidden lg:block text-left">
                                             <p className="text-xs font-bold text-gray-900 leading-none mb-1 capitalize truncate max-w-[100px]">
                                                 {user.fullName?.split(' ')[0] || "User"}
                                             </p>
-                                            <p className="text-[10px] font-bold text-[#D4AF37] leading-none mt-1">
+                                            <p className="text-[10px] font-bold text-[#D9AD2B] leading-none mt-1">
                                                 {user.role?.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}
                                             </p>
                                         </div>
@@ -334,7 +334,7 @@ export function NavBar() {
 
                                             <NavLink
                                                 to="/profile"
-                                                className="flex items-center gap-3 mx-1.5 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#D4AF37] transition-all"
+                                                className="flex items-center gap-3 mx-1.5 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#D9AD2B] transition-all"
                                                 onClick={() => setIsMenuOpen(false)}
                                             >
                                                 <User size={18} />
@@ -345,7 +345,7 @@ export function NavBar() {
                                                 <>
                                                     <NavLink
                                                         to="/bookings"
-                                                        className="flex items-center gap-3 mx-1.5 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#D4AF37] transition-all"
+                                                        className="flex items-center gap-3 mx-1.5 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#D9AD2B] transition-all"
                                                         onClick={() => setIsMenuOpen(false)}
                                                     >
                                                         <Calendar size={18} />
@@ -354,7 +354,7 @@ export function NavBar() {
 
                                                     <NavLink
                                                         to="/favorites"
-                                                        className="flex items-center gap-3 mx-1.5 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#D4AF37] transition-all"
+                                                        className="flex items-center gap-3 mx-1.5 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#D9AD2B] transition-all"
                                                         onClick={() => setIsMenuOpen(false)}
                                                     >
                                                         <Heart size={18} />
@@ -371,14 +371,14 @@ export function NavBar() {
                                                             const token = localStorage.getItem('authToken');
                                                             window.open(`${import.meta.env.VITE_ADMIN_URL}?token=${token}`, '_blank');
                                                         }}
-                                                        className="w-[calc(100%-12px)] flex items-center justify-start gap-3 mx-1.5 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#D4AF37] transition-all"
+                                                        className="w-[calc(100%-12px)] flex items-center justify-start gap-3 mx-1.5 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#D9AD2B] transition-all"
                                                     >
                                                         <LayoutDashboard size={18} />
                                                         Salon Manager
                                                     </button>
                                                     <NavLink
                                                         to="/salon/manage"
-                                                        className="w-[calc(100%-12px)] flex items-center justify-start gap-3 mx-1.5 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#D4AF37] transition-all"
+                                                        className="w-[calc(100%-12px)] flex items-center justify-start gap-3 mx-1.5 px-3.5 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#D9AD2B] transition-all"
                                                         onClick={() => setIsMenuOpen(false)}
                                                     >
                                                         <Scissors size={18} />
@@ -408,7 +408,7 @@ export function NavBar() {
                                 <NavLink to="/login" className={`${isTransparent ? (isDark ? 'text-white hover:text-white/80' : 'text-gray-800 hover:text-black') : 'text-gray-800 hover:text-[#e65c00]'} font-bold text-sm transition-colors duration-1000`}>
                                     Login
                                 </NavLink>
-                                <NavLink to="/signup" className={`${isTransparent ? (isDark ? 'bg-white text-black hover:bg-gray-100' : 'bg-gray-900 text-white hover:bg-black') : 'bg-[#1a1a1a] text-white hover:bg-black'} px-6 py-2.5 rounded-xl font-bold text-sm transition-colors duration-1000 shadow-md`}>
+                                <NavLink to="/signup" className={`${isTransparent ? (isDark ? 'bg-white text-black hover:bg-gray-100' : 'bg-gray-900 text-white hover:bg-black') : 'bg-[#111B32] text-white hover:bg-black'} px-6 py-2.5 rounded-xl font-bold text-sm transition-colors duration-1000 shadow-md`}>
                                     Sign up
                                 </NavLink>
                             </div>
@@ -423,7 +423,7 @@ export function NavBar() {
                                     aria-label={`Notifications${unreadCount ? `, ${unreadCount} unread` : ''}`}
                                     aria-expanded={isNotificationsOpen}
                                     onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}
-                                    className={`p-1.5 ${isTransparent ? 'text-white/80 hover:text-white' : 'text-gray-500 hover:text-[#D4AF37]'} transition-all relative`}
+                                    className={`p-1.5 ${isTransparent ? 'text-white/80 hover:text-white' : 'text-gray-500 hover:text-[#D9AD2B]'} transition-all relative`}
                                 >
                                     <Bell size={22} />
                                     {unreadCount > 0 && (
@@ -438,7 +438,7 @@ export function NavBar() {
                                         <div className="p-4 border-b border-gray-50 flex items-center justify-between bg-gray-50/30">
                                             <h3 className="font-semibold text-gray-900 text-sm">Notifications</h3>
                                             {unreadCount > 0 && (
-                                                <button onClick={markAllAsRead} disabled={notificationsBusy} className="text-[11px] font-semibold text-[#D4AF37] px-2 py-0.5 rounded-lg hover:bg-amber-50 disabled:opacity-50 transition-all">
+                                                <button onClick={markAllAsRead} disabled={notificationsBusy} className="text-[11px] font-semibold text-[#D9AD2B] px-2 py-0.5 rounded-lg hover:bg-amber-50 disabled:opacity-50 transition-all">
                                                     Mark all as read
                                                 </button>
                                             )}
@@ -454,7 +454,7 @@ export function NavBar() {
                                                                 markAsRead(notif._id);
                                                                 setIsNotificationsOpen(false);
                                                             }}
-                                                            className={`w-full text-left p-4 active:bg-gray-50 transition-colors flex gap-3 ${!notif.isRead ? 'bg-[#D4AF37]/5' : ''}`}
+                                                            className={`w-full text-left p-4 active:bg-gray-50 transition-colors flex gap-3 ${!notif.isRead ? 'bg-[#D9AD2B]/5' : ''}`}
                                                         >
                                                             <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${notif.type.includes('confirmed') ? 'bg-emerald-50 text-emerald-600' : 'bg-gray-50 text-gray-500'}`}>
                                                                 <Clock size={16} />
@@ -477,7 +477,7 @@ export function NavBar() {
                             </div>
                         )}
                         {user && (
-                            <NavLink to="/profile" aria-label="Open profile" className="w-8 h-8 rounded-full bg-[#1a1a1a] flex items-center justify-center text-white font-bold text-xs border border-[#D4AF37]/30">
+                            <NavLink to="/profile" aria-label="Open profile" className="w-8 h-8 rounded-full bg-[#111B32] flex items-center justify-center text-white font-bold text-xs border border-[#D9AD2B]/30">
                                 {user.fullName?.charAt(0).toUpperCase()}
                             </NavLink>
                         )}
@@ -521,11 +521,11 @@ export function NavBar() {
                 {/* Sidebar Header */}
                 <div className="p-6 border-b border-gray-100 flex items-center justify-between bg-white">
                     <NavLink to="/" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-2 group">
-                        <div className="bg-[#1a1a1a] p-1.5 rounded-full text-white shadow-sm group-hover:scale-105 transition-transform">
+                        <div className="bg-[#111B32] p-1.5 rounded-full text-white shadow-sm group-hover:scale-105 transition-transform">
                             <Scissors size={16} />
                         </div>
                         <span className="text-lg font-sans font-bold tracking-tight text-gray-900">
-                            Salon<span className="text-[#D4AF37]">Now</span>
+                            Salon<span className="text-[#D9AD2B]">Now</span>
                         </span>
                     </NavLink>
                     <button
@@ -542,7 +542,7 @@ export function NavBar() {
 
                     <NavLink
                         to="/home"
-                        className={({ isActive }) => `flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-sm transition-all ${isActive ? "bg-[#1a1a1a] text-white shadow-lg shadow-black/10" : "text-gray-600 hover:bg-gray-50 hover:text-[#D4AF37]"
+                        className={({ isActive }) => `flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-sm transition-all ${isActive ? "bg-[#111B32] text-white shadow-lg shadow-black/10" : "text-gray-600 hover:bg-gray-50 hover:text-[#D9AD2B]"
                             }`}
                         onClick={() => setIsMobileMenuOpen(false)}
                     >
@@ -555,7 +555,7 @@ export function NavBar() {
                             {!hasSalon && (
                                     <NavLink
                                         to="/create-salon"
-                                        className={({ isActive }) => `flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-sm transition-all ${isActive ? "bg-[#1a1a1a] text-white shadow-lg shadow-black/10" : "text-gray-600 hover:bg-gray-50 hover:text-[#D4AF37]"
+                                        className={({ isActive }) => `flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-sm transition-all ${isActive ? "bg-[#111B32] text-white shadow-lg shadow-black/10" : "text-gray-600 hover:bg-gray-50 hover:text-[#D9AD2B]"
                                             }`}
                                         onClick={() => setIsMobileMenuOpen(false)}
                                     >
@@ -565,7 +565,7 @@ export function NavBar() {
                             )}
                             <NavLink
                                 to="/salon/dashboard"
-                                className={({ isActive }) => `flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-sm transition-all ${isActive ? "bg-[#1a1a1a] text-white shadow-lg shadow-black/10" : "text-gray-600 hover:bg-gray-50 hover:text-[#D4AF37]"
+                                className={({ isActive }) => `flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-sm transition-all ${isActive ? "bg-[#111B32] text-white shadow-lg shadow-black/10" : "text-gray-600 hover:bg-gray-50 hover:text-[#D9AD2B]"
                                     }`}
                                 onClick={() => setIsMobileMenuOpen(false)}
                             >
@@ -578,14 +578,14 @@ export function NavBar() {
                                     const token = localStorage.getItem('authToken');
                                     window.open(`${import.meta.env.VITE_ADMIN_URL}?token=${token}`, '_blank');
                                 }}
-                                className="w-full flex items-center justify-start gap-4 px-4 py-3.5 rounded-xl font-bold text-sm text-gray-600 hover:bg-gray-50 hover:text-[#D4AF37] transition-all"
+                                className="w-full flex items-center justify-start gap-4 px-4 py-3.5 rounded-xl font-bold text-sm text-gray-600 hover:bg-gray-50 hover:text-[#D9AD2B] transition-all"
                             >
                                 <LayoutDashboard size={18} className="shrink-0" />
                                 Salon Manager
                             </button>
                             <NavLink
                                 to="/salon/manage"
-                                className={({ isActive }) => `flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-sm transition-all ${isActive ? "bg-[#1a1a1a] text-white shadow-lg shadow-black/10" : "text-gray-600 hover:bg-gray-50 hover:text-[#D4AF37]"
+                                className={({ isActive }) => `flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-sm transition-all ${isActive ? "bg-[#111B32] text-white shadow-lg shadow-black/10" : "text-gray-600 hover:bg-gray-50 hover:text-[#D9AD2B]"
                                     }`}
                                 onClick={() => setIsMobileMenuOpen(false)}
                             >
@@ -599,7 +599,7 @@ export function NavBar() {
                         <>
                             <NavLink
                                 to="/bookings"
-                                className={({ isActive }) => `flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-sm transition-all ${isActive ? "bg-[#1a1a1a] text-white shadow-lg shadow-black/10" : "text-gray-600 hover:bg-gray-50 hover:text-[#D4AF37]"
+                                className={({ isActive }) => `flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-sm transition-all ${isActive ? "bg-[#111B32] text-white shadow-lg shadow-black/10" : "text-gray-600 hover:bg-gray-50 hover:text-[#D9AD2B]"
                                     }`}
                                 onClick={() => setIsMobileMenuOpen(false)}
                             >
@@ -609,7 +609,7 @@ export function NavBar() {
 
                             <NavLink
                                 to="/favorites"
-                                className={({ isActive }) => `flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-sm transition-all ${isActive ? "bg-[#1a1a1a] text-white shadow-lg shadow-black/10" : "text-gray-600 hover:bg-gray-50 hover:text-[#D4AF37]"
+                                className={({ isActive }) => `flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-sm transition-all ${isActive ? "bg-[#111B32] text-white shadow-lg shadow-black/10" : "text-gray-600 hover:bg-gray-50 hover:text-[#D9AD2B]"
                                     }`}
                                 onClick={() => setIsMobileMenuOpen(false)}
                             >
@@ -623,7 +623,7 @@ export function NavBar() {
                         <>
                             <NavLink
                                 to="/profile"
-                                className="flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-sm text-gray-600 hover:bg-gray-50 hover:text-[#D4AF37] transition-all"
+                                className="flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-sm text-gray-600 hover:bg-gray-50 hover:text-[#D9AD2B] transition-all"
                                 onClick={() => setIsMobileMenuOpen(false)}
                             >
                                 <User size={18} className="shrink-0" />
@@ -644,14 +644,14 @@ export function NavBar() {
                         <div className="space-y-3 px-2 pt-2">
                             <NavLink
                                 to="/login"
-                                className="block w-full text-center border-2 border-gray-100 py-3.5 rounded-xl font-bold text-xs hover:border-[#1a1a1a] transition-all"
+                                className="block w-full text-center border-2 border-gray-100 py-3.5 rounded-xl font-bold text-xs hover:border-[#111B32] transition-all"
                                 onClick={() => setIsMobileMenuOpen(false)}
                             >
                                 Login
                             </NavLink>
                             <NavLink
                                 to="/signup"
-                                className="block w-full text-center bg-[#1a1a1a] text-white py-3.5 rounded-xl font-bold text-xs shadow-lg shadow-black/10 active:scale-[0.98] transition-all"
+                                className="block w-full text-center bg-[#111B32] text-white py-3.5 rounded-xl font-bold text-xs shadow-lg shadow-black/10 active:scale-[0.98] transition-all"
                                 onClick={() => setIsMobileMenuOpen(false)}
                             >
                                 Sign Up

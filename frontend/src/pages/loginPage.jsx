@@ -133,9 +133,9 @@ export function LoginPage() {
                     {/* Clickable Header Logo -> Home */}
                     <div className="flex justify-center mb-6">
                         <Link to="/" className="flex items-center justify-center gap-2.5 group transition-transform active:scale-95" title="Return to SalonNow Home">
-                            <img src="/logo.jpg" alt="SalonNow" className="w-10 h-10 rounded-full object-cover shadow-sm border border-[#D4AF37]/30 group-hover:scale-105 transition-transform" />
+                            <img src="/logo.jpg" alt="SalonNow" className="w-10 h-10 rounded-full object-cover shadow-sm border border-[#D9AD2B]/30 group-hover:scale-105 transition-transform" />
                             <span className="text-2xl font-bold tracking-tight text-gray-900">
-                                Salon<span className="text-[#D4AF37]">Now</span>
+                                Salon<span className="text-[#D9AD2B]">Now</span>
                             </span>
                         </Link>
                     </div>
@@ -164,7 +164,7 @@ export function LoginPage() {
                                 className={`w-full border rounded-xl p-3.5 text-gray-800 placeholder-gray-400 focus:outline-none transition-all text-sm ${
                                     fieldErrors.email
                                         ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
-                                        : "border-gray-300 bg-white focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 shadow-2xs"
+                                        : "border-gray-300 bg-white focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20 shadow-2xs"
                                 }`}
                             />
                             {fieldErrors.email && (
@@ -184,7 +184,7 @@ export function LoginPage() {
                                     className={`w-full border rounded-xl p-3.5 text-gray-800 placeholder-gray-400 focus:outline-none transition-all text-sm pr-11 ${
                                         fieldErrors.password
                                             ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
-                                            : "border-gray-300 bg-white focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 shadow-2xs"
+                                            : "border-gray-300 bg-white focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20 shadow-2xs"
                                     }`}
                                 />
                                 <button
@@ -209,7 +209,7 @@ export function LoginPage() {
                                     setIsForgotOpen(true);
                                     setForgotStatus(null);
                                 }}
-                                className="text-xs text-[#8a6500] hover:text-[#b8962e] font-semibold transition-colors focus:outline-none"
+                                className="text-xs text-[#8a6500] hover:text-[#B99422] font-semibold transition-colors focus:outline-none"
                             >
                                 Forgot password?
                             </button>
@@ -219,11 +219,11 @@ export function LoginPage() {
                         <button 
                             type="submit" 
                             disabled={loading}
-                            className="w-full bg-[#1a1a1a] hover:bg-black text-white font-semibold py-3 sm:py-3.5 h-11 sm:h-12 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] mt-3 disabled:opacity-50 flex items-center justify-center gap-2 text-sm sm:text-base"
+                            className="w-full bg-[#111B32] hover:bg-black text-white font-semibold py-3 sm:py-3.5 h-11 sm:h-12 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] mt-3 disabled:opacity-50 flex items-center justify-center gap-2 text-sm sm:text-base"
                         >
                             {loading ? (
                                 <>
-                                    <Loader2 size={18} className="animate-spin text-[#D4AF37]" />
+                                    <Loader2 size={18} className="animate-spin text-[#D9AD2B]" />
                                     <span>Logging in...</span>
                                 </>
                             ) : (
@@ -233,7 +233,7 @@ export function LoginPage() {
 
                         <div className="text-center mt-6 text-sm text-gray-500">
                             Don&apos;t have an account?{" "}
-                            <Link to="/signup" className="text-[#8a6500] hover:text-[#b8962e] font-bold transition-colors">
+                            <Link to="/signup" className="text-[#8a6500] hover:text-[#B99422] font-bold transition-colors">
                                 Sign up
                             </Link>
                         </div>
@@ -294,7 +294,7 @@ export function LoginPage() {
                                         setForgotStatus(null);
                                         setForgotEmail("");
                                     }}
-                                    className="w-full py-3 rounded-xl bg-[#1a1a1a] hover:bg-black text-white font-bold text-xs transition-colors"
+                                    className="w-full py-3 rounded-xl bg-[#111B32] hover:bg-black text-white font-bold text-xs transition-colors"
                                 >
                                     Done
                                 </button>
@@ -331,7 +331,7 @@ export function LoginPage() {
                                             className={`w-full border rounded-xl p-3 text-sm focus:outline-none transition-all ${
                                                 forgotError
                                                     ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
-                                                    : "border-gray-300 bg-white focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 shadow-2xs"
+                                                    : "border-gray-300 bg-white focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20 shadow-2xs"
                                             }`}
                                         />
                                         {forgotError && (
@@ -353,9 +353,9 @@ export function LoginPage() {
                                         <button
                                             type="submit"
                                             disabled={forgotLoading || !forgotEmail}
-                                            className="w-1/2 py-2.5 rounded-xl bg-[#1a1a1a] hover:bg-black text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
+                                            className="w-1/2 py-2.5 rounded-xl bg-[#111B32] hover:bg-black text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
                                         >
-                                            {forgotLoading ? <Loader2 size={14} className="animate-spin text-[#D4AF37]" /> : "Send Link"}
+                                            {forgotLoading ? <Loader2 size={14} className="animate-spin text-[#D9AD2B]" /> : "Send Link"}
                                         </button>
                                     </div>
                                 </form>

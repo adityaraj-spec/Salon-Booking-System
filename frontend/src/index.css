@@ -23,29 +23,32 @@ button, input, select, textarea, [role="button"] { min-height: 44px; }
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Base Warm Neutrals (Preserved) */
-  --color-canvas: #FBFBFA;
-  --color-canvas-subtle: #F5F3EF;
+  --color-canvas: #F8F9FC;
+  --color-canvas-subtle: #F3F4F8;
   --color-canvas-muted: #EFECE6;
   --color-surface: #FFFFFF;
   --color-surface-warm: #F7F6F3;
   --color-surface-hover: #F9F8F5;
 
   /* Deep Charcoal Typography */
-  --color-charcoal: #1C1917;
-  --color-charcoal-secondary: #44403C;
-  --color-charcoal-muted: #78716C;
-  --color-charcoal-subtle: #A8A29E;
+  --color-charcoal: #172033;
+  --color-charcoal-secondary: #344054;
+  --color-charcoal-muted: #788397;
+  --color-charcoal-subtle: #A0A9B8;
+
+  /* Navy for dark surfaces */
+  --color-navy: #111B32;
 
   /* Soft Ambient Borders */
-  --color-border-subtle: #E7E5E4;
-  --color-border-muted: #D6D3D1;
+  --color-border-subtle: #E5E8EF;
+  --color-border-muted: #D0D5DD;
 
-  /* Warm Bronze / Gold Brand Palette (Preserved) */
-  --color-brand: #D4AF37;
-  --color-brand-500: #D4AF37;
-  --color-brand-600: #B8962E;
-  --color-brand-700: #997A1E;
-  --color-brand-light: #FDF9EB;
+  /* SalonNow gold brand palette */
+  --color-brand: #D9AD2B;
+  --color-brand-500: #D9AD2B;
+  --color-brand-600: #B99422;
+  --color-brand-700: #8A6D16;
+  --color-brand-light: #FBF6E6;
 
   /* Semantic Status Colors */
   --color-status-available-bg: #ECFDF5;
@@ -198,7 +201,7 @@ button, input, select, textarea, [role="button"] { min-height: 44px; }
     transition: border-color 0.15s ease;
   }
   .select-card:hover { border-color: #9CA3AF; }
-  .select-card.selected { border-color: #D4AF37; background-color: #FDFAF0; }
+  .select-card.selected { border-color: #D9AD2B; background-color: #FDFAF0; }
 
   .info-card {
     background-color: #ffffff;
@@ -313,14 +316,14 @@ button, input, select, textarea, [role="button"] { min-height: 44px; }
     cursor: not-allowed;
   }
   .salon-action-button--primary {
-    background-color: #D4AF37;
+    background-color: #D9AD2B;
     color: #FFFFFF;
   }
   .salon-action-button--primary:hover:not(:disabled) {
-    background-color: #b8962e;
+    background-color: #B99422;
   }
   .salon-action-button--dark {
-    background-color: #1a1a1a;
+    background-color: #111B32;
     color: #FFFFFF;
   }
   .salon-action-button--dark:hover:not(:disabled) {

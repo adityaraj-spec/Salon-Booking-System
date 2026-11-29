@@ -416,7 +416,7 @@ export function SalonManagementPage() {
                 {/* Header & Multi-Salon Selector - Redesigned 3-Column Layout */}
                 <div className="bg-white rounded-[18px] p-6 lg:p-10 border border-[#E5E7EB] mb-8 relative overflow-hidden flex flex-col lg:flex-row gap-8 lg:gap-12">
                     {/* Background decoration */}
-                    <div className="absolute top-0 right-0 w-80 h-80 bg-[#D4AF37]/5 rounded-full -mr-40 -mt-20 blur-3xl"></div>
+                    <div className="absolute top-0 right-0 w-80 h-80 bg-[#D9AD2B]/5 rounded-full -mr-40 -mt-20 blur-3xl"></div>
                     
                     {/* COLUMN 1: Visual (Image) */}
                     <div className="w-full lg:w-72 h-72 lg:h-auto rounded-xl overflow-hidden shrink-0 shadow-lg border border-white relative group">
@@ -427,7 +427,7 @@ export function SalonManagementPage() {
                                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                             />
                         ) : (
-                            <div className="w-full h-full bg-[#1a1a1a] flex items-center justify-center text-white">
+                            <div className="w-full h-full bg-[#111B32] flex items-center justify-center text-white">
                                 <Store size={48} />
                             </div>
                         )}
@@ -444,9 +444,9 @@ export function SalonManagementPage() {
                                         className="flex items-center gap-3 text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 group"
                                     >
                                         {activeSalon?.name || "Salon Name"}
-                                        <ChevronDown size={24} className={`text-[#D4AF37] transition-transform duration-300 ${isSalonSelectorOpen ? 'rotate-180' : ''}`} />
+                                        <ChevronDown size={24} className={`text-[#D9AD2B] transition-transform duration-300 ${isSalonSelectorOpen ? 'rotate-180' : ''}`} />
                                     </button>
-                                    <span className="block h-1.5 w-16 bg-[#D4AF37] mt-3 rounded-full group-hover:w-32 transition-all duration-500"></span>
+                                    <span className="block h-1.5 w-16 bg-[#D9AD2B] mt-3 rounded-full group-hover:w-32 transition-all duration-500"></span>
                                     
                                     {isSalonSelectorOpen && (
                                         <div className="absolute top-full left-0 mt-4 w-72 bg-white rounded-xl shadow-2xl border border-gray-100 p-3 z-50 animate-in fade-in zoom-in slide-in-from-top-1 px-4">
@@ -459,16 +459,16 @@ export function SalonManagementPage() {
                                                             setActiveSalon(s);
                                                             setIsSalonSelectorOpen(false);
                                                         }}
-                                                        className={`w-full text-left p-3 rounded-lg flex items-center justify-between transition-all ${activeSalon?._id === s._id ? 'bg-[#D4AF37]/10 text-gray-900' : 'hover:bg-gray-50 text-gray-500'}`}
+                                                        className={`w-full text-left p-3 rounded-lg flex items-center justify-between transition-all ${activeSalon?._id === s._id ? 'bg-[#D9AD2B]/10 text-gray-900' : 'hover:bg-gray-50 text-gray-500'}`}
                                                     >
                                                         <span className="font-bold text-sm">{s.name}</span>
-                                                        {activeSalon?._id === s._id && <Star size={12} className="fill-[#D4AF37] text-[#D4AF37]" />}
+                                                        {activeSalon?._id === s._id && <Star size={12} className="fill-[#D9AD2B] text-[#D9AD2B]" />}
                                                     </button>
                                                 ))}
                                             </div>
                                             <NavLink 
                                                 to="/create-salon"
-                                                className="mt-3 flex items-center gap-2 p-3 text-[#D4AF37] text-sm font-normal hover:bg-gray-50 rounded-lg transition-all"
+                                                className="mt-3 flex items-center gap-2 p-3 text-[#D9AD2B] text-sm font-normal hover:bg-gray-50 rounded-lg transition-all"
                                             >
                                                 <PlusCircle size={16} />
                                                 Add New Salon
@@ -479,7 +479,7 @@ export function SalonManagementPage() {
                             </div>
 
                             <div className="flex items-start gap-3 text-gray-500 bg-white w-fit px-4 py-3 rounded-[12px] border border-[#E5E7EB] max-w-sm lg:max-w-md">
-                                <MapPin size={22} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                                <MapPin size={22} className="text-[#D9AD2B] shrink-0 mt-0.5" />
                                 <div className="flex flex-col">
                                     <span className="text-sm font-normal leading-relaxed text-gray-600">{activeSalon?.address || "No address provided"}</span>
                                     <span className="mt-1 text-xs font-normal text-gray-500">{formatLabel(activeSalon?.city, "Location details")}</span>
@@ -512,7 +512,7 @@ export function SalonManagementPage() {
                                 </button>
                                 <button 
                                     onClick={() => setTab("settings")}
-                                    className="inline-flex h-10 min-h-10 items-center gap-2 rounded-lg border border-gray-200 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-gray-300 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/40 cursor-pointer"
+                                    className="inline-flex h-10 min-h-10 items-center gap-2 rounded-lg border border-gray-200 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-gray-300 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9AD2B]/40 cursor-pointer"
                                 >
                                     <Settings size={15} strokeWidth={1.8} className="text-gray-500" />
                                     Edit Details
@@ -574,28 +574,28 @@ export function SalonManagementPage() {
                 <div className="flex w-full sm:w-fit flex-nowrap sm:flex-wrap gap-2 mb-4 bg-gray-100/50 p-1.5 rounded-xl mx-auto md:mx-0 overflow-x-auto sm:overflow-visible whitespace-nowrap scroll-smooth">
                     <button 
                         onClick={() => setTab("services")}
-                        className={`shrink-0 flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg font-medium sm:font-semibold md:font-bold text-xs sm:text-sm transition-all ${tab === "services" ? "bg-white text-[#1a1a1a] shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
+                        className={`shrink-0 flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg font-medium sm:font-semibold md:font-bold text-xs sm:text-sm transition-all ${tab === "services" ? "bg-white text-[#111B32] shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
                     >
                         <Scissors size={18} />
                         Services List
                     </button>
                     <button 
                         onClick={() => setTab("staff")}
-                        className={`shrink-0 flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg font-medium sm:font-semibold md:font-bold text-xs sm:text-sm transition-all ${tab === "staff" ? "bg-white text-[#1a1a1a] shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
+                        className={`shrink-0 flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg font-medium sm:font-semibold md:font-bold text-xs sm:text-sm transition-all ${tab === "staff" ? "bg-white text-[#111B32] shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
                     >
                         <Users size={18} />
                         Team Members
                     </button>
                     <button 
                         onClick={() => setTab("settings")}
-                        className={`shrink-0 flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg font-medium sm:font-semibold md:font-bold text-xs sm:text-sm transition-all ${tab === "settings" ? "bg-white text-[#1a1a1a] shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
+                        className={`shrink-0 flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg font-medium sm:font-semibold md:font-bold text-xs sm:text-sm transition-all ${tab === "settings" ? "bg-white text-[#111B32] shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
                     >
                         <Settings size={18} />
                         Salon Settings
                     </button>
                     <button 
                         onClick={() => setTab("gallery")}
-                        className={`shrink-0 flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg font-medium sm:font-semibold md:font-bold text-xs sm:text-sm transition-all ${tab === "gallery" ? "bg-white text-[#1a1a1a] shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
+                        className={`shrink-0 flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg font-medium sm:font-semibold md:font-bold text-xs sm:text-sm transition-all ${tab === "gallery" ? "bg-white text-[#111B32] shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
                     >
                         <ImageIcon size={18} />
                         Gallery
@@ -613,7 +613,7 @@ export function SalonManagementPage() {
                                 <div className="space-y-1.5 md:col-span-2">
                                     <label className="ui-label">Salon Name</label>
                                     <input 
-                                        className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all shadow-2xs"
+                                        className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20 outline-none transition-all shadow-2xs"
                                         value={salonSettings.name}
                                         onChange={e => setSalonSettings({...salonSettings, name: e.target.value})}
                                         placeholder="Salon Name"
@@ -623,7 +623,7 @@ export function SalonManagementPage() {
                                 <div className="space-y-1.5 md:col-span-2">
                                     <label className="ui-label">Description</label>
                                     <textarea 
-                                        className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all resize-none h-32 shadow-2xs"
+                                        className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20 outline-none transition-all resize-none h-32 shadow-2xs"
                                         value={salonSettings.description}
                                         onChange={e => setSalonSettings({...salonSettings, description: e.target.value})}
                                         placeholder="Tell customers about your salon..."
@@ -632,7 +632,7 @@ export function SalonManagementPage() {
                                 <div className="space-y-1.5 md:col-span-2">
                                     <label className="ui-label">Street Address</label>
                                     <input 
-                                        className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all shadow-2xs"
+                                        className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20 outline-none transition-all shadow-2xs"
                                         value={salonSettings.address}
                                         onChange={e => setSalonSettings({...salonSettings, address: e.target.value})}
                                         placeholder="123 Main St"
@@ -647,12 +647,12 @@ export function SalonManagementPage() {
                                         onCityChange={(ct) => setSalonSettings(prev => ({ ...prev, city: ct }))}
                                         gridCols="grid-cols-1 sm:grid-cols-2"
                                         labelClassName="ui-label block mb-1.5"
-                                        inputClassName="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all shadow-2xs pr-10"
+                                        inputClassName="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20 outline-none transition-all shadow-2xs pr-10"
                                     />
                                     <div className="space-y-1.5">
                                         <label className="ui-label">Pincode / Zip Code</label>
                                         <input 
-                                            className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all shadow-2xs"
+                                            className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 font-medium text-sm text-gray-900 placeholder-gray-400 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20 outline-none transition-all shadow-2xs"
                                             value={salonSettings.pincode}
                                             onChange={e => setSalonSettings({...salonSettings, pincode: e.target.value})}
                                             placeholder="400053"
@@ -664,7 +664,7 @@ export function SalonManagementPage() {
                                 <div className="grid grid-cols-2 gap-2 sm:gap-4">
                                     <div className="space-y-1.5">
                                         <label className="ui-label">Opens At</label>
-                                        <div className="flex rounded-lg border border-gray-300 overflow-hidden focus-within:border-[#D4AF37] focus-within:ring-2 focus-within:ring-[#D4AF37]/20 transition-all bg-white shadow-2xs">
+                                        <div className="flex rounded-lg border border-gray-300 overflow-hidden focus-within:border-[#D9AD2B] focus-within:ring-2 focus-within:ring-[#D9AD2B]/20 transition-all bg-white shadow-2xs">
                                             <input 
                                                 className="w-full bg-white px-2.5 sm:px-3.5 py-2 sm:py-2.5 font-medium text-xs sm:text-sm text-gray-900 placeholder-gray-400 outline-none min-w-0"
                                                 value={salonSettings.openingHours ? salonSettings.openingHours.replace(/\s*(AM|PM)/i, '').trim() : ''}
@@ -687,7 +687,7 @@ export function SalonManagementPage() {
                                                                 setSalonSettings({...salonSettings, openingHours: `${raw} ${p}`});
                                                             }}
                                                             className={`px-1.5 sm:px-2.5 py-1 text-[11px] sm:text-xs font-bold rounded transition-colors ${
-                                                                isSelected ? 'bg-[#D4AF37] text-white shadow-xs' : 'text-gray-600 hover:bg-gray-200'
+                                                                isSelected ? 'bg-[#D9AD2B] text-white shadow-xs' : 'text-gray-600 hover:bg-gray-200'
                                                             }`}
                                                         >
                                                             {p}
@@ -699,7 +699,7 @@ export function SalonManagementPage() {
                                     </div>
                                     <div className="space-y-1.5">
                                         <label className="ui-label">Closes At</label>
-                                        <div className="flex rounded-lg border border-gray-300 overflow-hidden focus-within:border-[#D4AF37] focus-within:ring-2 focus-within:ring-[#D4AF37]/20 transition-all bg-white shadow-2xs">
+                                        <div className="flex rounded-lg border border-gray-300 overflow-hidden focus-within:border-[#D9AD2B] focus-within:ring-2 focus-within:ring-[#D9AD2B]/20 transition-all bg-white shadow-2xs">
                                             <input 
                                                 className="w-full bg-white px-2.5 sm:px-3.5 py-2 sm:py-2.5 font-medium text-xs sm:text-sm text-gray-900 placeholder-gray-400 outline-none min-w-0"
                                                 value={salonSettings.closingHours ? salonSettings.closingHours.replace(/\s*(AM|PM)/i, '').trim() : ''}
@@ -722,7 +722,7 @@ export function SalonManagementPage() {
                                                                 setSalonSettings({...salonSettings, closingHours: `${raw} ${p}`});
                                                             }}
                                                             className={`px-1.5 sm:px-2.5 py-1 text-[11px] sm:text-xs font-bold rounded transition-colors ${
-                                                                isSelected ? 'bg-[#D4AF37] text-white shadow-xs' : 'text-gray-600 hover:bg-gray-200'
+                                                                isSelected ? 'bg-[#D9AD2B] text-white shadow-xs' : 'text-gray-600 hover:bg-gray-200'
                                                             }`}
                                                         >
                                                             {p}
@@ -738,7 +738,7 @@ export function SalonManagementPage() {
                                 <button 
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="inline-flex h-11 min-h-[44px] items-center justify-center gap-2 px-8 rounded-xl bg-[#D4AF37] text-white font-semibold text-sm hover:bg-[#b8962e] active:scale-[0.99] transition-all shadow-md shadow-[#D4AF37]/25 hover:shadow-lg disabled:opacity-60 cursor-pointer"
+                                    className="inline-flex h-11 min-h-[44px] items-center justify-center gap-2 px-8 rounded-xl bg-[#D9AD2B] text-white font-semibold text-sm hover:bg-[#B99422] active:scale-[0.99] transition-all shadow-md shadow-[#D9AD2B]/25 hover:shadow-lg disabled:opacity-60 cursor-pointer"
                                 >
                                     {isSubmitting ? <Loader2 size={16} className="animate-spin text-white" /> : "Save Changes"}
                                 </button>
@@ -766,7 +766,7 @@ export function SalonManagementPage() {
                                 id="gallery-upload"
                             />
                             <label htmlFor="gallery-upload" className="cursor-pointer block">
-                                <div className="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center text-[#D4AF37] shadow-sm mb-4">
+                                <div className="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center text-[#D9AD2B] shadow-sm mb-4">
                                     <Upload size={24} />
                                 </div>
                                 <h4 className="text-lg font-semibold text-gray-900 mb-1">Click to browse images</h4>
@@ -777,7 +777,7 @@ export function SalonManagementPage() {
                                     type="submit"
                                     disabled={isSubmitting}
                                     onClick={(e) => e.stopPropagation()}
-                                    className="inline-flex h-11 min-h-[44px] items-center justify-center gap-2 px-8 rounded-xl bg-[#1a1a1a] text-white font-semibold text-sm hover:bg-black active:scale-[0.99] transition-all shadow-md disabled:opacity-60 cursor-pointer"
+                                    className="inline-flex h-11 min-h-[44px] items-center justify-center gap-2 px-8 rounded-xl bg-[#111B32] text-white font-semibold text-sm hover:bg-black active:scale-[0.99] transition-all shadow-md disabled:opacity-60 cursor-pointer"
                                 >
                                     {isSubmitting ? <Loader2 size={16} className="animate-spin text-white" /> : "Upload Images"}
                                 </button>
@@ -809,7 +809,7 @@ export function SalonManagementPage() {
                                     <input id="work-upload" type="file" multiple accept="image/*" className="sr-only" onChange={(event) => setNewWorkImages(Array.from(event.target.files || []))} />
                                 </label>
                                 <span className="ml-3 text-xs text-gray-500">{newWorkImages.length} selected</span>
-                                {newWorkImages.length > 0 && <button type="submit" disabled={isSubmitting} className="ml-3 inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#1a1a1a] px-4 py-2 text-sm font-medium text-white hover:bg-black disabled:opacity-60">{isSubmitting ? <Loader2 size={15} className="animate-spin" /> : null} Upload Photos</button>}
+                                {newWorkImages.length > 0 && <button type="submit" disabled={isSubmitting} className="ml-3 inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#111B32] px-4 py-2 text-sm font-medium text-white hover:bg-black disabled:opacity-60">{isSubmitting ? <Loader2 size={15} className="animate-spin" /> : null} Upload Photos</button>}
                             </form>
                             {activeSalon?.transformationGallery?.length > 0 ? <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">{activeSalon.transformationGallery.map((image, index) => <div key={`${image}-${index}`} className="group relative aspect-square overflow-hidden rounded-lg border border-gray-100 shadow-sm"><img src={image} alt={`Our work ${index + 1}`} className="h-full w-full object-cover" /><button type="button" onClick={() => handleRemoveWorkImage(image)} disabled={deletingWorkImage === image} aria-label={`Delete work photo ${index + 1}`} className="absolute right-2 top-2 inline-flex size-9 items-center justify-center rounded-full bg-white/95 text-gray-600 shadow-md transition-colors hover:bg-red-50 hover:text-red-600 disabled:cursor-wait disabled:opacity-60"><Trash2 size={16} />{deletingWorkImage === image && <span className="sr-only">Deleting image</span>}</button></div>)}</div> : <p className="mt-4 text-sm text-gray-500">Your work photos will appear here after upload.</p>}
                         </section>
@@ -822,7 +822,7 @@ export function SalonManagementPage() {
                     <div className="lg:col-span-4">
                         <div className="bg-white rounded-[18px] p-6 border border-[#E5E7EB] sticky top-32">
                             <h2 className="text-xl font-sans font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                                <Plus size={20} className="text-[#D4AF37]" />
+                                <Plus size={20} className="text-[#D9AD2B]" />
                                 {tab === "services" ? "Add New Service" : "Add Team Member"}
                             </h2>
 
@@ -834,7 +834,7 @@ export function SalonManagementPage() {
                                             required
                                             value={serviceForm.name}
                                             onChange={e => setServiceForm({...serviceForm, name: e.target.value})}
-                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 placeholder-gray-400 text-sm font-medium text-gray-900 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none shadow-2xs"
+                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 placeholder-gray-400 text-sm font-medium text-gray-900 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20 outline-none shadow-2xs"
                                             placeholder="e.g. Signature Haircut"
                                         />
                                     </div>
@@ -846,7 +846,7 @@ export function SalonManagementPage() {
                                                 type="number"
                                                 value={serviceForm.price}
                                                 onChange={e => setServiceForm({...serviceForm, price: e.target.value})}
-                                                className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none shadow-2xs"
+                                                className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20 outline-none shadow-2xs"
                                                 placeholder="499"
                                             />
                                         </div>
@@ -857,14 +857,14 @@ export function SalonManagementPage() {
                                             rows="3"
                                             value={serviceForm.description}
                                             onChange={e => setServiceForm({...serviceForm, description: e.target.value})}
-                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none resize-none shadow-2xs"
+                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20 outline-none resize-none shadow-2xs"
                                             placeholder="Tell customers what to expect..."
                                         ></textarea>
                                     </div>
                                     <button 
                                         type="submit"
                                         disabled={isSubmitting}
-                                        className="w-full h-11 min-h-[44px] mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#1a1a1a] text-white font-semibold text-sm hover:bg-black active:scale-[0.99] transition-all shadow-md disabled:opacity-60 cursor-pointer"
+                                        className="w-full h-11 min-h-[44px] mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#111B32] text-white font-semibold text-sm hover:bg-black active:scale-[0.99] transition-all shadow-md disabled:opacity-60 cursor-pointer"
                                     >
                                         {isSubmitting ? <Loader2 size={16} className="animate-spin text-white" /> : "Save Service"}
                                     </button>
@@ -877,7 +877,7 @@ export function SalonManagementPage() {
                                             required
                                             value={staffForm.name}
                                             onChange={e => setStaffForm({...staffForm, name: e.target.value})}
-                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none shadow-2xs"
+                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20 outline-none shadow-2xs"
                                             placeholder="Full Name"
                                         />
                                     </div>
@@ -887,7 +887,7 @@ export function SalonManagementPage() {
                                             required
                                             value={staffForm.role}
                                             onChange={e => setStaffForm({...staffForm, role: e.target.value})}
-                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none shadow-2xs"
+                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20 outline-none shadow-2xs"
                                             placeholder="e.g. Master Stylist"
                                         />
                                     </div>
@@ -897,7 +897,7 @@ export function SalonManagementPage() {
                                             type="number"
                                             value={staffForm.experience}
                                             onChange={e => setStaffForm({...staffForm, experience: e.target.value})}
-                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none shadow-2xs"
+                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20 outline-none shadow-2xs"
                                             placeholder="5"
                                         />
                                     </div>
@@ -906,14 +906,14 @@ export function SalonManagementPage() {
                                         <input 
                                             value={staffForm.skills}
                                             onChange={e => setStaffForm({...staffForm, skills: e.target.value})}
-                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 outline-none shadow-2xs"
+                                            className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-900 placeholder-gray-400 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20 outline-none shadow-2xs"
                                             placeholder="Fading, Coloring, Grooming"
                                         />
                                     </div>
                                     <button 
                                         type="submit"
                                         disabled={isSubmitting}
-                                        className="w-full h-11 min-h-[44px] mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#1a1a1a] text-white font-semibold text-sm hover:bg-black active:scale-[0.99] transition-all shadow-md disabled:opacity-60 cursor-pointer"
+                                        className="w-full h-11 min-h-[44px] mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#111B32] text-white font-semibold text-sm hover:bg-black active:scale-[0.99] transition-all shadow-md disabled:opacity-60 cursor-pointer"
                                     >
                                         {isSubmitting ? <Loader2 size={16} className="animate-spin text-white" /> : "Add to Team"}
                                     </button>
@@ -949,7 +949,7 @@ export function SalonManagementPage() {
                                                              onChange={e => setEditServiceForm({...editServiceForm, description: e.target.value})}
                                                          />
                                                          <div className="flex gap-2">
-                                                             <button onClick={() => handleUpdateService(s._id)} className="flex-1 bg-[#1a1a1a] text-white py-2 rounded-xl text-xs font-bold hover:bg-black transition-all flex items-center justify-center gap-2">
+                                                             <button onClick={() => handleUpdateService(s._id)} className="flex-1 bg-[#111B32] text-white py-2 rounded-xl text-xs font-bold hover:bg-black transition-all flex items-center justify-center gap-2">
                                                                  <Save size={14} /> Save
                                                              </button>
                                                              <button onClick={() => setEditingServiceId(null)} className="px-4 bg-gray-100 rounded-xl text-gray-500 hover:bg-gray-200 transition-all font-bold text-xs"><X size={14} /></button>
@@ -959,7 +959,7 @@ export function SalonManagementPage() {
                                                      <>
                                                          <div className="w-full">
                                                              <div className="flex items-center justify-between mb-2">
-                                                                 <span className="ui-badge bg-[#D4AF37]/5 px-2.5 py-1 rounded-full border border-[#D4AF37]/10">
+                                                                 <span className="ui-badge bg-[#D9AD2B]/5 px-2.5 py-1 rounded-full border border-[#D9AD2B]/10">
                                                                      {formatLabel(s.category, "Premium")}
                                                                  </span>
                                                                  <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -969,7 +969,7 @@ export function SalonManagementPage() {
                                                                              setEditServiceForm({ name: s.name, price: s.price, description: s.description || "" });
                                                                          }}
                                                                          aria-label={`Edit ${s.name}`}
-                                                                         className="p-1.5 text-gray-400 hover:text-[#D4AF37] hover:bg-[#D4AF37]/5 rounded-lg transition-colors"
+                                                                         className="p-1.5 text-gray-400 hover:text-[#D9AD2B] hover:bg-[#D9AD2B]/5 rounded-lg transition-colors"
                                                                      >
                                                                          <Edit2 size={15} strokeWidth={1.8} />
                                                                      </button>
@@ -986,7 +986,7 @@ export function SalonManagementPage() {
                                                              <p className="text-sm font-normal leading-snug text-gray-600 line-clamp-2 mb-2">{s.description || "No service description provided."}</p>
                                                              <div className="flex items-center justify-between pt-2 border-t border-gray-50">
                                                                  <div className="flex items-center gap-1.5 text-base font-semibold text-gray-900">
-                                                                     <IndianRupee size={15} className="text-[#D4AF37]" />
+                                                                     <IndianRupee size={15} className="text-[#D9AD2B]" />
                                                                      {s.price}
                                                                  </div>
                                                                  <div className="p-1.5 rounded-full bg-gray-50 text-gray-300">
@@ -1009,7 +1009,7 @@ export function SalonManagementPage() {
                                  staff.length > 0 ? (
                                       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4">
                                           {staff.map(m => (
-                                              <div key={m._id} className="relative w-full h-[256px] min-w-0 bg-white p-3 sm:p-5 rounded-[16px] border border-[#E5E7EB] group hover:border-[#D4AF37]/50 transition-colors flex flex-col items-center text-center">
+                                              <div key={m._id} className="relative w-full h-[256px] min-w-0 bg-white p-3 sm:p-5 rounded-[16px] border border-[#E5E7EB] group hover:border-[#D9AD2B]/50 transition-colors flex flex-col items-center text-center">
                                                   {editingStaffId === m._id ? (
                                                       <div className="w-full h-full flex flex-col justify-center gap-2">
                                                           <input 
@@ -1034,7 +1034,7 @@ export function SalonManagementPage() {
                                                               placeholder="Experience (years)"
                                                           />
                                                           <div className="flex gap-2">
-                                                              <button onClick={() => handleUpdateStaff(m._id)} className="flex-1 bg-[#1a1a1a] text-white py-2 rounded-xl text-xs font-bold hover:bg-black transition-all flex items-center justify-center gap-2">
+                                                              <button onClick={() => handleUpdateStaff(m._id)} className="flex-1 bg-[#111B32] text-white py-2 rounded-xl text-xs font-bold hover:bg-black transition-all flex items-center justify-center gap-2">
                                                                   <Save size={14} /> Save
                                                               </button>
                                                               <button onClick={() => setEditingStaffId(null)} className="px-4 bg-gray-100 rounded-xl text-gray-500 hover:bg-gray-200 transition-all font-bold text-xs"><X size={14} /></button>
@@ -1046,13 +1046,13 @@ export function SalonManagementPage() {
                                                               <button type="button" aria-label={`Delete ${m.name}`} onClick={() => handleDeleteStaff(m._id)} className="rounded-md p-1 sm:p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-600"><Trash2 size={14} /></button>
                                                           </div>
                                                           <div className="relative mb-2.5 sm:mb-4 mt-1">
-                                                              {m.profilePic ? <img src={m.profilePic} alt={m.name} className="size-16 sm:size-20 rounded-full border-2 border-amber-100 object-cover" /> : <div className="size-16 sm:size-20 rounded-full bg-gradient-to-br from-[#1a1a1a] to-gray-700 flex items-center justify-center text-white text-xl sm:text-2xl font-semibold border-2 border-[#D4AF37]/40">{(m.name || "?").split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase()}</div>}
+                                                              {m.profilePic ? <img src={m.profilePic} alt={m.name} className="size-16 sm:size-20 rounded-full border-2 border-amber-100 object-cover" /> : <div className="size-16 sm:size-20 rounded-full bg-gradient-to-br from-[#111B32] to-gray-700 flex items-center justify-center text-white text-xl sm:text-2xl font-semibold border-2 border-[#D9AD2B]/40">{(m.name || "?").split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase()}</div>}
                                                           </div>
                                                           <h3 className="w-full truncate text-xs sm:text-sm font-semibold leading-5 text-gray-900">{m.name}</h3>
                                                           <p className="mt-0.5 w-full truncate text-[11px] sm:text-xs font-medium text-[#B88A16]">{formatLabel(m.role, "Stylist")}</p>
                                                           {Number(m.experience) > 0 ? <span className="mt-1.5 sm:mt-2 inline-flex items-center gap-1 rounded-full border border-gray-100 bg-gray-50 px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium text-gray-600"><Award size={11} className="text-orange-500" />{Number(m.experience)} yrs exp</span> : <span className="mt-1.5 sm:mt-2 text-[10px] sm:text-[11px] text-gray-400">Experience not provided</span>}
                                                           {!(Number(m.experience) > 0) && m.skills?.length > 0 && <div className="mt-1.5 sm:mt-2 flex max-h-8 flex-wrap justify-center gap-1 overflow-hidden">{m.skills.slice(0, 2).map((skill, index) => <span key={`${skill}-${index}`} className="max-w-full truncate rounded-full border border-amber-100 bg-amber-50 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-medium text-amber-800">{formatLabel(skill)}</span>)}</div>}
-                                                          <button type="button" onClick={() => { setEditingStaffId(m._id); setEditStaffForm({ name: m.name, role: m.role, experience: String(m.experience ?? ""), skills: m.skills?.join(", ") || "" }); }} className="mt-auto inline-flex min-h-8 w-full items-center justify-center gap-1 sm:gap-1.5 rounded-lg bg-[#1a1a1a] px-2 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-white hover:bg-black"><Edit2 size={12} className="text-[#D4AF37]" />Edit Profile</button>
+                                                          <button type="button" onClick={() => { setEditingStaffId(m._id); setEditStaffForm({ name: m.name, role: m.role, experience: String(m.experience ?? ""), skills: m.skills?.join(", ") || "" }); }} className="mt-auto inline-flex min-h-8 w-full items-center justify-center gap-1 sm:gap-1.5 rounded-lg bg-[#111B32] px-2 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-white hover:bg-black"><Edit2 size={12} className="text-[#D9AD2B]" />Edit Profile</button>
                                                       </>
                                                   )}
                                               </div>

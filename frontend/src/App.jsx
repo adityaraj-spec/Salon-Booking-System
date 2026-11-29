@@ -35,7 +35,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx').then(m => ({ 
  */
 const PageLoader = () => (
   <div className="fixed top-0 left-0 right-0 h-1 z-[9999] overflow-hidden">
-    <div className="h-full bg-[#D4AF37] animate-shimmer" style={{ width: '40%', background: 'linear-gradient(to right, transparent, #D4AF37, transparent)' }}></div>
+    <div className="h-full bg-[#D9AD2B] animate-shimmer" style={{ width: '40%', background: 'linear-gradient(to right, transparent, #D9AD2B, transparent)' }}></div>
   </div>
 );
 

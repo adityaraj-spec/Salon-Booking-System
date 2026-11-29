@@ -157,9 +157,9 @@ export function VerifyEmailPage() {
 
                     {/* Logo */}
                     <div className="flex justify-center items-center gap-2.5 mb-8">
-                        <img src="/logo.jpg" alt="SalonNow" className="w-10 h-10 rounded-full object-cover shadow-sm border border-[#D4AF37]/30" />
+                        <img src="/logo.jpg" alt="SalonNow" className="w-10 h-10 rounded-full object-cover shadow-sm border border-[#D9AD2B]/30" />
                         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
-                            Salon<span className="text-[#D4AF37]">Now</span>
+                            Salon<span className="text-[#D9AD2B]">Now</span>
                         </h1>
                     </div>
 
@@ -171,8 +171,8 @@ export function VerifyEmailPage() {
                                     <CheckCircle size={36} className="text-green-500" />
                                 </div>
                             ) : (
-                                <div className="w-16 h-16 bg-[#f9f5e8] border-2 border-[#D4AF37] rounded-full flex items-center justify-center">
-                                    <MailCheck size={32} className="text-[#D4AF37]" />
+                                <div className="w-16 h-16 bg-[#f9f5e8] border-2 border-[#D9AD2B] rounded-full flex items-center justify-center">
+                                    <MailCheck size={32} className="text-[#D9AD2B]" />
                                 </div>
                             )}
                         </div>
@@ -216,9 +216,9 @@ export function VerifyEmailPage() {
                                             value={digit}
                                             onChange={(e) => handleDigitChange(index, e.target.value)}
                                             onKeyDown={(e) => handleKeyDown(index, e)}
-                                            className="w-11 h-12 sm:w-13 sm:h-14 text-center text-xl sm:text-2xl font-bold border-2 rounded-lg text-[#1a1a1a] 
+                                            className="w-11 h-12 sm:w-13 sm:h-14 text-center text-xl sm:text-2xl font-bold border-2 rounded-lg text-[#111B32] 
                                                        transition-all duration-200 outline-none
-                                                       border-gray-200 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/30
+                                                       border-gray-200 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/30
                                                        bg-white shadow-sm"
                                             autoFocus={index === 0}
                                         />
@@ -238,7 +238,7 @@ export function VerifyEmailPage() {
                             <button
                                 type="submit"
                                 disabled={loading || code.join("").length !== 4}
-                                className="w-full bg-[#1a1a1a] hover:bg-black text-white font-medium py-3.5 rounded-xl 
+                                className="w-full bg-[#111B32] hover:bg-black text-white font-medium py-3.5 rounded-xl 
                                            transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed
                                            flex items-center justify-center gap-2"
                             >
@@ -273,7 +273,7 @@ export function VerifyEmailPage() {
                                         onClick={handleResend}
                                         disabled={resendLoading}
                                         className="inline-flex items-center gap-2 text-sm font-semibold 
-                                                   text-[#D4AF37] hover:text-[#b8942e] px-3.5 py-1.5 rounded-lg hover:bg-amber-50/50
+                                                   text-[#D9AD2B] hover:text-[#b8942e] px-3.5 py-1.5 rounded-lg hover:bg-amber-50/50
                                                    disabled:text-gray-400 disabled:cursor-not-allowed
                                                    transition-all"
                                     >
@@ -305,7 +305,7 @@ export function VerifyEmailPage() {
                                 Redirecting you to your account setup...
                             </p>
                             <div className="flex justify-center">
-                                <div className="w-6 h-6 border-2 border-[#D4AF37]/30 border-t-[#D4AF37] rounded-full animate-spin" />
+                                <div className="w-6 h-6 border-2 border-[#D9AD2B]/30 border-t-[#D9AD2B] rounded-full animate-spin" />
                             </div>
                         </div>
                     )}
@@ -313,19 +313,19 @@ export function VerifyEmailPage() {
             </div>
 
             {/* RIGHT SIDE: DECORATIVE PANEL */}
-            <div className="hidden md:flex flex-col items-center justify-center bg-[#1a1a1a] relative overflow-hidden">
+            <div className="hidden md:flex flex-col items-center justify-center bg-[#111B32] relative overflow-hidden">
                 {/* Background decorative circles */}
-                <div className="absolute top-[-80px] right-[-80px] w-64 h-64 bg-[#D4AF37]/10 rounded-full" />
-                <div className="absolute bottom-[-60px] left-[-60px] w-48 h-48 bg-[#D4AF37]/10 rounded-full" />
+                <div className="absolute top-[-80px] right-[-80px] w-64 h-64 bg-[#D9AD2B]/10 rounded-full" />
+                <div className="absolute bottom-[-60px] left-[-60px] w-48 h-48 bg-[#D9AD2B]/10 rounded-full" />
 
                 <div className="relative z-10 text-center px-12">
                     {/* Gold icon */}
-                    <div className="w-20 h-20 bg-[#D4AF37]/20 border-2 border-[#D4AF37] rounded-full flex items-center justify-center mx-auto mb-8">
-                        <MailCheck size={36} className="text-[#D4AF37]" />
+                    <div className="w-20 h-20 bg-[#D9AD2B]/20 border-2 border-[#D9AD2B] rounded-full flex items-center justify-center mx-auto mb-8">
+                        <MailCheck size={36} className="text-[#D9AD2B]" />
                     </div>
 
                     <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-4">
-                        Almost <span className="text-[#D4AF37]">There!</span>
+                        Almost <span className="text-[#D9AD2B]">There!</span>
                     </h2>
                     <p className="text-gray-400 text-sm leading-relaxed max-w-xs mx-auto mb-8">
                         Verifying your email keeps your account secure and ensures you receive important booking confirmations.
@@ -339,7 +339,7 @@ export function VerifyEmailPage() {
                             { step: "3", text: "Start booking your appointments" }
                         ].map(({ step, text }) => (
                             <div key={step} className="flex items-center gap-3">
-                                <div className="w-8 h-8 bg-[#D4AF37] text-[#1a1a1a] rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">
+                                <div className="w-8 h-8 bg-[#D9AD2B] text-[#111B32] rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">
                                     {step}
                                 </div>
                                 <span className="text-gray-300 text-sm">{text}</span>

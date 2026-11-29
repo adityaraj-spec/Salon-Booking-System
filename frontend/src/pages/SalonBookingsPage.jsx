@@ -271,7 +271,7 @@ export function SalonBookingsPage() {
                             email: paymentBooking.customer?.email || "",
                             contact: paymentBooking.customer?.phonenumber || "",
                         },
-                        theme: { color: "#D4AF37" },
+                        theme: { color: "#D9AD2B" },
                         handler: async (response) => {
                             try {
                                 // Step 4: Verify signature
@@ -383,7 +383,7 @@ export function SalonBookingsPage() {
     }
 
     return (
-        <div className="owner-queue-page min-h-screen bg-[#fafafa] pt-3 md:pt-5 pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="owner-queue-page min-h-screen bg-[#F8F9FC] pt-3 md:pt-5 pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <div className="space-y-6">
 
                 {/* HEADER & QUEUE STATUS BAR */}
@@ -410,7 +410,7 @@ export function SalonBookingsPage() {
                     <div className="flex items-center gap-3 flex-nowrap">
                         {/* Queue Stats Chip */}
                         <div className="flex items-center gap-2.5 bg-white border border-[#E5E7EB] px-3.5 py-2 rounded-[14px] shrink-0">
-                            <Users size={16} className="text-[#D4AF37] shrink-0" />
+                            <Users size={16} className="text-[#D9AD2B] shrink-0" />
                             <div className="text-left">
                                 <p className="text-[10px] font-semibold text-gray-500 leading-none whitespace-nowrap">Seats Available</p>
                                 <p className="text-sm font-bold text-emerald-700 mt-0.5 whitespace-nowrap">
@@ -440,7 +440,7 @@ export function SalonBookingsPage() {
                         onClick={() => setActiveTab("queue")}
                         className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ease-out hover:scale-[1.01] active:scale-[0.98] flex items-center gap-2 ${
                             activeTab === "queue"
-                                ? "bg-[#1a1a1a] text-white shadow-md"
+                                ? "bg-[#111B32] text-white shadow-md"
                                 : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
                         }`}
                     >
@@ -452,7 +452,7 @@ export function SalonBookingsPage() {
                         onClick={() => setActiveTab("requests")}
                         className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ease-out hover:scale-[1.01] active:scale-[0.98] flex items-center gap-2 relative ${
                             activeTab === "requests"
-                                ? "bg-[#1a1a1a] text-white shadow-md"
+                                ? "bg-[#111B32] text-white shadow-md"
                                 : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
                         }`}
                     >
@@ -467,7 +467,7 @@ export function SalonBookingsPage() {
                         onClick={() => setActiveTab("history")}
                         className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ease-out hover:scale-[1.01] active:scale-[0.98] flex items-center gap-2 ${
                             activeTab === "history"
-                                ? "bg-[#1a1a1a] text-white shadow-md"
+                                ? "bg-[#111B32] text-white shadow-md"
                                 : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
                         }`}
                     >
@@ -594,7 +594,7 @@ export function SalonBookingsPage() {
                                                     type="button"
                                                     disabled={actionLoadingId === req._id}
                                                     onClick={() => handleAcceptRequest(req._id)}
-                                                    className="h-10 min-h-[40px] px-4 rounded-xl bg-[#D4AF37] hover:bg-[#B8962E] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+                                                    className="h-10 min-h-[40px] px-4 rounded-xl bg-[#D9AD2B] hover:bg-[#B99422] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
                                                 >
                                                     {actionLoadingId === req._id ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle size={14} />}
                                                     <span>Accept</span>
@@ -756,7 +756,7 @@ export function SalonBookingsPage() {
                                             className="flex items-center justify-between py-2.5 sm:py-3 px-3.5 sm:px-4 bg-white rounded-[12px] border border-[#E5E7EB] text-xs sm:text-sm hover:border-[#D1D5DB] transition-colors min-h-[44px]"
                                         >
                                             <div className="flex items-center gap-2.5 min-w-0 pr-3">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] shrink-0" />
+                                                <span className="w-1.5 h-1.5 rounded-full bg-[#D9AD2B] shrink-0" />
                                                 <span className="font-medium text-[#0F172A] truncate">
                                                     {s.name || s}
                                                 </span>
@@ -779,7 +779,7 @@ export function SalonBookingsPage() {
                                 </div>
                                 <div className="pt-3 border-t border-[#E8E1CD] flex justify-between items-center">
                                     <span className="font-semibold text-gray-900 text-sm sm:text-base">Total amount</span>
-                                    <span className="text-xl sm:text-2xl font-extrabold text-[#D4AF37] tracking-tight">
+                                    <span className="text-xl sm:text-2xl font-extrabold text-[#D9AD2B] tracking-tight">
                                         ₹{detailsBooking.totalAmount ?? 0}
                                     </span>
                                 </div>
@@ -838,11 +838,11 @@ export function SalonBookingsPage() {
                                         onClick={() => setPaymentMethod(m.id)}
                                         className={`p-3 rounded-xl border text-center flex flex-col items-center gap-1.5 transition-all ${
                                             paymentMethod === m.id
-                                                ? "border-[#D4AF37] bg-[#FDFAF0] text-[#1a1a1a] font-bold"
+                                                ? "border-[#D9AD2B] bg-[#FDFAF0] text-[#111B32] font-bold"
                                                 : "border-[#E5E7EB] bg-white text-gray-500 hover:border-[#9CA3AF]"
                                         }`}
                                     >
-                                        <m.icon size={18} className={paymentMethod === m.id ? "text-[#D4AF37]" : "text-gray-400"} />
+                                        <m.icon size={18} className={paymentMethod === m.id ? "text-[#D9AD2B]" : "text-gray-400"} />
                                         <span className="text-xs leading-tight">{m.label}</span>
                                     </button>
                                 ))}
@@ -929,21 +929,21 @@ export function SalonBookingsPage() {
                                                 onClick={() => setSelectedExtraServiceId(service._id)}
                                                 className={`w-full p-3 rounded-xl border text-left flex items-center justify-between transition-all ${
                                                     isSelected
-                                                        ? "border-[#D4AF37] bg-amber-50/70 text-gray-900 font-bold shadow-sm ring-1 ring-[#D4AF37]/30"
+                                                        ? "border-[#D9AD2B] bg-amber-50/70 text-gray-900 font-bold shadow-sm ring-1 ring-[#D9AD2B]/30"
                                                         : "border-gray-100 hover:border-gray-200 bg-white"
                                                 }`}
                                             >
                                                 <div>
                                                     <span className="text-sm font-semibold block">{service.name}</span>
                                                     <span className="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
-                                                        <Clock size={10} className="text-[#D4AF37]" />
+                                                        <Clock size={10} className="text-[#D9AD2B]" />
                                                         ~{service.durationMin || service.duration || 30} mins
                                                     </span>
                                                 </div>
                                                 <div className="text-right flex items-center gap-2">
                                                     <span className="text-sm font-bold text-gray-900">+₹{service.price}</span>
                                                     <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                                                        isSelected ? "bg-[#D4AF37] border-[#D4AF37] text-white" : "border-gray-300"
+                                                        isSelected ? "bg-[#D9AD2B] border-[#D9AD2B] text-white" : "border-gray-300"
                                                     }`}>
                                                         {isSelected && <CheckCircle size={10} />}
                                                     </div>
@@ -988,7 +988,7 @@ export function SalonBookingsPage() {
                                 onClick={handleAddExtraServiceSubmit}
                                 className={`flex-1 py-3 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md ${
                                     selectedExtraServiceId && !extraServiceLoading
-                                        ? "bg-[#D4AF37] hover:bg-[#B8962E]"
+                                        ? "bg-[#D9AD2B] hover:bg-[#B99422]"
                                         : "bg-gray-300 cursor-not-allowed shadow-none"
                                 }`}
                             >

@@ -13,7 +13,7 @@ export function Notification() {
     const textColor = type === "success" ? "text-green-800" : 
                       type === "info" ? "text-amber-800" : "text-red-800";
     const iconColor = type === "success" ? "text-green-500" : 
-                      type === "info" ? "text-[#D4AF37]" : "text-red-500";
+                      type === "info" ? "text-[#D9AD2B]" : "text-red-500";
 
     return (
         <div className="fixed top-24 left-1/2 -translate-x-1/2 z-[100] animate-in fade-in slide-in-from-top-5 duration-300 px-4 w-full flex justify-center pointer-events-none">

@@ -14,7 +14,7 @@ export function StateCitySelector({
     className = "",
     gridCols = "grid-cols-1 sm:grid-cols-2",
     labelClassName = "block text-sm font-medium text-gray-700 mb-2",
-    inputClassName = "w-full bg-white border border-gray-300 rounded-lg p-3 sm:py-2.5 sm:px-4 text-gray-800 text-sm font-medium focus:outline-none focus:ring-2 focus:border-[#D4AF37] focus:ring-[#D4AF37]/20 transition-all pr-10 shadow-2xs",
+    inputClassName = "w-full bg-white border border-gray-300 rounded-lg p-3 sm:py-2.5 sm:px-4 text-gray-800 text-sm font-medium focus:outline-none focus:ring-2 focus:border-[#D9AD2B] focus:ring-[#D9AD2B]/20 transition-all pr-10 shadow-2xs",
 }) {
     const allStates = State.getStatesOfCountry("IN");
 
@@ -163,12 +163,12 @@ export function StateCitySelector({
                                         onClick={() => handleSelectState(st)}
                                         className={`w-full text-left px-4 py-2.5 text-sm transition-colors flex items-center justify-between border-b border-gray-50 last:border-0 ${
                                             isSelected
-                                                ? "bg-[#D4AF37]/10 text-gray-900 font-semibold"
+                                                ? "bg-[#D9AD2B]/10 text-gray-900 font-semibold"
                                                 : "text-gray-700 hover:bg-gray-50"
                                         }`}
                                     >
                                         <span>{st.name}</span>
-                                        {isSelected && <Check size={14} className="text-[#D4AF37]" />}
+                                        {isSelected && <Check size={14} className="text-[#D9AD2B]" />}
                                     </button>
                                 );
                             })
@@ -240,12 +240,12 @@ export function StateCitySelector({
                                         onClick={() => handleSelectCity(ct)}
                                         className={`w-full text-left px-4 py-2.5 text-sm transition-colors flex items-center justify-between border-b border-gray-50 last:border-0 ${
                                             isSelected
-                                                ? "bg-[#D4AF37]/10 text-gray-900 font-semibold"
+                                                ? "bg-[#D9AD2B]/10 text-gray-900 font-semibold"
                                                 : "text-gray-700 hover:bg-gray-50"
                                         }`}
                                     >
                                         <span>{ct.name}</span>
-                                        {isSelected && <Check size={14} className="text-[#D4AF37]" />}
+                                        {isSelected && <Check size={14} className="text-[#D9AD2B]" />}
                                     </button>
                                 );
                             })

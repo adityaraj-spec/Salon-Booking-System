@@ -103,7 +103,7 @@ function StaffSection({ staff, salonId, navigate, user, formatLabel }) {
                     return (
                         <div
                             key={member._id}
-                            className="group shrink-0 w-[170px] sm:w-[190px] bg-white border border-[#E5E7EB] rounded-[16px] p-3.5 sm:p-4 flex flex-col items-center text-center hover:border-[#D4AF37]/50 transition-all duration-200"
+                            className="group shrink-0 w-[170px] sm:w-[190px] bg-white border border-[#E5E7EB] rounded-[16px] p-3.5 sm:p-4 flex flex-col items-center text-center hover:border-[#D9AD2B]/50 transition-all duration-200"
                         >
                             {/* Photo / Avatar */}
                             <div className="relative mb-2.5">
@@ -111,10 +111,10 @@ function StaffSection({ staff, salonId, navigate, user, formatLabel }) {
                                     <img
                                         src={member.profilePic}
                                         alt={member.name}
-                                        className="w-20 h-20 rounded-full object-cover border-2 border-gray-100 group-hover:border-[#D4AF37]/40 transition-all"
+                                        className="w-20 h-20 rounded-full object-cover border-2 border-gray-100 group-hover:border-[#D9AD2B]/40 transition-all"
                                     />
                                 ) : (
-                                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#1a1a1a] to-[#3a3a3a] flex items-center justify-center text-white font-sans font-bold text-2xl border-2 border-[#D4AF37]/20 group-hover:border-[#D4AF37]/50 transition-all shadow-lg">
+                                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#111B32] to-[#3a3a3a] flex items-center justify-center text-white font-sans font-bold text-2xl border-2 border-[#D9AD2B]/20 group-hover:border-[#D9AD2B]/50 transition-all shadow-lg">
                                         {initials}
                                     </div>
                                 )}
@@ -123,12 +123,12 @@ function StaffSection({ staff, salonId, navigate, user, formatLabel }) {
                             </div>
 
                             {/* Name */}
-                            <h4 className="font-semibold text-[#1a1a1a] text-sm leading-tight mb-1 truncate w-full">
+                            <h4 className="font-semibold text-[#111B32] text-sm leading-tight mb-1 truncate w-full">
                                 {member.name}
                             </h4>
 
                             {/* Specialization */}
-                            <p className="text-xs text-[#D4AF37] font-semibold mb-2 truncate w-full">
+                            <p className="text-xs text-[#D9AD2B] font-semibold mb-2 truncate w-full">
                                 {specialization}
                             </p>
 
@@ -154,9 +154,9 @@ function StaffSection({ staff, salonId, navigate, user, formatLabel }) {
                             <button
                                 type="button"
                                 onClick={(e) => handleBookWith(e, member)}
-                                className="w-full py-2 rounded-xl text-xs font-bold bg-[#1a1a1a] text-white hover:bg-black active:scale-95 transition-all shadow-sm flex items-center justify-center gap-1.5"
+                                className="w-full py-2 rounded-xl text-xs font-bold bg-[#111B32] text-white hover:bg-black active:scale-95 transition-all shadow-sm flex items-center justify-center gap-1.5"
                             >
-                                <Scissors size={12} className="text-[#D4AF37]" />
+                                <Scissors size={12} className="text-[#D9AD2B]" />
                                 <span>Book with {member.name.split(' ')[0]}</span>
                             </button>
                         </div>
@@ -251,7 +251,7 @@ function BeforeAfterCard({ item }) {
                             event.currentTarget.src = salonPlaceholder;
                         }}
                     />
-                    <span className="absolute top-3 left-3 bg-[#1a1a1a]/80 backdrop-blur-md text-[#D4AF37] text-[11px] font-semibold px-2 py-0.5 rounded-full z-10">
+                    <span className="absolute top-3 left-3 bg-[#111B32]/80 backdrop-blur-md text-[#D9AD2B] text-[11px] font-semibold px-2 py-0.5 rounded-full z-10">
                         Before
                     </span>
                 </div>
@@ -261,7 +261,7 @@ function BeforeAfterCard({ item }) {
                     className="absolute top-0 bottom-0 w-0.5 bg-white shadow-lg pointer-events-none"
                     style={{ left: `${sliderPos}%` }}
                 >
-                    <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white shadow-md border-2 border-[#D4AF37] flex items-center justify-center text-[#1a1a1a]">
+                    <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white shadow-md border-2 border-[#D9AD2B] flex items-center justify-center text-[#111B32]">
                         <div className="flex gap-0.5">
                             <ChevronLeft size={12} strokeWidth={3} className="text-gray-600" />
                             <ChevronRight size={12} strokeWidth={3} className="text-gray-600" />
@@ -285,7 +285,7 @@ function BeforeAfterCard({ item }) {
             <div className="p-4 flex flex-col gap-1.5 flex-1 justify-between bg-white">
                 <div>
                     <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-semibold text-[#D4AF37] bg-amber-50 px-2 py-0.5 rounded-md inline-block truncate max-w-[190px]">
+                        <span className="text-[11px] font-semibold text-[#D9AD2B] bg-amber-50 px-2 py-0.5 rounded-md inline-block truncate max-w-[190px]">
                             {item.serviceName || "Makeover"}
                         </span>
                         {item.stylistName && (
@@ -305,7 +305,7 @@ function BeforeAfterCard({ item }) {
                     <button
                         type="button"
                         onClick={() => setSliderPos(sliderPos > 50 ? 5 : 95)}
-                        className="text-[#1a1a1a] hover:text-[#D4AF37] font-semibold underline text-[11px]"
+                        className="text-[#111B32] hover:text-[#D9AD2B] font-semibold underline text-[11px]"
                     >
                         {sliderPos > 50 ? "Show Before" : "Show After"}
                     </button>
@@ -331,7 +331,7 @@ function TransformationGallerySection({ photos = [], transformationGallery = [] 
             <div className="flex items-center justify-between mb-3 lg:mb-5">
                 <div>
                     <div className="flex items-center gap-2">
-                        <Sparkles size={18} className="text-[#D4AF37]" />
+                        <Sparkles size={18} className="text-[#D9AD2B]" />
                         <h3 className="text-xl font-bold text-gray-900 tracking-tight">Our Work</h3>
                     </div>
                     <p className="text-sm text-gray-500 mt-1">
@@ -853,7 +853,7 @@ export function Shop() {
                 <div className="p-3.5 bg-white border border-[#E5E7EB] rounded-[12px] text-xs">
                     <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2 text-gray-600 font-medium shrink-0">
-                            <Clock size={15} className="text-[#D4AF37] shrink-0" />
+                            <Clock size={15} className="text-[#D9AD2B] shrink-0" />
                             <span>Opening Hours</span>
                         </div>
                         <span className="font-semibold text-gray-900 text-right whitespace-nowrap text-xs">
@@ -915,9 +915,9 @@ export function Shop() {
                 {user?._id === salon?.owner && (
                     <NavLink 
                         to="/salon/manage" 
-                        className="inline-flex items-center gap-2.5 px-5 py-2.5 bg-[#1a1a1a] text-white rounded-xl text-xs font-bold hover:bg-black transition-all shadow-xl shadow-black/10 hover:scale-105"
+                        className="inline-flex items-center gap-2.5 px-5 py-2.5 bg-[#111B32] text-white rounded-xl text-xs font-bold hover:bg-black transition-all shadow-xl shadow-black/10 hover:scale-105"
                     >
-                        <Settings size={14} className="text-[#D4AF37]" />
+                        <Settings size={14} className="text-[#D9AD2B]" />
                         Manage This Salon
                     </NavLink>
                 )}
@@ -961,13 +961,13 @@ export function Shop() {
                         </div>
                         <span className="hidden md:inline text-gray-300">•</span>
                         <div className="flex items-center gap-1">
-                            <MapPin className="w-4 h-4 text-[#D4AF37]" />
-                            <span className="text-[#1a1a1a] font-medium">{salon.city}, India</span>
+                            <MapPin className="w-4 h-4 text-[#D9AD2B]" />
+                            <span className="text-[#111B32] font-medium">{salon.city}, India</span>
                         </div>
                         <span className="hidden md:inline text-gray-300">•</span>
                         <div className="flex items-center gap-1">
-                            <Clock className="w-4 h-4 text-[#D4AF37]" />
-                            <span className="text-[#1a1a1a] font-medium">
+                            <Clock className="w-4 h-4 text-[#D9AD2B]" />
+                            <span className="text-[#111B32] font-medium">
                                 {salon.openingHours && salon.closingHours
                                     ? `${salon.openingHours} - ${salon.closingHours}`
                                     : "Hours not provided"}
@@ -1059,9 +1059,9 @@ export function Shop() {
                             type="button"
                             aria-label="Show all salon photos"
                             onClick={() => { setLightboxIndex(0); setLightboxOpen(true); }}
-                            className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 bg-white/95 hover:bg-white backdrop-blur-sm text-[#1a1a1a] font-bold text-xs px-4 py-2.5 rounded-xl shadow-lg border border-gray-200 hover:border-gray-300 transition-all active:scale-95 hover:shadow-xl"
+                            className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 bg-white/95 hover:bg-white backdrop-blur-sm text-[#111B32] font-bold text-xs px-4 py-2.5 rounded-xl shadow-lg border border-gray-200 hover:border-gray-300 transition-all active:scale-95 hover:shadow-xl"
                         >
-                            <Images size={14} className="text-[#D4AF37]" />
+                            <Images size={14} className="text-[#D9AD2B]" />
                             Show all {displayImages.length} photo{displayImages.length !== 1 ? 's' : ''}
                         </button>
                     </div>
@@ -1151,19 +1151,19 @@ export function Shop() {
                     {/* Rating Card */}
                     <div className="bg-white border border-[#E5E7EB] rounded-[14px] p-4 flex justify-between items-start h-fit">
                         <div className="flex flex-col">
-                            <span className="font-bold text-[#1a1a1a] text-base leading-tight">
+                            <span className="font-bold text-[#111B32] text-base leading-tight">
                                 {salon.rating >= 4.5 ? "Excellent" : salon.rating >= 4 ? "Very Good" : salon.rating > 0 ? "Good" : "New"}
                             </span>
                             <span className="text-xs text-gray-500">{reviews.length || 0} reviews</span>
                         </div>
-                        <div className="bg-[#1a1a1a] text-[#D4AF37] w-9 h-9 rounded-t-lg rounded-br-lg flex items-center justify-center font-bold text-sm">
+                        <div className="bg-[#111B32] text-[#D9AD2B] w-9 h-9 rounded-t-lg rounded-br-lg flex items-center justify-center font-bold text-sm">
                             {salon.rating > 0 ? salon.rating.toFixed(1) : "New"}
                         </div>
                     </div>
 
                     {/* Location Preview Card */}
                     <div
-                        className="flex-1 overflow-hidden rounded-[14px] border border-[#E5E7EB] relative group bg-white p-4 flex flex-col justify-between cursor-pointer hover:border-[#D4AF37]/50 transition-all"
+                        className="flex-1 overflow-hidden rounded-[14px] border border-[#E5E7EB] relative group bg-white p-4 flex flex-col justify-between cursor-pointer hover:border-[#D9AD2B]/50 transition-all"
                         onClick={() => document.getElementById('salon-location-section')?.scrollIntoView({ behavior: 'smooth' })}
                     >
                         <div className="flex-1 min-h-[280px] pointer-events-none">
@@ -1228,11 +1228,11 @@ export function Shop() {
                         </h2>
                         <p className="text-sm sm:text-base text-gray-600 font-medium flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1">
                             <span>Premium interior</span>
-                            <span className="text-[#D4AF37] font-bold">·</span>
+                            <span className="text-[#D9AD2B] font-bold">·</span>
                             <span>AC</span>
-                            <span className="text-[#D4AF37] font-bold">·</span>
+                            <span className="text-[#D9AD2B] font-bold">·</span>
                             <span>Waiting area</span>
-                            <span className="text-[#D4AF37] font-bold">·</span>
+                            <span className="text-[#D9AD2B] font-bold">·</span>
                             <span>Hygiene maintained</span>
                         </p>
                     </div>
@@ -1284,32 +1284,32 @@ export function Shop() {
                                             key={service._id} 
                                             className={`p-3.5 sm:p-4 bg-white border rounded-[14px] transition-all group flex justify-between items-center ${
                                                 inCart 
-                                                    ? 'border-[#D4AF37] bg-[#FDFAF0]' 
-                                                    : 'border-[#E5E7EB] hover:border-[#D4AF37]/50'
+                                                    ? 'border-[#D9AD2B] bg-[#FDFAF0]' 
+                                                    : 'border-[#E5E7EB] hover:border-[#D9AD2B]/50'
                                             }`}
                                         >
                                             <div className="min-w-0 flex-1 pr-3">
                                                 <div className="flex items-center gap-2 mb-1">
-                                                    <Scissors size={15} className="text-[#D4AF37] shrink-0" />
+                                                    <Scissors size={15} className="text-[#D9AD2B] shrink-0" />
                                                     <h4 className="text-base font-semibold text-gray-900 truncate">{formatServiceName(service.name)}</h4>
                                                 </div>
                                                 <p className="text-xs sm:text-sm font-normal leading-snug text-gray-600 line-clamp-2 mb-1.5">{service.description || "No service description provided."}</p>
                                                 <div className="flex items-center gap-2 text-xs text-gray-500">
                                                     <span className="inline-flex items-center gap-1 font-medium bg-gray-50 border border-gray-100 px-2 py-0.5 rounded-md text-gray-600">
-                                                        <Clock size={11} className="text-[#D4AF37]" />
+                                                        <Clock size={11} className="text-[#D9AD2B]" />
                                                         {duration} min
                                                     </span>
                                                 </div>
                                             </div>
                                             <div className="text-right shrink-0 flex flex-col justify-center items-end min-h-[50px]">
-                                                <p className="text-base font-sans font-bold text-[#1a1a1a] leading-none mb-2">₹{service.price}</p>
+                                                <p className="text-base font-sans font-bold text-[#111B32] leading-none mb-2">₹{service.price}</p>
                                                 <button
                                                     type="button"
                                                     onClick={() => handleToggleService(service)}
                                                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 active:scale-95 shadow-xs ${
                                                         inCart
-                                                            ? 'bg-[#D4AF37] text-white hover:bg-[#c59e2a]'
-                                                            : 'bg-gray-100 text-gray-800 hover:bg-[#1a1a1a] hover:text-white'
+                                                            ? 'bg-[#D9AD2B] text-white hover:bg-[#c59e2a]'
+                                                            : 'bg-gray-100 text-gray-800 hover:bg-[#111B32] hover:text-white'
                                                     }`}
                                                 >
                                                     {inCart ? (
@@ -1349,14 +1349,14 @@ export function Shop() {
                         <div className="flex gap-5">
                             <div className="p-3 bg-orange-50 rounded-xl text-[#e65c00] h-fit"><ShieldCheck size={28} /></div>
                             <div>
-                                <h3 className="text-base font-medium text-[#1a1a1a] mb-1">Verified Professional Salon</h3>
+                                <h3 className="text-base font-medium text-[#111B32] mb-1">Verified Professional Salon</h3>
                                 <p className="text-sm font-normal text-gray-600 leading-relaxed">Explore salon details, services, and customer reviews before booking.</p>
                             </div>
                         </div>
                         <div className="flex gap-5">
-                            <div className="p-3 bg-amber-50 rounded-xl text-[#D4AF37] h-fit"><Users size={28} /></div>
+                            <div className="p-3 bg-amber-50 rounded-xl text-[#D9AD2B] h-fit"><Users size={28} /></div>
                             <div>
-                                <h3 className="text-base font-medium text-[#1a1a1a] mb-1">Expert Stylists</h3>
+                                <h3 className="text-base font-medium text-[#111B32] mb-1">Expert Stylists</h3>
                                 <p className="text-sm font-normal text-gray-600 leading-relaxed">Browse available stylists and choose one for your service.</p>
                             </div>
                         </div>
@@ -1367,7 +1367,7 @@ export function Shop() {
                         <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-3">Location & Contact</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl">
                             <div className="flex items-start gap-3.5">
-                                <MapPin size={20} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                                <MapPin size={20} className="text-[#D9AD2B] shrink-0 mt-0.5" />
                                 <div className="min-w-0 text-sm">
                                     <p className="font-semibold text-gray-900">{salon.city}</p>
                                     <p className="text-gray-600 leading-relaxed mt-0.5">{formatAddress(salon.address)}</p>
@@ -1375,14 +1375,14 @@ export function Shop() {
                             </div>
                             {salon.owner && (
                                 <div className="flex items-start gap-3.5">
-                                    <Phone size={20} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                                    <Phone size={20} className="text-[#D9AD2B] shrink-0 mt-0.5" />
                                     <div className="min-w-0 text-sm">
                                         <p className="font-semibold text-gray-900">
                                             {salon.owner?.fullName ? `${salon.owner.fullName} (Salon Contact)` : "Contact Salon"}
                                         </p>
                                         <a 
                                             href={`tel:${salon.contactNumber || salon.owner?.phonenumber}`} 
-                                            className="inline-block text-[#8a6500] hover:text-[#D4AF37] font-semibold mt-0.5 hover:underline transition-colors"
+                                            className="inline-block text-[#8a6500] hover:text-[#D9AD2B] font-semibold mt-0.5 hover:underline transition-colors"
                                         >
                                             {salon.contactNumber || salon.owner?.phonenumber}
                                         </a>
@@ -1408,7 +1408,7 @@ export function Shop() {
 
                                 {/* Left: Overall Score */}
                                 <div className="flex flex-col items-center justify-center text-center sm:border-r sm:border-gray-100 sm:pr-10 shrink-0">
-                                    <span className="text-6xl font-sans font-black text-[#1a1a1a] leading-none">
+                                    <span className="text-6xl font-sans font-black text-[#111B32] leading-none">
                                         {salon.rating > 0 ? salon.rating.toFixed(1) : "—"}
                                     </span>
                                     <div className="flex items-center gap-0.5 mt-2">
@@ -1439,7 +1439,7 @@ export function Shop() {
                                                         className="h-full rounded-full transition-all duration-700"
                                                         style={{
                                                             width: `${pct}%`,
-                                                            backgroundColor: star >= 4 ? '#22c55e' : star === 3 ? '#D4AF37' : star === 2 ? '#f97316' : '#ef4444',
+                                                            backgroundColor: star >= 4 ? '#22c55e' : star === 3 ? '#D9AD2B' : star === 2 ? '#f97316' : '#ef4444',
                                                         }}
                                                     />
                                                 </div>
@@ -1461,12 +1461,12 @@ export function Shop() {
                                 reviews.map((rev) => (
                                     <div key={rev._id} className="group">
                                         <div className="flex gap-4 items-start">
-                                            <div className="w-12 h-12 rounded-full bg-[#1a1a1a] flex items-center justify-center text-white font-bold text-lg border-2 border-[#D4AF37]/30 shrink-0 capitalize">
+                                            <div className="w-12 h-12 rounded-full bg-[#111B32] flex items-center justify-center text-white font-bold text-lg border-2 border-[#D9AD2B]/30 shrink-0 capitalize">
                                                 {rev.user?.fullName?.charAt(0)}
                                             </div>
                                             <div className={rev.user?.fullName ? "flex-1" : "flex-1 text-gray-400 italic"}>
                                                 <div className="flex items-center justify-between mb-1">
-                                                    <h4 className="font-semibold text-sm text-[#1a1a1a]">{rev.user?.fullName || "Anonymous"}</h4>
+                                                    <h4 className="font-semibold text-sm text-[#111B32]">{rev.user?.fullName || "Anonymous"}</h4>
                                                     <div className="flex items-center gap-2">
                                                         <span className="text-xs text-gray-400 font-medium">{new Date(rev.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}</span>
                                                         
@@ -1517,7 +1517,7 @@ export function Shop() {
                                                         <Star key={i} size={12} className={i < rev.rating ? "fill-yellow-400 text-yellow-400" : "text-gray-200"} />
                                                     ))}
                                                 </div>
-                                                <p className="text-gray-600 text-[15px] leading-relaxed italic border-l-2 border-[#D4AF37]/20 pl-4 py-1 bg-white/50 rounded-r-lg group-hover:bg-white/80 transition-colors">
+                                                <p className="text-gray-600 text-[15px] leading-relaxed italic border-l-2 border-[#D9AD2B]/20 pl-4 py-1 bg-white/50 rounded-r-lg group-hover:bg-white/80 transition-colors">
                                                     "{rev.reviewText}"
                                                 </p>
                                             </div>
@@ -1547,7 +1547,7 @@ export function Shop() {
                                                         aria-label={`Rate ${star} out of 5`}
                                                         aria-pressed={rating === star}
                                                         onClick={() => setRating(star)}
-                                                        className={`p-2 rounded-xl transition-all ${rating >= star ? "text-[#D4AF37] bg-orange-50/50" : "text-gray-200 bg-gray-50/30"}`}
+                                                        className={`p-2 rounded-xl transition-all ${rating >= star ? "text-[#D9AD2B] bg-orange-50/50" : "text-gray-200 bg-gray-50/30"}`}
                                                     >
                                                         <Star size={24} className={rating >= star ? "fill-current" : ""} />
                                                     </button>
@@ -1558,7 +1558,7 @@ export function Shop() {
                                             <label htmlFor="review-text" className="ui-label">Your Experience</label>
                                             <textarea 
                                                 id="review-text"
-                                                className="w-full bg-gray-50 border border-gray-100 rounded-xl p-5 text-sm focus:ring-2 focus:ring-[#D4AF37]/20 outline-none transition-all h-32"
+                                                className="w-full bg-gray-50 border border-gray-100 rounded-xl p-5 text-sm focus:ring-2 focus:ring-[#D9AD2B]/20 outline-none transition-all h-32"
                                                 placeholder="Share your experience at this salon..."
                                                 value={reviewText}
                                                 onChange={(e) => setReviewText(e.target.value)}
@@ -1567,7 +1567,7 @@ export function Shop() {
                                         {reviewError && <p className="text-red-500 text-xs font-bold">{reviewError}</p>}
                                         <button 
                                             disabled={isSubmitting}
-                                            className="bg-[#1a1a1a] text-white px-8 py-3.5 rounded-xl font-bold text-sm hover:bg-black transition-colors flex items-center gap-2 group disabled:opacity-50 mx-auto md:mx-0"
+                                            className="bg-[#111B32] text-white px-8 py-3.5 rounded-xl font-bold text-sm hover:bg-black transition-colors flex items-center gap-2 group disabled:opacity-50 mx-auto md:mx-0"
                                         >
                                             {isSubmitting ? "Posting..." : "Post Review"}
                                             <Send size={16} className="group-hover:translate-x-1 transition-transform" />
@@ -1584,7 +1584,7 @@ export function Shop() {
                                 <MessageSquare className="w-12 h-12 text-gray-300 mx-auto mb-4" />
                                 <h4 className="text-lg font-semibold text-gray-900">Want to share your experience?</h4>
                                 <p className="text-gray-500 text-sm mb-6">Please log in to leave a rating and review for this salon.</p>
-                                <NavLink to="/login" className="inline-block bg-[#1a1a1a] text-white px-8 py-3 rounded-xl font-bold text-sm hover:bg-black transition-colors">Login to Review</NavLink>
+                                <NavLink to="/login" className="inline-block bg-[#111B32] text-white px-8 py-3 rounded-xl font-bold text-sm hover:bg-black transition-colors">Login to Review</NavLink>
                             </div>
                         )}
                     </div>
@@ -1606,7 +1606,7 @@ export function Shop() {
                                 <div className="flex items-center gap-1.5 text-base font-bold text-gray-900 justify-end">
                                     <Star className="w-4 h-4 fill-yellow-400 text-yellow-400 border-none" /> {salon.rating || "NEW"}
                                 </div>
-                                <p className="text-xs text-[#D4AF37] font-semibold mt-0.5">Top Rated Studio</p>
+                                <p className="text-xs text-[#D9AD2B] font-semibold mt-0.5">Top Rated Studio</p>
                             </div>
                         </div>
 
@@ -1622,18 +1622,18 @@ export function Shop() {
                             disabled={!salon.isOpen}
                             className={`w-full font-bold py-3 sm:py-3.5 rounded-xl transition-all active:scale-[0.98] shadow-md text-sm sm:text-base flex items-center justify-center gap-2 ${
                                 salon.isOpen 
-                                    ? 'bg-[#1a1a1a] text-white hover:bg-black shadow-black/10' 
+                                    ? 'bg-[#111B32] text-white hover:bg-black shadow-black/10' 
                                     : 'bg-gray-100 text-gray-400 cursor-not-allowed shadow-none'
                             }`}
                         >
-                            <Scissors size={18} className="text-[#D4AF37]" />
+                            <Scissors size={18} className="text-[#D9AD2B]" />
                             {salon.isOpen ? 'Book Your Spot' : 'Temporarily Closed'}
                         </button>
 
                         {/* Owner Indicator Pill: Non-obtrusive */}
                         {user?._id === salon?.owner && (
                             <div className="mt-3 w-full bg-amber-50/80 border border-amber-200/60 py-2 px-3 rounded-lg text-center flex items-center justify-center gap-2">
-                                <span className="w-2 h-2 rounded-full bg-[#D4AF37]"></span>
+                                <span className="w-2 h-2 rounded-full bg-[#D9AD2B]"></span>
                                 <p className="text-xs font-semibold text-amber-900">Owner View: Active</p>
                             </div>
                         )}
@@ -1699,11 +1699,11 @@ export function Shop() {
                         disabled={!salon.isOpen}
                         className={`px-5 py-3 rounded-xl font-bold text-sm transition-all active:scale-[0.98] shadow-md flex items-center gap-2 shrink-0 ${
                             salon.isOpen
-                                ? 'bg-[#1a1a1a] text-white hover:bg-black shadow-black/10'
+                                ? 'bg-[#111B32] text-white hover:bg-black shadow-black/10'
                                 : 'bg-gray-100 text-gray-400 cursor-not-allowed shadow-none'
                         }`}
                     >
-                        <Scissors size={16} className="text-[#D4AF37]" />
+                        <Scissors size={16} className="text-[#D9AD2B]" />
                         <span>{salon.isOpen ? 'Book Your Spot' : 'Closed'}</span>
                     </button>
                 </div>
@@ -1725,7 +1725,7 @@ export function Shop() {
                         <div className="fixed bottom-24 left-4 right-4 max-w-xl mx-auto z-50 bg-white rounded-xl shadow-2xl border border-gray-100 overflow-hidden flex flex-col animate-slide-up max-h-[70vh]">
                             <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-gray-50/80">
                                 <div className="flex items-center gap-2.5">
-                                    <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center font-bold">
+                                    <div className="w-8 h-8 rounded-lg bg-[#D9AD2B]/20 text-[#D9AD2B] flex items-center justify-center font-bold">
                                         <ShoppingBag size={16} />
                                     </div>
                                     <div>
@@ -1757,14 +1757,14 @@ export function Shop() {
                                 {cartItems.map((item) => (
                                     <div key={item._id} className="pt-3 first:pt-0 flex items-center justify-between gap-3">
                                         <div className="min-w-0 flex-1">
-                                            <h5 className="font-semibold text-sm text-[#1a1a1a] truncate">{formatServiceName(item.name)}</h5>
+                                            <h5 className="font-semibold text-sm text-[#111B32] truncate">{formatServiceName(item.name)}</h5>
                                             <div className="flex items-center gap-2 text-xs text-gray-500 mt-0.5">
                                                 <span className="flex items-center gap-1 text-gray-600">
-                                                    <Clock size={11} className="text-[#D4AF37]" />
+                                                    <Clock size={11} className="text-[#D9AD2B]" />
                                                     {item.durationMin} min
                                                 </span>
                                                 <span>·</span>
-                                                <span className="font-semibold text-[#1a1a1a]">₹{item.price}</span>
+                                                <span className="font-semibold text-[#111B32]">₹{item.price}</span>
                                             </div>
                                         </div>
                                         <button
@@ -1784,7 +1784,7 @@ export function Shop() {
                                 <div>
                                     <span className="text-xs text-gray-500 block leading-none mb-1">Total Estimated</span>
                                     <div className="flex items-baseline gap-2">
-                                        <span className="font-sans font-bold text-2xl text-[#1a1a1a]">₹{totalPrice}</span>
+                                        <span className="font-sans font-bold text-2xl text-[#111B32]">₹{totalPrice}</span>
                                         <span className="text-xs text-gray-500 font-medium">({totalDurationMin} min)</span>
                                     </div>
                                 </div>
@@ -1794,7 +1794,7 @@ export function Shop() {
                                         setIsDrawerOpen(false);
                                         goToBooking(`/booking/${salon._id}`);
                                     }}
-                                    className="bg-[#1a1a1a] hover:bg-black text-white font-bold px-6 py-3 rounded-xl text-sm transition-all shadow-md active:scale-95 flex items-center gap-2"
+                                    className="bg-[#111B32] hover:bg-black text-white font-bold px-6 py-3 rounded-xl text-sm transition-all shadow-md active:scale-95 flex items-center gap-2"
                                 >
                                     <span>Continue</span>
                                     <ChevronRight size={16} />
@@ -1804,13 +1804,13 @@ export function Shop() {
                     )}
 
                     {/* Sticky Bottom Summary Bar */}
-                    <div className="booking-summary-bar fixed bottom-4 left-4 right-4 max-w-3xl mx-auto z-40 bg-[#1a1a1a]/95 backdrop-blur-md text-white rounded-xl shadow-2xl border border-white/10 px-5 py-3.5 flex items-center justify-between gap-3 animate-fade-in">
+                    <div className="booking-summary-bar fixed bottom-4 left-4 right-4 max-w-3xl mx-auto z-40 bg-[#111B32]/95 backdrop-blur-md text-white rounded-xl shadow-2xl border border-white/10 px-5 py-3.5 flex items-center justify-between gap-3 animate-fade-in">
                         <button
                             type="button"
                             onClick={() => setIsDrawerOpen((prev) => !prev)}
                             className="flex items-center gap-3 text-left group hover:opacity-95 transition-opacity min-w-0"
                         >
-                            <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center shrink-0">
+                            <div className="w-10 h-10 rounded-xl bg-[#D9AD2B]/20 text-[#D9AD2B] flex items-center justify-center shrink-0">
                                 <ShoppingBag size={20} />
                             </div>
                             <div className="min-w-0">
@@ -1823,7 +1823,7 @@ export function Shop() {
                                         {totalDurationMin} min
                                     </span>
                                     <span className="text-gray-400">·</span>
-                                    <span className="text-[#D4AF37] font-bold text-sm sm:text-base">
+                                    <span className="text-[#D9AD2B] font-bold text-sm sm:text-base">
                                         ₹{totalPrice}
                                     </span>
                                 </div>
@@ -1839,7 +1839,7 @@ export function Shop() {
                             onClick={() => {
                                 goToBooking(`/booking/${salon._id}`);
                             }}
-                            className="bg-[#D4AF37] hover:bg-[#c59e2a] text-[#1a1a1a] font-bold px-5 sm:px-6 py-2.5 rounded-xl text-sm sm:text-base transition-all shadow-md active:scale-95 flex items-center gap-2 shrink-0"
+                            className="bg-[#D9AD2B] hover:bg-[#c59e2a] text-[#111B32] font-bold px-5 sm:px-6 py-2.5 rounded-xl text-sm sm:text-base transition-all shadow-md active:scale-95 flex items-center gap-2 shrink-0"
                         >
                             <span>Continue</span>
                             <Scissors size={15} />

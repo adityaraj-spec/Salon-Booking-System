@@ -213,10 +213,10 @@ export const BookingCartProvider = ({ children }) => {
             {salonConflictModal && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
                     <div className="bg-white rounded-[18px] max-w-md w-full p-6 border border-[#E5E7EB]">
-                        <div className="w-12 h-12 rounded-xl bg-amber-50 text-[#D4AF37] flex items-center justify-center font-bold text-xl mb-4">
+                        <div className="w-12 h-12 rounded-xl bg-amber-50 text-[#D9AD2B] flex items-center justify-center font-bold text-xl mb-4">
                             ⚠️
                         </div>
-                        <h3 className="font-sans font-semibold text-xl text-[#1a1a1a] mb-2">
+                        <h3 className="font-sans font-semibold text-xl text-[#111B32] mb-2">
                             Replace Cart Items?
                         </h3>
                         <p className="text-sm text-gray-600 mb-6 leading-relaxed">
@@ -248,7 +248,7 @@ export const BookingCartProvider = ({ children }) => {
                                     }
                                     setSalonConflictModal(null);
                                 }}
-                                className="flex-1 py-3 px-4 rounded-xl bg-[#1a1a1a] text-white font-semibold text-sm hover:bg-black transition-colors"
+                                className="flex-1 py-3 px-4 rounded-xl bg-[#111B32] text-white font-semibold text-sm hover:bg-black transition-colors"
                             >
                                 Replace Cart
                             </button>

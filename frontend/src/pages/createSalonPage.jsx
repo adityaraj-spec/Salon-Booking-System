@@ -192,7 +192,7 @@ export function CreateSalonPage() {
                     {/* Basic Info Section */}
                     <div className="bg-white p-6 rounded-[18px] border border-[#E5E7EB] space-y-4">
                         <h3 className="text-lg font-semibold text-gray-800 flex items-center">
-                            <Store className="mr-2 text-[#D4AF37]" size={20} />
+                            <Store className="mr-2 text-[#D9AD2B]" size={20} />
                             Basic Information
                         </h3>
                         
@@ -206,7 +206,7 @@ export function CreateSalonPage() {
                                 className={`w-full border rounded-lg p-3.5 text-gray-800 focus:outline-none focus:ring-2 transition-all ${
                                     fieldErrors.name
                                         ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-                                        : "border-gray-200 focus:border-[#D4AF37] focus:ring-[#D4AF37]/20"
+                                        : "border-gray-200 focus:border-[#D9AD2B] focus:ring-[#D9AD2B]/20"
                                 }`}
                             />
                             {fieldErrors.name && (
@@ -220,7 +220,7 @@ export function CreateSalonPage() {
                                 name="description"
                                 rows="3"
                                 placeholder="A brief description of your salon and services..."
-                                className="w-full border border-gray-200 rounded-lg p-3.5 text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/20 focus:border-[#D4AF37] transition-all"
+                                className="w-full border border-gray-200 rounded-lg p-3.5 text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D9AD2B]/20 focus:border-[#D9AD2B] transition-all"
                             ></textarea>
                         </div>
 
@@ -235,7 +235,7 @@ export function CreateSalonPage() {
                                 className={`w-full border rounded-lg p-3.5 text-gray-800 focus:outline-none focus:ring-2 transition-all ${
                                     fieldErrors.totalSeats
                                         ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-                                        : "border-gray-200 focus:border-[#D4AF37] focus:ring-[#D4AF37]/20"
+                                        : "border-gray-200 focus:border-[#D9AD2B] focus:ring-[#D9AD2B]/20"
                                 }`}
                             />
                             {fieldErrors.totalSeats && (
@@ -246,7 +246,7 @@ export function CreateSalonPage() {
 
                         <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">Business Phone Number</label>
-                            <div className="flex overflow-hidden rounded-xl border border-gray-200 focus-within:border-[#D4AF37] focus-within:ring-2 focus-within:ring-[#D4AF37]/20">
+                            <div className="flex overflow-hidden rounded-xl border border-gray-200 focus-within:border-[#D9AD2B] focus-within:ring-2 focus-within:ring-[#D9AD2B]/20">
                                 <span className="flex items-center gap-2 bg-gray-50 px-3.5 text-sm font-medium text-gray-600 border-r border-gray-200">
                                     <Phone size={16} /> +91
                                 </span>
@@ -261,7 +261,7 @@ export function CreateSalonPage() {
                                     className={`min-w-0 flex-1 p-3.5 text-gray-800 focus:outline-none ${
                                         fieldErrors.contactNumber
                                             ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-                                            : "border-gray-200 focus:border-[#D4AF37] focus:ring-[#D4AF37]/20"
+                                            : "border-gray-200 focus:border-[#D9AD2B] focus:ring-[#D9AD2B]/20"
                                     }`}
                                 />
                             </div>
@@ -274,7 +274,7 @@ export function CreateSalonPage() {
                     {/* Location Section */}
                     <div className="bg-white p-6 rounded-[18px] border border-[#E5E7EB] space-y-4">
                         <h3 className="text-lg font-semibold text-gray-800 flex items-center">
-                            <MapPin className="mr-2 text-[#D4AF37]" size={20} />
+                            <MapPin className="mr-2 text-[#D9AD2B]" size={20} />
                             Location & Address
                         </h3>
 
@@ -304,7 +304,7 @@ export function CreateSalonPage() {
                                     className={`w-full border rounded-lg p-3.5 text-gray-800 focus:outline-none focus:ring-2 transition-all ${
                                         fieldErrors.pincode
                                             ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-                                            : "border-gray-200 focus:border-[#D4AF37] focus:ring-[#D4AF37]/20"
+                                            : "border-gray-200 focus:border-[#D9AD2B] focus:ring-[#D9AD2B]/20"
                                     }`}
                                 />
                                 {fieldErrors.pincode && (
@@ -323,7 +323,7 @@ export function CreateSalonPage() {
                                 className={`w-full border rounded-lg p-3.5 text-gray-800 focus:outline-none focus:ring-2 transition-all ${
                                     fieldErrors.address
                                         ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-                                        : "border-gray-200 focus:border-[#D4AF37] focus:ring-[#D4AF37]/20"
+                                        : "border-gray-200 focus:border-[#D9AD2B] focus:ring-[#D9AD2B]/20"
                                 }`}
                             />
                             {fieldErrors.address && (
@@ -335,7 +335,7 @@ export function CreateSalonPage() {
                     {/* Hours Section */}
                     <div className="bg-white p-6 rounded-[18px] border border-[#E5E7EB] space-y-4">
                         <h3 className="text-lg font-semibold text-gray-800 flex items-center">
-                            <Clock className="mr-2 text-[#D4AF37]" size={20} />
+                            <Clock className="mr-2 text-[#D9AD2B]" size={20} />
                             Operating Hours
                         </h3>
 
@@ -345,7 +345,7 @@ export function CreateSalonPage() {
                                 <div className={`flex rounded-lg border overflow-hidden focus-within:ring-2 transition-all bg-white ${
                                     fieldErrors.openingHours
                                         ? "border-red-500 focus-within:border-red-500 focus-within:ring-red-500/20"
-                                        : "border-gray-200 focus-within:border-[#D4AF37] focus-within:ring-[#D4AF37]/20"
+                                        : "border-gray-200 focus-within:border-[#D9AD2B] focus-within:ring-[#D9AD2B]/20"
                                 }`}>
                                     <input
                                         type="text"
@@ -364,7 +364,7 @@ export function CreateSalonPage() {
                                             onClick={() => setOpeningPeriod("AM")}
                                             className={`px-1.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold rounded transition-colors ${
                                                 openingPeriod === "AM" 
-                                                    ? "bg-[#D4AF37] text-white shadow-xs" 
+                                                    ? "bg-[#D9AD2B] text-white shadow-xs" 
                                                     : "text-gray-600 hover:bg-gray-200"
                                             }`}
                                         >
@@ -375,7 +375,7 @@ export function CreateSalonPage() {
                                             onClick={() => setOpeningPeriod("PM")}
                                             className={`px-1.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold rounded transition-colors ${
                                                 openingPeriod === "PM" 
-                                                    ? "bg-[#D4AF37] text-white shadow-xs" 
+                                                    ? "bg-[#D9AD2B] text-white shadow-xs" 
                                                     : "text-gray-600 hover:bg-gray-200"
                                             }`}
                                         >
@@ -392,7 +392,7 @@ export function CreateSalonPage() {
                                 <div className={`flex rounded-lg border overflow-hidden focus-within:ring-2 transition-all bg-white ${
                                     fieldErrors.closingHours
                                         ? "border-red-500 focus-within:border-red-500 focus-within:ring-red-500/20"
-                                        : "border-gray-200 focus-within:border-[#D4AF37] focus-within:ring-[#D4AF37]/20"
+                                        : "border-gray-200 focus-within:border-[#D9AD2B] focus-within:ring-[#D9AD2B]/20"
                                 }`}>
                                     <input
                                         type="text"
@@ -411,7 +411,7 @@ export function CreateSalonPage() {
                                             onClick={() => setClosingPeriod("AM")}
                                             className={`px-1.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold rounded transition-colors ${
                                                 closingPeriod === "AM" 
-                                                    ? "bg-[#D4AF37] text-white shadow-xs" 
+                                                    ? "bg-[#D9AD2B] text-white shadow-xs" 
                                                     : "text-gray-600 hover:bg-gray-200"
                                             }`}
                                         >
@@ -422,7 +422,7 @@ export function CreateSalonPage() {
                                             onClick={() => setClosingPeriod("PM")}
                                             className={`px-1.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold rounded transition-colors ${
                                                 closingPeriod === "PM" 
-                                                    ? "bg-[#D4AF37] text-white shadow-xs" 
+                                                    ? "bg-[#D9AD2B] text-white shadow-xs" 
                                                     : "text-gray-600 hover:bg-gray-200"
                                             }`}
                                         >
@@ -441,7 +441,7 @@ export function CreateSalonPage() {
                     <div className="bg-white p-6 rounded-[18px] border border-[#E5E7EB] space-y-4">
                         <div className="flex justify-between items-center">
                             <h3 className="text-lg font-semibold text-gray-800 flex items-center">
-                                <Camera className="mr-2 text-[#D4AF37]" size={20} />
+                                <Camera className="mr-2 text-[#D9AD2B]" size={20} />
                                 Salon Images
                             </h3>
                             <span className="text-xs text-gray-400">{imageFiles.length}/10 images selected</span>
@@ -458,11 +458,11 @@ export function CreateSalonPage() {
                             />
                             <label
                                 htmlFor="salon-images"
-                                className={`flex flex-col items-center justify-center w-full h-40 border-2 border-dashed rounded-xl cursor-pointer hover:border-[#D4AF37] hover:bg-gray-50 transition-all group ${
+                                className={`flex flex-col items-center justify-center w-full h-40 border-2 border-dashed rounded-xl cursor-pointer hover:border-[#D9AD2B] hover:bg-gray-50 transition-all group ${
                                     fieldErrors.images ? "border-red-500 bg-red-50/20" : "border-gray-200"
                                 }`}
                             >
-                                <div className="bg-gray-100 p-3 rounded-full text-gray-400 group-hover:bg-[#D4AF37]/10 group-hover:text-[#D4AF37] transition-colors mb-2">
+                                <div className="bg-gray-100 p-3 rounded-full text-gray-400 group-hover:bg-[#D9AD2B]/10 group-hover:text-[#D9AD2B] transition-colors mb-2">
                                     <Plus size={24} />
                                 </div>
                                 <span className="text-sm font-medium text-gray-500 group-hover:text-gray-700">Click to upload salon photos</span>
@@ -499,7 +499,7 @@ export function CreateSalonPage() {
                         </div>
                         <div className="flex items-center justify-between gap-3">
                             <span className="text-xs font-medium text-gray-700">{transformationFiles.length}/10 photos</span>
-                            <label className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-dashed border-gray-300 px-4 py-2 text-xs sm:text-sm font-medium text-gray-600 cursor-pointer hover:border-[#D4AF37]">
+                            <label className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-dashed border-gray-300 px-4 py-2 text-xs sm:text-sm font-medium text-gray-600 cursor-pointer hover:border-[#D9AD2B]">
                                 <Plus size={16} /> Add Transformation Photos
                                 <input type="file" accept="image/*" multiple className="sr-only" onChange={handlePortfolioFiles} />
                             </label>
@@ -513,7 +513,7 @@ export function CreateSalonPage() {
                     </div>
 
                     <div className="flex justify-center mt-8 mb-12">
-                        <button type="submit" disabled={loading} className="w-full max-w-md py-3.5 px-6 bg-[#1a1a1a] text-white font-semibold rounded-xl shadow-lg hover:bg-black transition-all disabled:opacity-50">
+                        <button type="submit" disabled={loading} className="w-full max-w-md py-3.5 px-6 bg-[#111B32] text-white font-semibold rounded-xl shadow-lg hover:bg-black transition-all disabled:opacity-50">
                             {loading ? "Registering your business..." : "Complete Registration"}
                         </button>
                     </div>

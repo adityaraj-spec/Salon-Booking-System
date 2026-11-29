@@ -18,7 +18,7 @@ export function Footer() {
                     {/* Column 1: Brand & Bio */}
                     <div className="md:col-span-1">
                         <Link to="/" className="inline-flex items-center gap-3 mb-6 group">
-                            <img src={salonLogo} alt="SalonNow" className="w-10 h-10 rounded-full object-cover border border-[#D4AF37]/40 group-hover:scale-105 transition-transform" />
+                            <img src={salonLogo} alt="SalonNow" className="w-10 h-10 rounded-full object-cover border border-[#D9AD2B]/40 group-hover:scale-105 transition-transform" />
                             <h3 className="text-xl font-semibold text-[#ff9f43] tracking-wide">SalonNow</h3>
                         </Link>
                         <p className="text-sm text-gray-400 font-normal leading-relaxed">

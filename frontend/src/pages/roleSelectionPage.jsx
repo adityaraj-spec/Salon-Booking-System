@@ -59,9 +59,9 @@ export function RoleSelectionPage() {
             <div className="max-w-4xl w-full">
                 {/* Logo */}
                 <div className="flex justify-center items-center gap-2.5 mb-12">
-                    <img src="/logo.jpg" alt="SalonNow" className="w-10 h-10 rounded-full object-cover shadow-sm border border-[#D4AF37]/30" />
+                    <img src="/logo.jpg" alt="SalonNow" className="w-10 h-10 rounded-full object-cover shadow-sm border border-[#D9AD2B]/30" />
                     <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
-                        Salon<span className="text-[#D4AF37]">Now</span>
+                        Salon<span className="text-[#D9AD2B]">Now</span>
                     </h1>
                 </div>
 
@@ -76,15 +76,15 @@ export function RoleSelectionPage() {
                         onClick={() => handleRoleSelect("customer")}
                         disabled={loading !== null}
                         className={`group relative bg-white p-8 sm:p-10 rounded-[18px] border transition-colors duration-200 text-left flex flex-col h-full ${
-                            loading === "customer" ? "border-[#D4AF37] bg-[#FDFAF0]" : "border-[#E5E7EB] hover:border-[#9CA3AF]"
+                            loading === "customer" ? "border-[#D9AD2B] bg-[#FDFAF0]" : "border-[#E5E7EB] hover:border-[#9CA3AF]"
                         }`}
                     >
-                        <div className="bg-amber-50 text-[#D4AF37] p-4 rounded-xl w-fit mb-6 group-hover:bg-[#D4AF37] group-hover:text-[#1a1a1a] transition-colors duration-300">
+                        <div className="bg-amber-50 text-[#D9AD2B] p-4 rounded-xl w-fit mb-6 group-hover:bg-[#D9AD2B] group-hover:text-[#111B32] transition-colors duration-300">
                             <User size={32} />
                         </div>
                         <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-2">I'm a Customer</h3>
                         <p className="text-gray-500 mb-8 flex-grow">Book appointments, discover new salons, and manage your beauty routine with ease.</p>
-                        <div className="flex items-center text-[#1a1a1a] font-semibold group-hover:text-[#D4AF37] transition-colors">
+                        <div className="flex items-center text-[#111B32] font-semibold group-hover:text-[#D9AD2B] transition-colors">
                             <span>Get Started</span>
                             <ArrowRight size={20} className="ml-2 transform group-hover:translate-x-1 transition-transform" />
                         </div>
@@ -95,7 +95,7 @@ export function RoleSelectionPage() {
                         onClick={() => handleRoleSelect("salonOwner")}
                         disabled={loading !== null}
                         className={`group relative bg-white p-8 sm:p-10 rounded-[18px] border transition-colors duration-200 text-left flex flex-col h-full ${
-                            loading === "salonOwner" ? "border-[#D4AF37] bg-[#FDFAF0]" : "border-[#E5E7EB] hover:border-[#9CA3AF]"
+                            loading === "salonOwner" ? "border-[#D9AD2B] bg-[#FDFAF0]" : "border-[#E5E7EB] hover:border-[#9CA3AF]"
                         }`}
                     >
                         <div className="bg-orange-50 text-orange-600 p-4 rounded-xl w-fit mb-6 group-hover:bg-orange-600 group-hover:text-white transition-colors duration-300">
@@ -103,7 +103,7 @@ export function RoleSelectionPage() {
                         </div>
                         <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-2">I'm a Salon Owner</h3>
                         <p className="text-gray-500 mb-8 flex-grow">Register your salon, manage staff, accept bookings, and grow your beauty business.</p>
-                        <div className="flex items-center text-[#1a1a1a] font-semibold group-hover:text-[#D4AF37] transition-colors">
+                        <div className="flex items-center text-[#111B32] font-semibold group-hover:text-[#D9AD2B] transition-colors">
                             <span>Register Your Salon</span>
                             <ArrowRight size={20} className="ml-2 transform group-hover:translate-x-1 transition-transform" />
                         </div>

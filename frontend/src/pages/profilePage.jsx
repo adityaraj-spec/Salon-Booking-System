@@ -73,8 +73,8 @@ export function ProfilePage() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 md:pt-5 pb-8">
                 <div className="bg-white rounded-[18px] overflow-hidden border border-[#E5E7EB]">
                     {/* Header/Cover */}
-                    <div className="h-28 sm:h-32 bg-[#1a1a1a] flex items-end px-4 sm:px-6 md:px-12 relative">
-                        <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-[#D4AF37] border-4 border-white translate-y-10 md:translate-y-12 flex items-center justify-center text-white text-2xl md:text-3xl font-bold z-0">
+                    <div className="h-28 sm:h-32 bg-[#111B32] flex items-end px-4 sm:px-6 md:px-12 relative">
+                        <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-[#D9AD2B] border-4 border-white translate-y-10 md:translate-y-12 flex items-center justify-center text-white text-2xl md:text-3xl font-bold z-0">
                             {user.fullName?.charAt(0).toUpperCase() || "U"}
                         </div>
                         {!isEditing && (
@@ -99,7 +99,7 @@ export function ProfilePage() {
                                                 type="text"
                                                 value={formData.fullName}
                                                 onChange={(e) => setFormData({...formData, fullName: e.target.value})}
-                                                className="w-full bg-gray-50 border border-gray-100 rounded-lg px-4 py-2 text-[#1a1a1a] font-bold focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/20 border-[#D4AF37]/20"
+                                                className="w-full bg-gray-50 border border-gray-100 rounded-lg px-4 py-2 text-[#111B32] font-bold focus:outline-none focus:ring-2 focus:ring-[#D9AD2B]/20 border-[#D9AD2B]/20"
                                             />
                                         </div>
                                     </div>
@@ -110,7 +110,7 @@ export function ProfilePage() {
                                     </>
                                 )}
                             </div>
-                            <span className="bg-[#f9f5e8] text-[#D4AF37] px-4 py-1 rounded-full text-[10px] md:text-xs font-bold border border-[#D4AF37]/20 capitalize">
+                            <span className="bg-[#f9f5e8] text-[#D9AD2B] px-4 py-1 rounded-full text-[10px] md:text-xs font-bold border border-[#D9AD2B]/20 capitalize">
                                 {user.role === 'unassigned' ? 'Not Selected' : user.role}
                             </span>
                         </div>
@@ -125,12 +125,12 @@ export function ProfilePage() {
                                     </div>
                                     <div>
                                         <p className="text-xs text-gray-400 font-medium">Email Address (Read Only)</p>
-                                        <p className="text-[#1a1a1a] font-bold">{user.email}</p>
+                                        <p className="text-[#111B32] font-bold">{user.email}</p>
                                     </div>
                                 </div>
 
                                 <div className="flex items-center gap-4 group">
-                                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all ${isEditing ? 'bg-[#D4AF37]/10 text-[#D4AF37]' : 'bg-gray-50 text-gray-400 group-hover:bg-[#1a1a1a] group-hover:text-white'}`}>
+                                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all ${isEditing ? 'bg-[#D9AD2B]/10 text-[#D9AD2B]' : 'bg-gray-50 text-gray-400 group-hover:bg-[#111B32] group-hover:text-white'}`}>
                                         <Phone size={18} />
                                     </div>
                                     <div className="flex-1">
@@ -141,10 +141,10 @@ export function ProfilePage() {
                                                 value={formData.phonenumber}
                                                 onChange={(e) => setFormData({...formData, phonenumber: e.target.value})}
                                                 placeholder="Enter your phone number"
-                                                className="w-full mt-1 bg-gray-50 border border-gray-100 rounded-lg px-4 py-2 text-[#1a1a1a] font-bold focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/20 border-[#D4AF37]/20"
+                                                className="w-full mt-1 bg-gray-50 border border-gray-100 rounded-lg px-4 py-2 text-[#111B32] font-bold focus:outline-none focus:ring-2 focus:ring-[#D9AD2B]/20 border-[#D9AD2B]/20"
                                             />
                                         ) : (
-                                            <p className="text-[#1a1a1a] font-bold">{user.phonenumber || "Not added"}</p>
+                                            <p className="text-[#111B32] font-bold">{user.phonenumber || "Not added"}</p>
                                         )}
                                     </div>
                                 </div>
@@ -154,7 +154,7 @@ export function ProfilePage() {
                                         <button 
                                             onClick={handleUpdate}
                                             disabled={loading}
-                                            className="bg-[#1a1a1a] text-white px-6 py-2.5 rounded-lg text-xs font-bold flex items-center gap-2 hover:bg-black disabled:opacity-50 transition-all shadow-lg shadow-black/10"
+                                            className="bg-[#111B32] text-white px-6 py-2.5 rounded-lg text-xs font-bold flex items-center gap-2 hover:bg-black disabled:opacity-50 transition-all shadow-lg shadow-black/10"
                                         >
                                             {loading ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />}
                                             Save Changes
@@ -177,22 +177,22 @@ export function ProfilePage() {
                                 <h3 className="text-sm font-semibold text-gray-400 border-b border-gray-50 pb-2">Account Security</h3>
                                 
                                 <div className="flex items-center gap-4 group">
-                                    <div className="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-gray-400 group-hover:bg-[#1a1a1a] group-hover:text-white transition-all">
+                                    <div className="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-gray-400 group-hover:bg-[#111B32] group-hover:text-white transition-all">
                                         <Shield size={18} />
                                     </div>
                                     <div>
                                         <p className="text-xs text-gray-400 font-medium">Role Access</p>
-                                        <p className="text-[#1a1a1a] font-bold">Verified {user.role === 'unassigned' ? 'User' : user.role}</p>
+                                        <p className="text-[#111B32] font-bold">Verified {user.role === 'unassigned' ? 'User' : user.role}</p>
                                     </div>
                                 </div>
 
                                 <div className="flex items-center gap-4 group">
-                                    <div className="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-gray-400 group-hover:bg-[#1a1a1a] group-hover:text-white transition-all">
+                                    <div className="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-gray-400 group-hover:bg-[#111B32] group-hover:text-white transition-all">
                                         <Calendar size={18} />
                                     </div>
                                     <div>
                                         <p className="text-xs text-gray-400 font-medium">Member Since</p>
-                                        <p className="text-[#1a1a1a] font-bold">{new Date(user.createdAt || new Date()).toLocaleDateString(undefined, { year: 'numeric', month: 'long' })}</p>
+                                        <p className="text-[#111B32] font-bold">{new Date(user.createdAt || new Date()).toLocaleDateString(undefined, { year: 'numeric', month: 'long' })}</p>
                                     </div>
                                 </div>
                             </div>
@@ -203,7 +203,7 @@ export function ProfilePage() {
                             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <Sparkles size={20} className="text-[#D4AF37]" />
+                                        <Sparkles size={20} className="text-[#D9AD2B]" />
                                         <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-4">Loyalty Points & Rewards</h3>
                                     </div>
                                     <p className="text-xs md:text-sm text-gray-500 mt-1 leading-relaxed">
@@ -212,7 +212,7 @@ export function ProfilePage() {
                                 </div>
                                 {(loyaltyData?.referralCode || user?.referralCode) && (
                                     <div className="flex items-center gap-2 bg-white border border-[#E5E7EB] rounded-[12px] px-4 py-2 self-start md:self-auto">
-                                        <Gift size={16} className="text-[#D4AF37]" />
+                                        <Gift size={16} className="text-[#D9AD2B]" />
                                         <div className="text-left">
                                             <p className="text-[11px] font-semibold text-amber-800">Your Referral Code</p>
                                             <p className="text-xs font-mono font-bold text-gray-900 tracking-wider">
@@ -236,13 +236,13 @@ export function ProfilePage() {
                                 <div className="bg-[#1C1917] rounded-[14px] p-5 text-white flex flex-col justify-between border border-[#2d2d2d]">
                                     <div className="flex items-center justify-between">
                                         <span className="text-xs font-semibold text-gray-300">Current Balance</span>
-                                        <Coins size={18} className="text-[#D4AF37]" />
+                                        <Coins size={18} className="text-[#D9AD2B]" />
                                     </div>
                                     <div className="my-3">
                                         <p className="text-3xl font-sans font-bold text-white">
                                             {loyaltyLoading ? "..." : (loyaltyData?.loyaltyPoints ?? user.loyaltyPoints ?? 0)}
                                         </p>
-                                        <p className="text-xs text-[#D4AF37] font-medium mt-0.5">Loyalty Points</p>
+                                        <p className="text-xs text-[#D9AD2B] font-medium mt-0.5">Loyalty Points</p>
                                     </div>
                                     <div className="pt-2 border-t border-white/10 text-[11px] text-gray-300">
                                         1 Point = ₹0.50 Discount
@@ -304,7 +304,7 @@ export function ProfilePage() {
                                                         <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
                                                             isEarn ? "bg-emerald-50 text-emerald-600" :
                                                             isRedeem ? "bg-amber-50 text-amber-600" :
-                                                            "bg-amber-50 text-[#D4AF37]"
+                                                            "bg-amber-50 text-[#D9AD2B]"
                                                         }`}>
                                                             {isEarn ? <ArrowDownLeft size={16} /> : <ArrowUpRight size={16} />}
                                                         </div>

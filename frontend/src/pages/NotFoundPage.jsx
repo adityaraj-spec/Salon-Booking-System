@@ -10,10 +10,10 @@ export function NotFoundPage() {
       <div className="max-w-md w-full text-center">
         {/* Animated Icon Badge */}
         <div className="relative inline-block mb-6">
-          <div className="w-20 h-20 rounded-full bg-[#1a1a1a] flex items-center justify-center text-[#D4AF37] shadow-xl border border-[#D4AF37]/30 mx-auto">
+          <div className="w-20 h-20 rounded-full bg-[#111B32] flex items-center justify-center text-[#D9AD2B] shadow-xl border border-[#D9AD2B]/30 mx-auto">
             <Scissors size={36} className="rotate-45" />
           </div>
-          <span className="absolute -bottom-1 -right-1 bg-[#D4AF37] text-[#1a1a1a] text-xs font-black px-2 py-0.5 rounded-full shadow-md">
+          <span className="absolute -bottom-1 -right-1 bg-[#D9AD2B] text-[#111B32] text-xs font-black px-2 py-0.5 rounded-full shadow-md">
             404
           </span>
         </div>
@@ -30,7 +30,7 @@ export function NotFoundPage() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
           <Link
             to="/"
-            className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-sm bg-[#1a1a1a] text-white hover:bg-black transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-sm bg-[#111B32] text-white hover:bg-black transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
           >
             <Home size={16} />
             <span>Back to Home</span>
@@ -39,7 +39,7 @@ export function NotFoundPage() {
             to="/home"
             className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-sm bg-white border border-gray-200 text-gray-800 hover:border-gray-300 hover:bg-gray-50 transition-all shadow-sm active:scale-95 flex items-center justify-center gap-2"
           >
-            <Search size={16} className="text-[#D4AF37]" />
+            <Search size={16} className="text-[#D9AD2B]" />
             <span>Discover Salons</span>
           </Link>
         </div>

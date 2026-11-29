@@ -61,7 +61,7 @@ export function FavoritesPage() {
                 <Heart className="w-16 h-16 text-gray-200 mb-4" />
                 <h2 className="text-xl font-bold text-gray-900 tracking-tight mb-2">Please Login</h2>
                 <p className="text-gray-500 mb-6 leading-relaxed">You need to log in to view your favorite salons.</p>
-                <button onClick={() => navigate("/login")} className="bg-[#1a1a1a] text-white px-6 py-2.5 rounded-xl font-bold text-xs hover:bg-black transition-colors">
+                <button onClick={() => navigate("/login")} className="bg-[#111B32] text-white px-6 py-2.5 rounded-xl font-bold text-xs hover:bg-black transition-colors">
                     Login Now
                 </button>
             </div>
@@ -69,7 +69,7 @@ export function FavoritesPage() {
     }
 
     return (
-        <div className="favorites-page w-full min-h-screen bg-[#fafafa]">
+        <div className="favorites-page w-full min-h-screen bg-[#F8F9FC]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 md:pt-5 pb-10">
                 <div className="mb-6">
                     <NavLink to="/discover" className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 transition-colors shadow-sm">
@@ -79,7 +79,7 @@ export function FavoritesPage() {
             
                 <div className="mb-8 text-center">
                     <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight mb-3 flex items-center justify-center gap-3">
-                        <Heart className="text-[#D4AF37] fill-[#D4AF37] w-10 h-10" />
+                        <Heart className="text-[#D9AD2B] fill-[#D9AD2B] w-10 h-10" />
                         My Favorites
                     </h1>
                     <p className="text-gray-500 max-w-2xl mx-auto leading-relaxed">
@@ -94,7 +94,7 @@ export function FavoritesPage() {
                 ) : error ? (
                     <div className="text-center py-12">
                         <p className="text-red-500 mb-4 leading-relaxed">{error}</p>
-                        <button onClick={fetchFavorites} className="bg-amber-50 text-[#D4AF37] px-4 py-2 rounded-lg font-semibold hover:bg-amber-100 transition-colors">
+                        <button onClick={fetchFavorites} className="bg-amber-50 text-[#D9AD2B] px-4 py-2 rounded-lg font-semibold hover:bg-amber-100 transition-colors">
                             Try Again
                         </button>
                     </div>
@@ -107,7 +107,7 @@ export function FavoritesPage() {
                         <p className="text-gray-500 mb-6 max-w-md mx-auto leading-relaxed text-sm">You haven't added any salons to your favorites list. Start exploring and click the heart icon to save them here!</p>
                         <button
                             onClick={() => navigate('/home')}
-                            className="bg-[#D4AF37] text-white px-6 py-2.5 rounded-xl font-bold text-xs hover:bg-[#B8962E] transition-colors shadow-lg shadow-[#D4AF37]/20 flex items-center gap-2 mx-auto"
+                            className="bg-[#D9AD2B] text-white px-6 py-2.5 rounded-xl font-bold text-xs hover:bg-[#B99422] transition-colors shadow-lg shadow-[#D9AD2B]/20 flex items-center gap-2 mx-auto"
                         >
                             <Search size={16} />
                             Discover Salons
@@ -149,7 +149,7 @@ export function FavoritesPage() {
                                         {/* Row 1: Title & Rating */}
                                         <div className="flex items-start justify-between gap-2 mb-1">
                                             <h3
-                                                className="text-base font-semibold text-gray-900 leading-snug cursor-pointer hover:text-[#D4AF37] transition-colors line-clamp-1"
+                                                className="text-base font-semibold text-gray-900 leading-snug cursor-pointer hover:text-[#D9AD2B] transition-colors line-clamp-1"
                                                 onClick={() => navigate(`/shop/${salon._id}`)}
                                                 title={salon.name}
                                             >

@@ -35,8 +35,8 @@ const getStatusBadge = (status, queuePosition) => {
         case "accepted":
             return {
                 label: queuePosition ? `Line #${queuePosition}` : "In Line",
-                className: "bg-[#fdfcf5] text-[#D4AF37] border-[#D4AF37]/30",
-                dot: "bg-[#D4AF37] animate-pulse",
+                className: "bg-[#fdfcf5] text-[#D9AD2B] border-[#D9AD2B]/30",
+                dot: "bg-[#D9AD2B] animate-pulse",
             };
         case "arrived":
             return {
@@ -218,7 +218,7 @@ export function MyBookingsPage() {
     }
 
     return (
-        <div className="bookings-list-page min-h-screen bg-[#fafafa] pt-3 md:pt-5 pb-10">
+        <div className="bookings-list-page min-h-screen bg-[#F8F9FC] pt-3 md:pt-5 pb-10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="mb-6">
                     <NavLink to="/discover" className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 transition-colors shadow-sm">
@@ -246,7 +246,7 @@ export function MyBookingsPage() {
                         </div>
                         <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-2">No bookings yet</h3>
                         <p className="text-gray-500 mb-6 max-w-sm mx-auto text-sm leading-relaxed">Ready for your next salon experience? Browse our collection of top-rated parlors.</p>
-                        <a href="/home" className="inline-block bg-[#1a1a1a] text-white px-6 py-2.5 rounded-xl font-bold text-sm hover:bg-black transition-colors">
+                        <a href="/home" className="inline-block bg-[#111B32] text-white px-6 py-2.5 rounded-xl font-bold text-sm hover:bg-black transition-colors">
                             Explore Salons
                         </a>
                     </div>
@@ -284,7 +284,7 @@ export function MyBookingsPage() {
                                                 {booking.salon?.name || "Style Station"}
                                             </h3>
                                             <div className="flex items-start gap-2.5 text-gray-500 bg-white w-fit px-3.5 py-2 rounded-xl border border-[#E5E7EB] max-w-sm">
-                                                <MapPin size={16} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                                                <MapPin size={16} className="text-[#D9AD2B] shrink-0 mt-0.5" />
                                                 <div className="flex flex-col">
                                                     <span className="text-xs text-gray-700 leading-snug">{booking.salon?.address || "No address provided"}</span>
                                                     <span className="text-[10px] text-gray-400 mt-0.5 font-semibold capitalize">{booking.salon?.city}</span>
@@ -297,7 +297,7 @@ export function MyBookingsPage() {
                                             {isQueue ? (
                                                 <>
                                                     <div className="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-[#E5E7EB]">
-                                                        <Users size={18} className="text-[#D4AF37]" />
+                                                        <Users size={18} className="text-[#D9AD2B]" />
                                                         <div className="flex flex-col">
                                                             <p className="text-[11px] font-semibold text-gray-400">Position</p>
                                                             <p className="text-sm font-bold text-gray-900">
@@ -306,7 +306,7 @@ export function MyBookingsPage() {
                                                         </div>
                                                     </div>
                                                     <div className="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-[#E5E7EB]">
-                                                        <Clock size={18} className="text-[#D4AF37]" />
+                                                        <Clock size={18} className="text-[#D9AD2B]" />
                                                         <div className="flex flex-col">
                                                             <p className="text-[11px] font-semibold text-gray-400">Est. Wait</p>
                                                             <p className="text-sm font-bold text-gray-900">
@@ -318,14 +318,14 @@ export function MyBookingsPage() {
                                             ) : (
                                                 <>
                                                     <div className="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-[#E5E7EB]">
-                                                        <Clock size={18} className="text-[#D4AF37]" />
+                                                        <Clock size={18} className="text-[#D9AD2B]" />
                                                         <div className="flex flex-col">
                                                             <p className="text-[11px] font-semibold text-gray-400">Time</p>
                                                             <p className="text-sm font-bold text-gray-800">{booking.time}</p>
                                                         </div>
                                                     </div>
                                                     <div className="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-[#E5E7EB]">
-                                                        <Calendar size={18} className="text-[#D4AF37]" />
+                                                        <Calendar size={18} className="text-[#D9AD2B]" />
                                                         <div className="flex flex-col">
                                                             <p className="text-[11px] font-semibold text-gray-400">Date</p>
                                                             <p className="text-sm font-bold text-gray-800">
@@ -343,17 +343,17 @@ export function MyBookingsPage() {
                                         
                                         {/* 4-DIGIT CHECK-IN PIN CARD */}
                                         {booking.verificationPin && (
-                                            <div className="rounded-xl border-2 border-[#D4AF37]/40 bg-gradient-to-r from-amber-50 via-orange-50/40 to-amber-50/60 p-4 flex items-center justify-between shadow-sm">
+                                            <div className="rounded-xl border-2 border-[#D9AD2B]/40 bg-gradient-to-r from-amber-50 via-orange-50/40 to-amber-50/60 p-4 flex items-center justify-between shadow-sm">
                                                 <div>
                                                     <span className="text-[11px] font-semibold text-amber-800 bg-amber-200/60 px-2.5 py-0.5 rounded-md inline-block mb-1">
                                                         Booking Code
                                                     </span>
-                                                    <p className="text-3xl font-black font-mono tracking-pin text-[#1a1a1a] my-0.5">
+                                                    <p className="text-3xl font-black font-mono tracking-pin text-[#111B32] my-0.5">
                                                         {booking.verificationPin}
                                                     </p>
                                                     <p className="text-[11px] text-amber-900 font-medium">Show this 4-digit code when you reach the salon</p>
                                                 </div>
-                                                <div className="w-12 h-12 rounded-xl bg-amber-100/80 border border-amber-200 flex items-center justify-center text-[#D4AF37] shrink-0">
+                                                <div className="w-12 h-12 rounded-xl bg-amber-100/80 border border-amber-200 flex items-center justify-center text-[#D9AD2B] shrink-0">
                                                     <KeyRound size={22} />
                                                 </div>
                                             </div>
@@ -387,7 +387,7 @@ export function MyBookingsPage() {
                                                 <button
                                                     onClick={() => handleCheckIn(booking._id)}
                                                     disabled={checkingInId === booking._id}
-                                                    className="w-full py-2.5 rounded-xl font-bold text-xs bg-[#D4AF37] hover:bg-[#B8962E] text-white shadow-sm flex items-center justify-center gap-1.5 transition-all"
+                                                    className="w-full py-2.5 rounded-xl font-bold text-xs bg-[#D9AD2B] hover:bg-[#B99422] text-white shadow-sm flex items-center justify-center gap-1.5 transition-all"
                                                 >
                                                     {checkingInId === booking._id ? <Loader2 size={14} className="animate-spin" /> : <MapPin size={14} />}
                                                     <span>I Have Arrived</span>
@@ -415,9 +415,9 @@ export function MyBookingsPage() {
                                                     type="button"
                                                     disabled={bookAgainLoading === booking._id}
                                                     onClick={() => handleBookAgain(booking)}
-                                                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1a1a1a] text-white text-xs font-bold hover:bg-black transition-all shadow-sm"
+                                                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#111B32] text-white text-xs font-bold hover:bg-black transition-all shadow-sm"
                                                 >
-                                                    {bookAgainLoading === booking._id ? <Loader2 size={14} className="animate-spin" /> : <RotateCcw size={13} className="text-[#D4AF37]" />}
+                                                    {bookAgainLoading === booking._id ? <Loader2 size={14} className="animate-spin" /> : <RotateCcw size={13} className="text-[#D9AD2B]" />}
                                                     <span>Join Line Again</span>
                                                 </button>
                                             )}
@@ -458,7 +458,7 @@ export function MyBookingsPage() {
                                 value={cancelReason}
                                 onChange={(e) => setCancelReason(e.target.value)}
                                 placeholder="e.g. Change of plans..."
-                                className="w-full px-4 py-2.5 rounded-lg border border-stone-200/70 text-sm focus:outline-none focus:border-[#D4AF37]"
+                                className="w-full px-4 py-2.5 rounded-lg border border-stone-200/70 text-sm focus:outline-none focus:border-[#D9AD2B]"
                             />
                         </div>
 

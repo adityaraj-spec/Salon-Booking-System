@@ -306,7 +306,7 @@ export function PointsLedgerSkeleton({ count = 3 }) {
  */
 export function BookingPageSkeleton() {
     return (
-        <div className="flex flex-col bg-[#fafafa] font-sans min-h-screen" aria-busy="true" aria-label="Loading booking page">
+        <div className="flex flex-col bg-[#F8F9FC] font-sans min-h-screen" aria-busy="true" aria-label="Loading booking page">
             <main className="flex-1 pt-16 md:pt-20 pb-20 lg:pb-16">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
                     {/* Header */}
@@ -405,7 +405,7 @@ export function BookingPageSkeleton() {
  */
 export function SalonDashboardSkeleton() {
     return (
-        <div className="min-h-screen bg-[#fafafa] py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6" aria-busy="true" aria-label="Loading salon queue dashboard">
+        <div className="min-h-screen bg-[#F8F9FC] py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6" aria-busy="true" aria-label="Loading salon queue dashboard">
             {/* Header Card */}
             <div className="bg-white rounded-xl p-6 md:p-8 border border-stone-200/50 shadow-soft-md flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="space-y-2">

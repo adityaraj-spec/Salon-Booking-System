@@ -111,9 +111,9 @@ export function SignUpPage() {
                     {/* Clickable Header Logo -> Home */}
                     <div className="flex justify-center mb-6">
                         <Link to="/" className="flex items-center justify-center gap-2.5 group transition-transform active:scale-95" title="Return to SalonNow Home">
-                            <img src="/logo.jpg" alt="SalonNow" className="w-10 h-10 rounded-full object-cover shadow-sm border border-[#D4AF37]/30 group-hover:scale-105 transition-transform" />
+                            <img src="/logo.jpg" alt="SalonNow" className="w-10 h-10 rounded-full object-cover shadow-sm border border-[#D9AD2B]/30 group-hover:scale-105 transition-transform" />
                             <span className="text-2xl font-bold tracking-tight text-gray-900">
-                                Salon<span className="text-[#D4AF37]">Now</span>
+                                Salon<span className="text-[#D9AD2B]">Now</span>
                             </span>
                         </Link>
                     </div>
@@ -146,7 +146,7 @@ export function SignUpPage() {
                                 className={`w-full border rounded-xl p-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none transition-all ${
                                     fieldErrors.fullName
                                         ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
-                                        : "border-gray-200 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20"
+                                        : "border-gray-200 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20"
                                 }`}
                             />
                             {fieldErrors.fullName && (
@@ -165,7 +165,7 @@ export function SignUpPage() {
                                 className={`w-full border rounded-xl p-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none transition-all ${
                                     fieldErrors.username
                                         ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
-                                        : "border-gray-200 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20"
+                                        : "border-gray-200 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20"
                                 }`}
                             />
                             {fieldErrors.username && (
@@ -184,7 +184,7 @@ export function SignUpPage() {
                                 className={`w-full border rounded-xl p-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none transition-all ${
                                     fieldErrors.email
                                         ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
-                                        : "border-gray-200 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20"
+                                        : "border-gray-200 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20"
                                 }`}
                             />
                             {fieldErrors.email && (
@@ -199,7 +199,7 @@ export function SignUpPage() {
                                 className={`flex items-center border rounded-xl overflow-hidden transition-all bg-white ${
                                     fieldErrors.phonenumber
                                         ? "border-red-500 focus-within:border-red-500 focus-within:ring-2 focus-within:ring-red-500/20"
-                                        : "border-gray-200 focus-within:border-[#D4AF37] focus-within:ring-2 focus-within:ring-[#D4AF37]/20"
+                                        : "border-gray-200 focus-within:border-[#D9AD2B] focus-within:ring-2 focus-within:ring-[#D9AD2B]/20"
                                 }`}
                             >
                                 <span className="bg-gray-50 border-r border-gray-200 px-3.5 py-3 text-sm font-semibold text-gray-700 select-none flex items-center justify-center shrink-0">
@@ -237,7 +237,7 @@ export function SignUpPage() {
                                     className={`w-full border rounded-xl p-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none transition-all pr-10 ${
                                         fieldErrors.password
                                             ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
-                                            : "border-gray-200 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20"
+                                            : "border-gray-200 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20"
                                     }`}
                                 />
                                 <button
@@ -266,7 +266,7 @@ export function SignUpPage() {
                                     className={`w-full border rounded-xl p-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none transition-all pr-10 ${
                                         fieldErrors.confirmPassword
                                             ? "border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
-                                            : "border-gray-200 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20"
+                                            : "border-gray-200 focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20"
                                     }`}
                                 />
                                 <button
@@ -287,11 +287,11 @@ export function SignUpPage() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full bg-[#1a1a1a] hover:bg-black text-white font-semibold py-3 sm:py-3.5 h-11 sm:h-12 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] mt-4 disabled:opacity-50 flex items-center justify-center gap-2 text-sm sm:text-base"
+                            className="w-full bg-[#111B32] hover:bg-black text-white font-semibold py-3 sm:py-3.5 h-11 sm:h-12 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] mt-4 disabled:opacity-50 flex items-center justify-center gap-2 text-sm sm:text-base"
                         >
                             {loading ? (
                                 <>
-                                    <Loader2 size={18} className="animate-spin text-[#D4AF37]" />
+                                    <Loader2 size={18} className="animate-spin text-[#D9AD2B]" />
                                     <span>Creating Account...</span>
                                 </>
                             ) : (
@@ -301,7 +301,7 @@ export function SignUpPage() {
 
                         <div className="text-center mt-5 text-sm text-gray-500">
                             Already have an account?{" "}
-                            <Link to="/login" className="text-[#8a6500] hover:text-[#b8962e] font-bold transition-colors">
+                            <Link to="/login" className="text-[#8a6500] hover:text-[#B99422] font-bold transition-colors">
                                 Login
                             </Link>
                         </div>

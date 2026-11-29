@@ -276,7 +276,7 @@ export function Shops() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center pt-3 pb-2 md:pt-5 md:pb-4">
                     <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight mb-2 leading-tight">
-                        Explore <span className="text-[#D4AF37]">Salons</span>
+                        Explore <span className="text-[#D9AD2B]">Salons</span>
                     </h1>
                     <p className="text-gray-500 text-xs sm:text-sm max-w-md mx-auto mb-6">
                         {cityParam ? `Showing curated salons in ${cityParam}` : "Discover top-rated salons, live seat availability, and book in seconds"}
@@ -286,7 +286,7 @@ export function Shops() {
                     <div className="flex items-center justify-center gap-3 md:gap-4 max-w-3xl mx-auto w-full px-0">
                         <form onSubmit={handleSearch} noValidate className="flex items-center justify-between gap-1 flex-1 bg-white/95 backdrop-blur-md p-1 md:p-1.5 rounded-xl shadow-soft-sm border border-stone-200/60 ring-2 ring-stone-900/5">
                             <div className="flex items-center flex-1 px-3 md:px-5 gap-2">
-                                <MapPin className="text-[#D4AF37] w-4 h-4 shrink-0" />
+                                <MapPin className="text-[#D9AD2B] w-4 h-4 shrink-0" />
                                 <input
                                     type="text"
                                     placeholder="Search by city..."
@@ -318,10 +318,10 @@ export function Shops() {
                                 onClick={handleUseMyLocation}
                                 disabled={detectingLocation}
                                 title="Use my current location"
-                                className="hidden md:flex p-2 md:px-3 text-xs text-gray-500 hover:text-[#D4AF37] hover:bg-gray-50 rounded-lg items-center gap-1 transition-colors"
+                                className="hidden md:flex p-2 md:px-3 text-xs text-gray-500 hover:text-[#D9AD2B] hover:bg-gray-50 rounded-lg items-center gap-1 transition-colors"
                             >
                                 {detectingLocation ? (
-                                    <Loader2 size={14} className="animate-spin text-[#D4AF37]" />
+                                    <Loader2 size={14} className="animate-spin text-[#D9AD2B]" />
                                 ) : (
                                     <Navigation size={14} />
                                 )}
@@ -354,7 +354,7 @@ export function Shops() {
                             className="md:hidden w-12 h-12 flex items-center justify-center rounded-xl transition-all border shrink-0 bg-white text-gray-700 border-stone-200/60 shadow-soft-sm ring-2 ring-stone-900/5 hover:border-gray-200 active:scale-95 disabled:opacity-60"
                         >
                             {detectingLocation ? (
-                                <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
+                                <Loader2 className="w-4 h-4 animate-spin text-[#D9AD2B]" />
                             ) : (
                                 <Navigation className="w-4 h-4 text-[#8a6500] fill-[#8a6500]/20" />
                             )}
@@ -370,9 +370,9 @@ export function Shops() {
                                 : "bg-white text-gray-700 border-gray-100 shadow-sm ring-4 ring-[#1A1A1A]/5 hover:border-gray-200"
                                 }`}
                         >
-                            <SlidersHorizontal className={`w-5 h-5 ${stateParam ? "text-[#D4AF37]" : ""}`} />
+                            <SlidersHorizontal className={`w-5 h-5 ${stateParam ? "text-[#D9AD2B]" : ""}`} />
                             {stateParam && (
-                                <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#D4AF37] text-white text-[10px] font-black rounded-full flex items-center justify-center border-2 border-white shadow-sm">
+                                <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#D9AD2B] text-white text-[10px] font-black rounded-full flex items-center justify-center border-2 border-white shadow-sm">
                                     !
                                 </span>
                             )}
@@ -411,14 +411,14 @@ export function Shops() {
                                         onClick={() => handleCategoryToggle(cat.id)}
                                         className={`group shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all active:scale-95 border ${
                                             isActive
-                                                ? 'bg-[#1a1a1a] text-white border-[#1a1a1a] shadow-md ring-2 ring-[#D4AF37]/40'
+                                                ? 'bg-[#111B32] text-white border-[#111B32] shadow-md ring-2 ring-[#D9AD2B]/40'
                                                 : 'bg-gray-50/80 hover:bg-gray-100 border-gray-200/70 text-gray-700 hover:text-black'
                                         }`}
                                     >
                                         <CategoryIcon className={`w-4 h-4 ${cat.iconClass}`} aria-hidden="true" />
                                         <span>{cat.label}</span>
                                         {isActive && cat.id !== "all" && (
-                                            <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] ml-0.5 animate-pulse" />
+                                            <span className="w-1.5 h-1.5 rounded-full bg-[#D9AD2B] ml-0.5 animate-pulse" />
                                         )}
                                     </button>
                                 );
@@ -516,7 +516,7 @@ export function Shops() {
                                     {/* Location Selectors (Form + Dropdown) */}
                                     <div className="space-y-4">
                                         <div className="flex items-center gap-2 px-1">
-                                            <MapPin size={14} className="text-[#D4AF37]" />
+                                            <MapPin size={14} className="text-[#D9AD2B]" />
                                             <h3 className="text-[11px] font-semibold text-gray-900 leading-tight">Discovery Location</h3>
                                         </div>
 
@@ -534,7 +534,7 @@ export function Shops() {
                                                             setIsStateListOpen(true);
                                                         }}
                                                         onFocus={() => setIsStateListOpen(true)}
-                                                        className="w-full bg-white border border-gray-100 px-4 py-3 rounded-lg text-sm font-medium focus:ring-2 focus:ring-[#D4AF37]/20 focus:border-[#D4AF37] outline-none transition-all pr-10"
+                                                        className="w-full bg-white border border-gray-100 px-4 py-3 rounded-lg text-sm font-medium focus:ring-2 focus:ring-[#D9AD2B]/20 focus:border-[#D9AD2B] outline-none transition-all pr-10"
                                                     />
                                                     <Search size={12} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-300" />
                                                 </div>
@@ -583,7 +583,7 @@ export function Shops() {
                                                             setIsCityListOpen(true);
                                                         }}
                                                         onFocus={() => setIsCityListOpen(true)}
-                                                        className="w-full bg-white border border-gray-100 px-4 py-3 rounded-lg text-sm font-medium focus:ring-2 focus:ring-[#D4AF37]/20 focus:border-[#D4AF37] outline-none transition-all pr-10 disabled:bg-gray-50 disabled:cursor-not-allowed"
+                                                        className="w-full bg-white border border-gray-100 px-4 py-3 rounded-lg text-sm font-medium focus:ring-2 focus:ring-[#D9AD2B]/20 focus:border-[#D9AD2B] outline-none transition-all pr-10 disabled:bg-gray-50 disabled:cursor-not-allowed"
                                                     />
                                                     <Map size={12} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-300" />
                                                 </div>
@@ -621,7 +621,7 @@ export function Shops() {
                                     {/* Preference Sections - Independent Selection */}
                                     <div className="space-y-4 pt-4 border-t border-gray-50">
                                         <div className="flex items-center gap-2 px-1">
-                                            <SlidersHorizontal size={14} className="text-[#D4AF37]" />
+                                            <SlidersHorizontal size={14} className="text-[#D9AD2B]" />
                                             <h3 className="text-[11px] font-semibold text-gray-900 leading-tight">Service Preferences</h3>
                                         </div>
 
@@ -630,36 +630,36 @@ export function Shops() {
                                             <button
                                                 onClick={() => setPreferTopRated(!preferTopRated)}
                                                 className={`w-full px-5 py-3.5 rounded-xl text-sm font-bold transition-all flex items-center justify-between border ${preferTopRated
-                                                    ? 'bg-[#1a1a1a] text-white border-[#1a1a1a] shadow-lg'
+                                                    ? 'bg-[#111B32] text-white border-[#111B32] shadow-lg'
                                                     : 'bg-white text-gray-600 border-gray-100 hover:bg-gray-50'
                                                     }`}
                                             >
                                                 <div className="flex items-center gap-3">
-                                                    <Star size={16} className={preferTopRated ? "text-[#D4AF37]" : "text-gray-300"} fill={preferTopRated ? "#D4AF37" : "transparent"} />
+                                                    <Star size={16} className={preferTopRated ? "text-[#D9AD2B]" : "text-gray-300"} fill={preferTopRated ? "#D9AD2B" : "transparent"} />
                                                     <div className="text-left">
                                                         <p className="leading-none text-xs">Top Rated Salons</p>
                                                         <p className="text-[9px] mt-1 font-medium text-gray-400">4.0+ star ratings</p>
                                                     </div>
                                                 </div>
-                                                {preferTopRated && <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]"></div>}
+                                                {preferTopRated && <div className="w-1.5 h-1.5 rounded-full bg-[#D9AD2B]"></div>}
                                             </button>
 
                                             {/* Price Sort Toggle */}
                                             <button
                                                 onClick={() => setSortBy(sortBy === "price" ? "rating" : "price")}
                                                 className={`w-full px-5 py-3.5 rounded-xl text-sm font-bold transition-all flex items-center justify-between border ${sortBy === "price"
-                                                    ? 'bg-[#1a1a1a] text-white border-[#1a1a1a] shadow-lg'
+                                                    ? 'bg-[#111B32] text-white border-[#111B32] shadow-lg'
                                                     : 'bg-white text-gray-600 border-gray-100 hover:bg-gray-50'
                                                     }`}
                                             >
                                                 <div className="flex items-center gap-3">
-                                                    <ArrowUpDown size={16} className={sortBy === "price" ? "text-[#D4AF37]" : "text-gray-300"} />
+                                                    <ArrowUpDown size={16} className={sortBy === "price" ? "text-[#D9AD2B]" : "text-gray-300"} />
                                                     <div className="text-left">
                                                         <p className="leading-none text-xs">Best Value</p>
                                                         <p className="text-[9px] mt-1 font-medium text-gray-400">Lowest price first</p>
                                                     </div>
                                                 </div>
-                                                {sortBy === "price" && <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]"></div>}
+                                                {sortBy === "price" && <div className="w-1.5 h-1.5 rounded-full bg-[#D9AD2B]"></div>}
                                             </button>
                                         </div>
                                     </div>
@@ -669,11 +669,11 @@ export function Shops() {
                                 <div className="p-6 bg-gray-50/50 border-t border-gray-100">
                                     <div className="flex items-center justify-between p-4 bg-white rounded-[14px] border border-[#E5E7EB] mb-4">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-10 h-10 rounded-xl bg-[#D4AF37] flex items-center justify-center shadow-lg shadow-[#D4AF37]/20">
+                                            <div className="w-10 h-10 rounded-xl bg-[#D9AD2B] flex items-center justify-center shadow-lg shadow-[#D9AD2B]/20">
                                                 <span className="text-lg font-sans font-black text-white">{salons.length}</span>
                                             </div>
                                             <div>
-                                                <p className="text-[10px] text-[#D4AF37] font-bold leading-none mb-0.5">Total</p>
+                                                <p className="text-[10px] text-[#D9AD2B] font-bold leading-none mb-0.5">Total</p>
                                                 <p className="text-sm font-bold text-gray-900 leading-none">Salons found</p>
                                             </div>
                                         </div>
@@ -696,7 +696,7 @@ export function Shops() {
                                             setCityQuery(citySearch);
                                             setIsSortModalOpen(false);
                                         }}
-                                        className="w-full bg-[#1a1a1a] text-white py-3.5 rounded-xl font-bold text-xs shadow-xl hover:bg-black active:scale-[0.98] transition-all"
+                                        className="w-full bg-[#111B32] text-white py-3.5 rounded-xl font-bold text-xs shadow-xl hover:bg-black active:scale-[0.98] transition-all"
                                     >
                                         Apply Settings
                                     </button>
@@ -715,11 +715,11 @@ export function Shops() {
                     ) : error ? (
                         <div className="text-center py-10 md:py-12 px-6">
                             <p className="text-red-500 mb-4">{error}</p>
-                            <button onClick={() => fetchSalons()} className="bg-amber-50 text-[#D4AF37] px-4 py-2 rounded-lg font-semibold hover:bg-amber-100 transition-colors">Try Again</button>
+                            <button onClick={() => fetchSalons()} className="bg-amber-50 text-[#D9AD2B] px-4 py-2 rounded-lg font-semibold hover:bg-amber-100 transition-colors">Try Again</button>
                         </div>
                     ) : salons.length === 0 ? (
                         <div className="max-w-2xl mx-auto my-12 p-8 md:p-12 text-center bg-white border border-[#E5E7EB] rounded-[18px]">
-                            <div className="w-20 h-20 mx-auto mb-6 rounded-xl bg-amber-500/10 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shadow-inner">
+                            <div className="w-20 h-20 mx-auto mb-6 rounded-xl bg-amber-500/10 border border-[#D9AD2B]/30 flex items-center justify-center text-[#D9AD2B] shadow-inner">
                                 <MapPinOff size={36} strokeWidth={1.8} />
                             </div>
                             <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-3">
@@ -747,7 +747,7 @@ export function Shops() {
                                     type="button"
                                     onClick={handleUseMyLocation}
                                     disabled={detectingLocation}
-                                    className="px-5 py-2.5 rounded-xl bg-[#D4AF37] text-white hover:bg-[#b8962e] font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition-all active:scale-95 disabled:opacity-50"
+                                    className="px-5 py-2.5 rounded-xl bg-[#D9AD2B] text-white hover:bg-[#B99422] font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition-all active:scale-95 disabled:opacity-50"
                                 >
                                     {detectingLocation ? (
                                         <Loader2 size={15} className="animate-spin" />
@@ -820,7 +820,7 @@ export function Shops() {
                                                 {/* Row 1: Title & Rating */}
                                                 <div className="flex items-start justify-between gap-2 mb-1">
                                                     <h3
-                                                        className="text-base font-semibold text-gray-900 leading-snug cursor-pointer hover:text-[#D4AF37] transition-colors line-clamp-1"
+                                                        className="text-base font-semibold text-gray-900 leading-snug cursor-pointer hover:text-[#D9AD2B] transition-colors line-clamp-1"
                                                         onClick={() => navigate(`/shop/${salon._id}`)}
                                                         title={salon.name}
                                                     >
@@ -873,7 +873,7 @@ export function Shops() {
                                         disabled={currentPage === 1}
                                         className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-all disabled:opacity-30 disabled:cursor-not-allowed group"
                                     >
-                                        <ChevronLeft size={20} className="text-gray-600 group-hover:text-[#1a1a1a]" />
+                                        <ChevronLeft size={20} className="text-gray-600 group-hover:text-[#111B32]" />
                                     </button>
 
                                     <div className="flex items-center gap-1.5 mx-2">
@@ -889,7 +889,7 @@ export function Shops() {
                                                     <button
                                                         key={pageNumber}
                                                         onClick={() => setCurrentPage(pageNumber)}
-                                                        className={`min-w-[40px] h-10 rounded-full text-sm font-bold transition-all ${currentPage === pageNumber ? 'bg-[#1a1a1a] text-white shadow-lg scale-105' : 'text-gray-500 hover:bg-gray-100'}`}
+                                                        className={`min-w-[40px] h-10 rounded-full text-sm font-bold transition-all ${currentPage === pageNumber ? 'bg-[#111B32] text-white shadow-lg scale-105' : 'text-gray-500 hover:bg-gray-100'}`}
                                                     >
                                                         {pageNumber}
                                                     </button>
@@ -909,7 +909,7 @@ export function Shops() {
                                         disabled={currentPage === totalPages}
                                         className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-all disabled:opacity-30 disabled:cursor-not-allowed group"
                                     >
-                                        <ChevronRight size={20} className="text-gray-600 group-hover:text-[#1a1a1a]" />
+                                        <ChevronRight size={20} className="text-gray-600 group-hover:text-[#111B32]" />
                                     </button>
                                 </div>
                             )}

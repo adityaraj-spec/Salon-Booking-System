@@ -21,7 +21,7 @@ const heroImages = [
 
 
 const WHY_CHOOSE = [
-    { icon: <Clock size={22} className="text-[#D4AF37]" />, title: "Live Line & Zero Waiting", desc: "Save your spot in line before stepping out and track your wait time in real time.", bg: "bg-amber-50" },
+    { icon: <Clock size={22} className="text-[#D9AD2B]" />, title: "Live Line & Zero Waiting", desc: "Save your spot in line before stepping out and track your wait time in real time.", bg: "bg-amber-50" },
     { icon: <Scissors size={22} className="text-purple-500" />, title: "Available Chairs & Stylists", desc: "See open chairs and pick your preferred stylist with guaranteed timings.", bg: "bg-purple-50" },
     { icon: <Tag size={22} className="text-[#ff9f43]" />, title: "Upfront Best Prices", desc: "Clear, transparent service menus with verified pricing and no surprise checkout fees.", bg: "bg-orange-50" },
     { icon: <ShieldCheck size={22} className="text-emerald-500" />, title: "Verified Partner Salons", desc: "Every salon is handpicked and hygiene-certified to ensure guaranteed quality care.", bg: "bg-emerald-50" },
@@ -137,7 +137,7 @@ export function LandingPage() {
     const staggerContainer = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.2 } } };
 
     return (
-        <div className="landing-page min-h-screen bg-[#fafafa] font-sans">
+        <div className="landing-page min-h-screen bg-[#F8F9FC] font-sans">
 
             {/* ── HERO SECTION ── */}
             <section className="relative h-screen flex flex-col items-center justify-center text-center overflow-hidden">
@@ -159,7 +159,7 @@ export function LandingPage() {
 
                 <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="relative z-10 px-4 sm:px-6 max-w-4xl mx-auto flex flex-col items-center pt-8">
                     {/* Brand Eyebrow Badge (L3) */}
-                    <motion.div variants={fadeUpVariants} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/50 backdrop-blur-md border border-[#D4AF37]/50 text-[#ffd166] text-xs sm:text-sm font-semibold mb-5 shadow-xl">
+                    <motion.div variants={fadeUpVariants} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/50 backdrop-blur-md border border-[#D9AD2B]/50 text-[#ffd166] text-xs sm:text-sm font-semibold mb-5 shadow-xl">
                         <Scissors size={15} className="text-[#ffd166]" />
                         <span>SalonNow • Premium Grooming & Salons</span>
                     </motion.div>
@@ -189,7 +189,7 @@ export function LandingPage() {
                     <motion.div variants={fadeUpVariants} className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 w-full">
                         <NavLink 
                             to={`/home?city=${encodeURIComponent(resolvedCity)}`} 
-                            className="w-[210px] sm:w-auto h-11 min-h-[44px] px-4 sm:px-6 text-sm font-semibold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95 bg-[#ffd166] text-[#1a1a1a] hover:bg-[#ffc633] cursor-pointer"
+                            className="w-[210px] sm:w-auto h-11 min-h-[44px] px-4 sm:px-6 text-sm font-semibold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95 bg-[#ffd166] text-[#111B32] hover:bg-[#ffc633] cursor-pointer"
                         >
                             <span className="truncate">Salons in {resolvedCity}</span>
                             <ArrowRight size={16} className="shrink-0" />
@@ -266,7 +266,7 @@ export function LandingPage() {
                                         placeholder="Search city by name..."
                                         value={cityFilterText}
                                         onChange={(e) => setCityFilterText(e.target.value)}
-                                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20"
+                                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#D9AD2B] focus:ring-2 focus:ring-[#D9AD2B]/20"
                                         autoFocus
                                     />
                                 </div>
@@ -279,7 +279,7 @@ export function LandingPage() {
                                     }}
                                     className="w-full py-2.5 px-3.5 rounded-xl bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/60 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
                                 >
-                                    <Navigation size={14} className="text-[#D4AF37]" />
+                                    <Navigation size={14} className="text-[#D9AD2B]" />
                                     <span>Detect current city using GPS</span>
                                 </button>
                             </div>
@@ -307,14 +307,14 @@ export function LandingPage() {
                                                         }}
                                                         className={`p-3 rounded-xl border text-left flex items-center justify-between transition-all ${
                                                             resolvedCity.toLowerCase() === city.name.toLowerCase()
-                                                                ? "bg-[#1a1a1a] text-white border-[#1a1a1a]"
-                                                                : "bg-white hover:bg-gray-50 border-gray-100 text-[#1a1a1a]"
+                                                                ? "bg-[#111B32] text-white border-[#111B32]"
+                                                                : "bg-white hover:bg-gray-50 border-gray-100 text-[#111B32]"
                                                         }`}
                                                     >
                                                         <span className="font-bold text-sm truncate">{city.name}</span>
                                                         <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
                                                             resolvedCity.toLowerCase() === city.name.toLowerCase()
-                                                                ? "bg-[#D4AF37] text-white"
+                                                                ? "bg-[#D9AD2B] text-white"
                                                                 : "bg-gray-100 text-gray-600"
                                                         }`}>
                                                             {city.salonCount} {city.salonCount === 1 ? 'salon' : 'salons'}
@@ -345,7 +345,7 @@ export function LandingPage() {
                                                     }}
                                                     className={`p-2.5 rounded-xl border text-left transition-all ${
                                                         resolvedCity.toLowerCase() === dest.name.toLowerCase()
-                                                            ? "bg-[#1a1a1a] text-white border-[#1a1a1a]"
+                                                            ? "bg-[#111B32] text-white border-[#111B32]"
                                                             : "bg-white hover:bg-gray-50 border-gray-100 text-gray-800"
                                                     }`}
                                                 >
@@ -419,7 +419,7 @@ export function LandingPage() {
                             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-4 gap-2">
                                 <div className="flex items-baseline gap-3">
                                     <h2 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">Cheapest Services</h2>
-                                    <NavLink to="/home" className="text-xs text-[#8a6500] hover:text-[#1a1a1a] font-semibold bg-stone-100 hover:bg-stone-200 px-3 py-1 rounded-lg transition-all flex items-center gap-1">
+                                    <NavLink to="/home" className="text-xs text-[#8a6500] hover:text-[#111B32] font-semibold bg-stone-100 hover:bg-stone-200 px-3 py-1 rounded-lg transition-all flex items-center gap-1">
                                         View all <ChevronRight size={14} />
                                     </NavLink>
                                 </div>
@@ -445,9 +445,9 @@ export function LandingPage() {
                                                     <h3 className="text-xs font-semibold text-gray-700 line-clamp-1">{service.salon?.name || "Salon"}</h3>
                                                     <span className="text-xs text-gray-400 flex items-center gap-1"><MapPin size={12} className="shrink-0 text-[#8a6500]" />{service.salon?.city || "Unknown"}</span>
                                                     <div className="flex items-center justify-between mt-auto pt-2">
-                                                        <span className="text-xs text-gray-500">₹<span className="text-base font-bold text-[#1a1a1a]">{service.price}</span></span>
+                                                        <span className="text-xs text-gray-500">₹<span className="text-base font-bold text-[#111B32]">{service.price}</span></span>
                                                         <button 
-                                                            className="min-h-[40px] px-4 py-2 border border-[#D4AF37] bg-white text-[#D4AF37] hover:bg-[#D4AF37] hover:text-white text-xs font-bold rounded-xl transition-all shadow-sm active:scale-95 flex items-center justify-center shrink-0" 
+                                                            className="min-h-[40px] px-4 py-2 border border-[#D9AD2B] bg-white text-[#D9AD2B] hover:bg-[#D9AD2B] hover:text-white text-xs font-bold rounded-xl transition-all shadow-sm active:scale-95 flex items-center justify-center shrink-0" 
                                                             onClick={(e) => { e.stopPropagation(); service.salon?._id && navigate(`/shop/${service.salon._id}`); }}
                                                         >
                                                             Book Now
@@ -515,7 +515,7 @@ export function LandingPage() {
             <section className="py-8 md:py-12 bg-white px-4 sm:px-6 lg:px-8 border-t border-gray-100">
                 <div className="max-w-7xl mx-auto">
                     <div className="text-center max-w-2xl mx-auto mb-8">
-                        <span className="text-[#D4AF37] font-semibold text-xs bg-amber-50 px-3 py-1 rounded-full">Discover SalonNow</span>
+                        <span className="text-[#D9AD2B] font-semibold text-xs bg-amber-50 px-3 py-1 rounded-full">Discover SalonNow</span>
                         <h2 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight mt-3 mb-4">Online Salon Booking Made Effortless</h2>
                         <p className="text-gray-500 text-sm md:text-base leading-relaxed">
                             Book top-rated salons across India with clear prices, live wait times, and instant booking codes.
@@ -526,7 +526,7 @@ export function LandingPage() {
                         {/* Left: Why book with us cards */}
                         <div className="space-y-4">
                             <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-4 flex items-center gap-2">
-                                <Sparkles size={20} className="text-[#D4AF37]" /> Why Book with SalonNow?
+                                <Sparkles size={20} className="text-[#D9AD2B]" /> Why Book with SalonNow?
                             </h3>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
                                 {[
@@ -535,14 +535,14 @@ export function LandingPage() {
                                     { title: "Flexible Payment", desc: "Pay securely online via UPI/cards or directly at the salon counter." },
                                     { title: "Live Chair Availability", desc: "See open chairs and live wait times so you never have to wait." },
                                 ].map((item, i) => (
-                                    <div key={i} className="p-4 bg-white border border-[#E5E7EB] rounded-[14px] flex flex-col gap-1 hover:border-[#D4AF37]/50 transition-colors">
+                                    <div key={i} className="p-4 bg-white border border-[#E5E7EB] rounded-[14px] flex flex-col gap-1 hover:border-[#D9AD2B]/50 transition-colors">
                                         <h4 className="text-base font-semibold text-gray-900">{item.title}</h4>
                                         <p className="text-gray-500 text-xs leading-relaxed">{item.desc}</p>
                                     </div>
                                 ))}
                             </div>
                             <div className="p-4 bg-amber-50/60 border border-amber-200/50 rounded-xl flex items-center gap-3 mt-4">
-                                <ShieldCheck size={22} className="text-[#D4AF37] shrink-0" />
+                                <ShieldCheck size={22} className="text-[#D9AD2B] shrink-0" />
                                 <p className="text-xs text-amber-950 font-medium leading-relaxed">
                                     <strong className="font-semibold">100% Quality Assured:</strong> Verified salons, professional hygiene standards, and instant 4-digit booking code check-ins.
                                 </p>
@@ -552,7 +552,7 @@ export function LandingPage() {
                         {/* Right: How to book steps */}
                         <div className="bg-white p-6 md:p-8 rounded-[18px] border border-[#E5E7EB] h-fit">
                             <h3 className="text-xl font-bold text-gray-900 tracking-tight mb-4 flex items-center gap-2">
-                                <Clock size={20} className="text-[#D4AF37]" /> 4 Simple Steps to Book
+                                <Clock size={20} className="text-[#D9AD2B]" /> 4 Simple Steps to Book
                             </h3>
                             <div className="space-y-4">
                                 {[
@@ -562,7 +562,7 @@ export function LandingPage() {
                                     { step: "Instant Confirmation", desc: "Receive your 4-digit booking code and live line updates instantly." },
                                 ].map((item, i) => (
                                     <div key={i} className="flex gap-3.5 items-start">
-                                        <span className="w-7 h-7 rounded-full bg-[#1a1a1a] text-white text-xs font-bold flex items-center justify-center shrink-0">
+                                        <span className="w-7 h-7 rounded-full bg-[#111B32] text-white text-xs font-bold flex items-center justify-center shrink-0">
                                             {i + 1}
                                         </span>
                                         <div>
@@ -574,7 +574,7 @@ export function LandingPage() {
                             </div>
                             <div className="mt-6 pt-5 border-t border-gray-200 flex items-center justify-between">
                                 <span className="text-xs text-gray-500">Need immediate booking?</span>
-                                <NavLink to="/home" className="text-xs font-semibold text-[#8a6500] hover:text-[#1a1a1a] bg-stone-100 hover:bg-stone-200 px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1">
+                                <NavLink to="/home" className="text-xs font-semibold text-[#8a6500] hover:text-[#111B32] bg-stone-100 hover:bg-stone-200 px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1">
                                     Find Salons Now <ChevronRight size={14} />
                                 </NavLink>
                             </div>

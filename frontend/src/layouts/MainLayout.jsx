@@ -12,7 +12,7 @@ const MainLayout = () => {
     const isBookingPage = location.pathname.startsWith('/booking/');
 
     return (
-        <div className="min-h-screen flex flex-col bg-[#fafafa] font-sans selection:bg-[#D4AF37]/30 selection:text-black overflow-x-hidden">
+        <div className="min-h-screen flex flex-col bg-[#F8F9FC] font-sans selection:bg-[#D9AD2B]/30 selection:text-black overflow-x-hidden">
             {!isBookingPage && <NavBar />}
             
             <main className={`flex-1 w-full relative ${isLandingPage || isBookingPage ? '' : 'pt-[60px] md:pt-[68px]'} ${user?.role === 'customer' && !isBookingPage && !location.pathname.startsWith('/shop/') ? 'pb-16 md:pb-0' : ''}`}>

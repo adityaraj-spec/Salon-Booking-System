@@ -69,7 +69,7 @@ const styles = {
     lineHeight: "1.6",
   },
   button: {
-    backgroundColor: "#1a1a1a",
+    backgroundColor: "#111B32",
     color: "#ffffff",
     padding: "10px 24px",
     borderRadius: "10px",
